@@ -55,6 +55,7 @@ function renderHome(IDX){
   try{[V,GEO,POIS]=await Promise.all([getJSON(BASE+"viaje.json"),getJSON(BASE+"mapa.json"),getJSON(BASE+"pois.json").catch(()=>[])])}
   catch(e){fail(navigator.onLine===false?"Este viaje todavía no está guardado en el móvil: abridlo una vez con cobertura.":"No se ha podido cargar el viaje.");return}
   V.id=T.id;
+  V.paisDatos=V.pais?await getJSON(`viajes/paises/${V.pais}.json`).catch(()=>null):null;
   document.title=V.nombre;$("ttl").textContent=V.nombre;$("zhint").textContent=V.mapa.aviso||"Acercad para ver gasolineras y baños";
   if(V.color){document.documentElement.style.setProperty("--band",V.color);document.querySelector('meta[name="theme-color"]').content=V.color}
   $("home").hidden=true;$("trip").hidden=false;
@@ -418,10 +419,12 @@ function startTrip(V,GEO,POIS,IDX,BASE){
     ${day.note?`<div class="note">${esc(day.note)}</div>`:""}
     ${(day.legs||[]).length?`<h3 style="font:700 20px/1.1 'Barlow Condensed',sans-serif;margin:22px 0 0">Navegación por tramos</h3>
     <div class="navlegs">${day.legs.map(l=>`<a class="btn" href="${dir(l)}" target="_blank" rel="noopener">${esc(l.n)}</a>`).join("")}</div>`:""}
+    ${window.ViajesExtras&&ViajesExtras.izquierda()?`<div class="acts" style="margin-top:14px"><button class="btn" data-izq="1">Chuleta: conducir por la izquierda</button></div>`:""}
     <p class="small">Los botones abren Google Maps con la ruta en coche. Horarios aproximados.</p>`}
   function renderTips(){
     return `<div class="tips"><div class="dayhead"><h2>${esc(TIPS.titulo||"Consejos")}</h2>${TIPS.subtitulo?`<p>${esc(TIPS.subtitulo)}</p>`:""}</div>
     <ul>${TIPS.lista.map(([a,b])=>`<li><b>${esc(a)}</b> ${esc(b)}</li>`).join("")}</ul>
+    ${window.ViajesExtras?ViajesExtras.chuletaHTML(false):""}
     ${TIPS.antes.length?"<h3>Antes de salir</h3>":""}<ul>${TIPS.antes.map((t,i)=>`<li><label class="chk"><input type="checkbox" data-k="tip-${i}" ${done["tip-"+i]?"checked":""}> <span>${esc(t)}</span></label></li>`).join("")}</ul>
     <h3>Sin cobertura</h3><div class="offst${OFF.state=="ok"?" ok":""}" id="offst">${esc(OFF.msg)}</div><ul>${OFF.state=="ok"||OFF.state=="wait"?`<li><b>iPhone:</b> abrid el enlace en Safari, botón Compartir y «Añadir a pantalla de inicio». Abridla una vez desde el icono con cobertura.</li><li><b>Android:</b> en Chrome, menú ⋮ e «Instalar aplicación» (o «Añadir a pantalla de inicio»).</li>`:""}<li>La app entera, mapa incluido, va dentro de la página. Las marcas de «Visitado» se guardan en cada móvil.</li>${TIPS.sinCobertura?`<li>${esc(TIPS.sinCobertura)}</li>`:""}</ul>
     <h3>Empezar de cero</h3><div id="resetbox">${confirmReset?`<p style="margin:0">¿Borrar todas las marcas de este móvil?</p><div class="confirm"><button class="btn pri" id="rs-yes">Sí, borrar</button><button class="btn" id="rs-no">Cancelar</button></div>`:`<button class="btn" id="rs">Borrar todas las marcas</button>`}</div>
@@ -449,6 +452,7 @@ function startTrip(V,GEO,POIS,IDX,BASE){
     progress();drawOverlay()});
   $("content").addEventListener("submit",e=>groupSubmit(e));
   $("content").addEventListener("click",e=>{if(groupClick(e))return;
+    if(e.target.closest("[data-izq]")){ViajesExtras.show("izq");return}
     const b=e.target.closest("[data-show]");if(b){pick(b.dataset.show,false,true);return}
     const sk=e.target.closest("[data-skip]");if(sk){done[sk.dataset.skip]="skip";save();syncPush&&syncPush(sk.dataset.skip);refreshLive();return}
     const us=e.target.closest("[data-unskip]");if(us){delete done[us.dataset.unskip];save();syncPush&&syncPush(us.dataset.unskip);refreshLive();return}
@@ -462,6 +466,7 @@ function startTrip(V,GEO,POIS,IDX,BASE){
   addEventListener("hashchange",()=>go(location.hash.slice(1)));
   let start=location.hash.slice(1);if(!start){try{start=localStorage.getItem(KEY+"-tab")}catch(e){}}
   if(!start){const n=nowInfo();start=(DAYS.find(d=>d.fecha==n.date)||DAYS[0]).id}
+  if(window.ViajesExtras)ViajesExtras.init({V,pais:V.paisDatos,KEY,nav,getPos:()=>GPS.pos&&{lat:GPS.pos[0],lon:GPS.pos[1],acc:GPS.acc,t:GPS.t},refPoint:()=>{const d=DAYS.find(d=>d.id==cur)||DAYS[0];const s=d.stops[Math.max(0,nextIdx(d))];return s&&LL[s.pt]}});
   layersUI();go(start);driverChip();if(GR.id)joinGroup();addEventListener("online",()=>{if(GR.id&&GR.status!="ok")joinGroup();grRender()});addEventListener("offline",grRender);try{if(localStorage.getItem(KEY+"-gps"))gpsStart()}catch(e){}
   $("gpsbar").addEventListener("click",e=>{const b=e.target.closest("[data-gk]");if(!b)return;const k=b.dataset.gk;if(b.dataset.ga=="undo"){delete done[k];GPS.arr={k,since:Date.now()+36e5}}else done[k]=Date.now();save();syncPush&&syncPush(k);GPS.banner=null;gpsBar();refreshLive()});fetchLive();addEventListener("online",()=>fetchLive());
   setInterval(()=>{const day=DAYS.find(d=>d.id==cur);if(day){const sb=$("content").querySelector(".sun");if(sb)sb.outerHTML=sunbar(day);const st=$("livest");if(st)st.textContent=statusLine()}fetchLive()},60000);

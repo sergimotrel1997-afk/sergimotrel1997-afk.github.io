@@ -1165,5 +1165,70 @@
    },
    "alternativo": true
   }
- ]
+ ],
+ "pais": "GB",
+ "emergencia": {
+  "hospitales": [
+   {
+    "n": "Royal Infirmary of Edinburgh",
+    "q": "Royal Infirmary of Edinburgh",
+    "lat": 55.92217,
+    "lon": -3.1346,
+    "nota": "Urgencias (A&E). Sur de Edimburgo."
+   },
+   {
+    "n": "Forth Valley Royal Hospital (Larbert)",
+    "q": "Forth Valley Royal Hospital",
+    "lat": 56.02555,
+    "lon": -3.84757,
+    "tel": "01324 566000",
+    "nota": "Urgencias (A&E). Junto a la M9, cerca de Stirling."
+   },
+   {
+    "n": "Perth Royal Infirmary",
+    "q": "Perth Royal Infirmary",
+    "lat": 56.39617,
+    "lon": -3.45516,
+    "tel": "01738 473841",
+    "nota": "Urgencias menores 24 h."
+   },
+   {
+    "n": "Ninewells Hospital (Dundee)",
+    "q": "Ninewells Hospital",
+    "lat": 56.46368,
+    "lon": -3.03727,
+    "nota": "Urgencias (A&E) 24 h."
+   },
+   {
+    "n": "Aberdeen Royal Infirmary",
+    "q": "Aberdeen Royal Infirmary",
+    "lat": 57.15474,
+    "lon": -2.13673,
+    "nota": "Urgencias (A&E). Si no es grave, llamad antes al 111."
+   },
+   {
+    "n": "Raigmore Hospital (Inverness)",
+    "q": "Raigmore Hospital",
+    "lat": 57.47483,
+    "lon": -4.19361,
+    "nota": "Urgencias (A&E). El hospital principal de las Highlands."
+   },
+   {
+    "n": "Belford Hospital (Fort William)",
+    "q": "Belford Hospital",
+    "lat": 56.81925,
+    "lon": -5.10492,
+    "nota": "Urgencias (A&E) y heridas leves."
+   }
+  ],
+  "asistencia": {
+   "n": "Asistencia en carretera de Alamo",
+   "nota": "Alamo no publica en su web el número para el Reino Unido. Copiadlo del contrato o de la pegatina del coche al recogerlo: se guarda en este móvil."
+  },
+  "consulado": {
+   "n": "Consulado de España en Edimburgo: urgencias",
+   "tel": "07801 371704",
+   "nota": "Solo para casos muy graves (accidentes, desapariciones, peligro de muerte, enfermedad grave). Para lo demás: 020 7201 5559, de lunes a viernes de 9 a 14 h. 63 North Castle Street."
+  }
+ }
 }

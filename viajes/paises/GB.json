@@ -1,0 +1,90 @@
+{
+ "nombre": "Reino Unido",
+ "emergencia": {
+  "telefonos": [
+   {
+    "n": "Emergencias: ambulancia, policía, bomberos y rescate de montaña o costero",
+    "tel": "999",
+    "nota": "También vale el 112. Es gratis, entra por cualquier red y, al llamar desde el móvil, el teléfono envía vuestra ubicación. Decid qué servicio necesitáis: Ambulance, Police, Fire o Coastguard (en la montaña: Police y luego Mountain Rescue)."
+   },
+   {
+    "n": "NHS 24: consejo médico urgente",
+    "tel": "111",
+    "nota": "Cuando no es de vida o muerte. Gratis, 24 h. En Escocia os dicen a qué centro ir."
+   },
+   {
+    "n": "Policía, sin urgencia",
+    "tel": "101",
+    "nota": "Robos, daños al coche y denuncias."
+   }
+  ],
+  "consejos": [
+   "El SMS de ubicación es para mandarlo al grupo o a quien os vaya a buscar: al 999 no se pueden enviar SMS sin registrarse antes.",
+   "Accidente: luces de emergencia, chaleco y salid del coche por el lado del arcén. En autovía, esperad detrás del quitamiedos y no pongáis el triángulo.",
+   "Avería en una carretera estrecha: apartaos en un passing place o en un apartadero si se puede, y avisad a la asistencia de la empresa de alquiler.",
+   "Atrapados por la nieve: quedaos en el coche, abrigados, y encended el motor solo a ratos con el tubo de escape libre de nieve."
+  ]
+ },
+ "conduccion": {
+  "izquierda": true,
+  "claves": [
+   {
+    "s": "rb",
+    "t": "Rotondas: sentido de las agujas del reloj",
+    "d": "Ceded el paso a quien viene por vuestra derecha. Para la primera salida: carril izquierdo e intermitente izquierdo. Para seguir recto: carril izquierdo, sin intermitente, y el izquierdo al pasar la salida anterior a la vuestra. Para ir a la derecha: carril derecho e intermitente derecho, y cambiad al izquierdo al pasar la salida anterior."
+   },
+   {
+    "s": "pp",
+    "t": "Carreteras de un carril con passing places",
+    "d": "Si el apartadero queda a vuestra izquierda, meteos en él; si queda a la derecha, esperad enfrente, sin cruzar. Dejad pasar a quien viene detrás. No aparquéis nunca en ellos. Se saluda levantando la mano."
+   },
+   {
+    "s": "nsl",
+    "t": "Límite nacional (National speed limit)",
+    "d": "Círculo blanco con banda negra: 60 mph (97 km/h) en carretera normal y 70 mph (113 km/h) en autovía. Las cifras de las señales son millas por hora."
+   },
+   {
+    "s": "sp",
+    "t": "Pueblos: 30 o 20 mph",
+    "d": "Donde hay farolas, 30 mph (48 km/h) si no se indica otra cosa. En muchos pueblos escoceses ya es 20 mph (32 km/h)."
+   },
+   {
+    "s": "gw",
+    "t": "Give Way",
+    "d": "Ceda el paso. Una línea doble discontinua en el suelo marca dónde parar."
+   },
+   {
+    "s": "ne",
+    "t": "No entry",
+    "d": "Prohibido entrar: suele marcar el final de una calle de sentido único."
+   },
+   {
+    "s": "deer",
+    "t": "Ciervos",
+    "d": "Muy frecuentes al anochecer en las Highlands. Si se cruza uno, frenad recto, sin dar volantazos."
+   }
+  ],
+  "secciones": [
+   {
+    "t": "Errores típicos",
+    "l": [
+     "Al salir de una gasolinera, de un aparcamiento o de un cruce, meteos en el carril izquierdo. Repetidlo en voz alta: «izquierda, izquierda».",
+     "Al girar a la derecha cruzáis el carril contrario, como al girar a la izquierda en España.",
+     "El copiloto va en el lado de la acera: que avise si os acercáis demasiado al borde izquierdo.",
+     "Se adelanta por la derecha. En autovía, circulad por el carril izquierdo y volved a él después de adelantar."
+    ]
+   },
+   {
+    "t": "Más normas",
+    "l": [
+     "Alcohol: en Escocia el límite es 0,5 g/l en sangre (22 µg en aire), pero lo seguro es 0.",
+     "Prohibido usar el móvil en la mano al volante, también parados en un semáforo.",
+     "Pasos de cebra con balizas naranjas: ceded siempre al peatón que espera.",
+     "Cuadrícula amarilla en un cruce: no entréis si no podéis salir de ella.",
+     "Gasolina: manguera verde (unleaded). Diésel: manguera negra."
+    ]
+   }
+  ],
+  "fuente": "Resumen del Highway Code británico. Velocidades para turismos."
+ }
+}
