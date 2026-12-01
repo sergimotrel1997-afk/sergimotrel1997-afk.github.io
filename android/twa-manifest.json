@@ -17,26 +17,38 @@
   "iconUrl": "https://sergimotrel1997-afk.github.io/icon-512.png",
   "maskableIconUrl": "https://sergimotrel1997-afk.github.io/icon-512.png",
   "splashScreenFadeOutDuration": 300,
-  "signingKey": {"path": "/mnt/project-files/viajes-apk/viajes-android.keystore", "alias": "viajes"},
-  "appVersionName": "1.0.0",
-  "appVersionCode": 1,
-  "shortcuts": [{"name":"Highlands en coche","shortName":"Highlands","url":"/?v=highlands","chosenIconUrl":"https://sergimotrel1997-afk.github.io/icon-192.png"}],
+  "signingKey": {
+    "path": "/mnt/project-files/viajes-apk/viajes-android.keystore",
+    "alias": "viajes"
+  },
+  "appVersionName": "1.0.1",
+  "appVersionCode": 2,
+  "shortcuts": [
+    {
+      "name": "Highlands en coche",
+      "shortName": "Highlands",
+      "url": "/?v=highlands",
+      "chosenIconUrl": "https://sergimotrel1997-afk.github.io/icon-192.png"
+    }
+  ],
   "generatorApp": "bubblewrap-cli",
   "webManifestUrl": "https://sergimotrel1997-afk.github.io/manifest.webmanifest",
   "fallbackType": "customtabs",
-  "features": {"locationDelegation": {"enabled": true}},
-  "alphaDependencies": {"enabled": false},
+  "features": {},
+  "alphaDependencies": {
+    "enabled": false
+  },
   "enableSiteSettingsShortcut": true,
   "isChromeOSOnly": false,
   "isMetaQuest": false,
   "fullScopeUrl": "https://sergimotrel1997-afk.github.io/",
   "minSdkVersion": 24,
-    "fingerprints": [],
+  "fingerprints": [],
   "additionalTrustedOrigins": [],
   "retainedBundles": [],
   "protocolHandlers": [],
   "fileHandlers": [],
   "launchHandlerClientMode": "",
   "displayOverride": [],
-  "appVersion": "1.0.0"
+  "appVersion": "1.0.1"
 }
