@@ -186,7 +186,14 @@ function startTrip(V,GEO,POIS,IDX,BASE){
   $("poibox").addEventListener("click",e=>{if(e.target.id=="poix"){poiSel=null;poiBox();drawOverlay()}});
   svg.addEventListener("pointercancel",up);
   svg.addEventListener("wheel",e=>{e.preventDefault();const c=toUnits(e.clientX,e.clientY);zoom(e.deltaY>0?1.2:1/1.2,c[0],c[1])},{passive:false});
-  $("zme").onclick=()=>{if(!GPS.pos)return;GPS.follow=true;const q=proj(...GPS.pos);const w=Math.min(view.w,40);const h=w*svg.clientHeight/svg.clientWidth;view={x:q[0]-w/2,y:q[1]-h/2,w,h};setVB()};
+  /* fuera de la zona del mapa (p. ej. probando desde casa): avisar en vez de centrar en un mapa vacío */
+  const ZB=V.mapa.zonaSatelite;
+  const fueraZona=p=>!!(ZB&&p&&(p[1]<ZB[0]-.3||p[1]>ZB[2]+.3||p[0]<ZB[1]-.3||p[0]>ZB[3]+.3));
+  const distRuta=p=>Math.min(...Object.values(LL).map(q=>hav(p,q)));
+  let avisoT=0;function aviso(t){const z=$("zhint");z.textContent=t;z.hidden=false;z.classList.add("on");clearTimeout(avisoT);avisoT=setTimeout(()=>{z.classList.remove("on");z.textContent=V.mapa.aviso||"Acercad para ver gasolineras y baños";drawOverlay()},6000)}
+  $("zme").onclick=()=>{if(!GPS.pos)return;
+    if(fueraZona(GPS.pos)){GPS.follow=false;aviso(`Estás fuera del mapa del viaje, a ${kmTxt(distRuta(GPS.pos))} de la ruta. Tu posición sí se ha encontrado.`);const d=DAYS.find(d=>d.id==cur);fitTo(d?dayPts(d):Object.values(GEO.pts));return}
+    GPS.follow=true;const q=proj(...GPS.pos);const w=Math.min(view.w,40);const h=w*svg.clientHeight/svg.clientWidth;view={x:q[0]-w/2,y:q[1]-h/2,w,h};setVB()};
   $("zin").onclick=()=>zoom(1/1.5);$("zout").onclick=()=>zoom(1.5);
   $("zfit").onclick=()=>{const d=DAYS.find(d=>d.id==cur);fitTo(d?dayPts(d):Object.values(GEO.pts))};
   const ro=new ResizeObserver(()=>{if(svg.clientWidth){const d=DAYS.find(d=>d.id==cur);fitTo(d?dayPts(d):Object.values(GEO.pts))}});ro.observe($("mapwrap"));
@@ -260,7 +267,7 @@ function startTrip(V,GEO,POIS,IDX,BASE){
   /* ===== capas del mapa ===== */
   let LAY={f:true,w:false,s:false};try{Object.assign(LAY,JSON.parse(localStorage.getItem(KEY+"-lay")||"{}"))}catch(e){}
   let poiSel=null;
-  function poiMarks(u){let h="";const vis=[view.x-5,view.y-5,view.x+view.w+5,view.y+view.h+5];const far=view.w>150;$("zhint").hidden=!(far&&(LAY.f||LAY.w));
+  function poiMarks(u){let h="";const vis=[view.x-5,view.y-5,view.x+view.w+5,view.y+view.h+5];const far=view.w>150;if(!$("zhint").classList.contains("on"))$("zhint").hidden=!(far&&(LAY.f||LAY.w));
     POIS.forEach((p,i)=>{if(!LAY[p[0]]||far)return;const q=proj(p[1],p[2]);if(q[0]<vis[0]||q[0]>vis[2]||q[1]<vis[1]||q[1]>vis[3])return;const s=(poiSel==i?9:6.5)*u;
       h+=`<g class="poi" data-p="${i}"><rect x="${q[0]-s}" y="${q[1]-s}" width="${2*s}" height="${2*s}" rx="${2*u}" fill="${p[0]=="f"?"var(--fuel)":"var(--wc)"}" stroke="var(--land)" stroke-width="${1.5*u}"/><text x="${q[0]}" y="${q[1]}" font-size="${(p[0]=="f"?8:6.5)*u}">${p[0]=="f"?"G":"WC"}</text></g>`});
     if(LAY.s){const day=DAYS.find(d=>d.id==cur);(day?DARK(day):ALLDARK).forEach(s=>{const q=GEO.pts[s.pt];const r=9*u;
@@ -283,13 +290,14 @@ function startTrip(V,GEO,POIS,IDX,BASE){
   const kmTxt=d=>d<1000?Math.round(d/10)*10+" m":f1(d/1000)+" km";
   function gpsStart(){if(!navigator.geolocation){GPS.err="Este navegador no da la ubicación.";refreshLive();return}
     GPS.on=true;GPS.err="";try{localStorage.setItem(KEY+"-gps","1")}catch(e){}
+    navigator.geolocation.getCurrentPosition(p=>{if(!GPS.pos)onPos(p)},()=>{},{enableHighAccuracy:false,maximumAge:600000,timeout:10000});
     watchId=navigator.geolocation.watchPosition(onPos,e=>{GPS.err=e.code==1?"Sin permiso de ubicación: activadlo en los ajustes del navegador para esta web.":"Buscando señal GPS…";refreshLive()},{enableHighAccuracy:true,maximumAge:10000,timeout:30000});
     try{navigator.wakeLock&&navigator.wakeLock.request("screen").then(w=>wake=w).catch(()=>{})}catch(e){}
     refreshLive()}
   function gpsStop(){GPS.on=false;GPS.pos=null;GPS.banner=null;if(watchId!=null)navigator.geolocation.clearWatch(watchId);watchId=null;try{wake&&wake.release();localStorage.removeItem(KEY+"-gps")}catch(e){}refreshLive();drawOverlay();gpsBar()}
   document.addEventListener("visibilitychange",()=>{if(GPS.on&&document.visibilityState=="visible"&&navigator.wakeLock)navigator.wakeLock.request("screen").then(w=>wake=w).catch(()=>{})});
-  function onPos(p){const first=!GPS.pos;GPS.pos=[p.coords.latitude,p.coords.longitude];GPS.acc=p.coords.accuracy;GPS.t=Date.now();GPS.err="";checkArrival();drawOverlay();if(first)refreshLive();else{const st=document.querySelector(".gpsst span:nth-child(2)");if(st)st.textContent=`Modo en ruta activo · precisión ${Math.round(GPS.acc)} m`}
-    if(GPS.follow){const q=proj(...GPS.pos);view.x=q[0]-view.w/2;view.y=q[1]-view.h/2;setVB()}}
+  function onPos(p){const first=!GPS.pos;GPS.pos=[p.coords.latitude,p.coords.longitude];GPS.acc=p.coords.accuracy;GPS.t=Date.now();GPS.err="";checkArrival();drawOverlay();if(first)refreshLive();else{const st=document.querySelector(".gpsst span:nth-child(2)");if(st)st.textContent=fueraZona(GPS.pos)?`Ubicación encontrada, pero estás a ${kmTxt(distRuta(GPS.pos))} de la ruta: el modo en ruta funcionará al llegar`:`Modo en ruta activo · precisión ${Math.round(GPS.acc)} m`}
+    if(GPS.follow&&!fueraZona(GPS.pos)){const q=proj(...GPS.pos);view.x=q[0]-view.w/2;view.y=q[1]-view.h/2;setVB()}}
   function checkArrival(){const day=DAYS.find(d=>d.id==cur);if(!day||!GPS.pos)return;
     const open=day.stops.filter(s=>!done[s.k]);if(!open.length){GPS.banner=null;gpsBar();return}
     let best=null;open.forEach(s=>{const d=hav(GPS.pos,LL[s.pt]);if(!best||d<best.d)best={s,d}});
@@ -327,7 +335,7 @@ function startTrip(V,GEO,POIS,IDX,BASE){
     if(p.ret)h+=`<p class="mute" style="margin:6px 0 0">${esc(day.regreso.texto||"Llegada estimada")}: <b>${fmtM(p.ret)}</b> (límite ${esc(day.regreso.limite)})${p.ret>p.retMax-30?". Recortad la parada de la noche.":""}</p>`;
     return h+"</div>"}
   function gpsToggleHTML(){if(!ONWEB)return"";
-    return GPS.on?`<div class="gpsst"><span class="dot"></span><span style="flex:1">${GPS.err?esc(GPS.err):GPS.pos?`Modo en ruta activo · precisión ${Math.round(GPS.acc)} m`:"Modo en ruta: buscando ubicación…"}</span><button class="btn" id="gpsoff">Desactivar</button></div>`
+    return GPS.on?`<div class="gpsst"><span class="dot"></span><span style="flex:1">${GPS.err?esc(GPS.err):GPS.pos?(fueraZona(GPS.pos)?`Ubicación encontrada, pero estás a ${kmTxt(distRuta(GPS.pos))} de la ruta: el modo en ruta funcionará al llegar`:`Modo en ruta activo · precisión ${Math.round(GPS.acc)} m`):"Modo en ruta: buscando ubicación…"}</span><button class="btn" id="gpsoff">Desactivar</button></div>`
     :`<button class="btn pri gpson" id="gpson">Activar modo en ruta (GPS)</button>`}
 
   /* ===== grupo sincronizado (Firebase) ===== */
