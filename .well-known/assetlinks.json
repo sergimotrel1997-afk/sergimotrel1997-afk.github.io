@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "io.github.sergimotrel1997afk.viajes",
+    "sha256_cert_fingerprints": ["B9:39:C1:DC:97:C0:AC:69:E8:D2:5E:70:2B:CB:3C:AF:CD:C3:26:56:12:B4:B8:25:D0:DE:58:50:91:DD:00:81"]
+  }
+}]
