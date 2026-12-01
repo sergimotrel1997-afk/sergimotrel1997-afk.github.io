@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Viajes</title>
+<meta name="theme-color" content="#1b2a5c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Viajes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="fuentes.css">
+<style>
+body{margin:0}[hidden]{display:none!important}img{max-width:100%}
+
+/* VOICE everyday travel tool, used in the car on a phone
+   IDEA a Highlands road atlas crossed with a night-drive dashboard: route coloured by the light you'll have
+   PICTURE the real road route on a drawn map of Scotland, legs coloured day / dusk / night, numbered stops
+   COLOUR indigo night band, amber daylight, heather-pink dusk, loch blue map
+   TYPE Barlow Condensed (road-sign feel) + Barlow
+   LAYOUT laptop: map sticky left, timeline right; phone: tabs, map band 42%, timeline scrolls */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c121c);--ink:light-dark(#13202b,#e6ebf1);--mute:light-dark(#566573,#9aa8b6);
+--line:light-dark(#dfe5ea,#253244);--card:light-dark(#ffffff,#121b28);--soft:light-dark(#f2f5f7,#162131);
+--band:#1b2a5c;--bandInk:#ffffff;
+--sea:light-dark(#c4dfe9,#0e2233);--land:light-dark(#f6f4ee,#1a2432);--coast:light-dark(#9fbcc8,#2b4054);--loch:light-dark(#8fc0d6,#1e4864);
+--day:light-dark(#d99400,#f3b52a);--dawn:light-dark(#e2642a,#ff9257);--dusk:light-dark(#c03a7c,#e563a0);--night:light-dark(#2d4597,#8299ff);
+--ok:light-dark(#18794e,#4cc38a);--amb:light-dark(#a35c00,#f0a040);--bad:light-dark(#b42318,#ff7b6e);--fuel:light-dark(#0f766e,#2dd4bf);--wc:light-dark(#6d28d9,#a78bfa);--acc:var(--dusk)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit}
+a{color:inherit}
+.app{display:grid;grid-template-rows:auto auto 1fr;height:100%}
+header{background:var(--band);color:var(--bandInk);padding:calc(env(safe-area-inset-top,0px) + 12px) max(4vw,16px,env(safe-area-inset-right,0px)) 0 max(4vw,16px,env(safe-area-inset-left,0px))}
+.top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font:700 clamp(26px,5vw,34px)/1.05 "Barlow Condensed",sans-serif;letter-spacing:-.01em;margin:0}
+.prog{font-size:14px;opacity:.9;white-space:nowrap}
+.prog b{font-weight:700}
+.net{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:20px;background:#f3b52a;color:#1b2a5c;font-weight:700;font-size:12px}
+.offst{padding:12px 14px;border-radius:12px;background:var(--soft);font-weight:600;margin:4px 0 8px}
+.offst.ok{background:color-mix(in srgb,var(--ok) 16%,transparent)}
+.tabs{display:flex;gap:4px;margin-top:10px;overflow-x:auto;scrollbar-width:none}
+.tabs button{flex:0 0 auto;background:transparent;border:0;border-radius:10px 10px 0 0;padding:9px 14px 10px;font:600 17px/1 "Barlow Condensed",sans-serif;color:#c9d3f0;cursor:pointer;min-height:44px}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+.tabs button small{display:block;font:500 12px/1.2 Barlow,sans-serif;opacity:.8;margin-top:3px}
+.main{display:grid;grid-template-rows:minmax(250px,42svh) 1fr;min-height:0}
+.mapwrap{position:relative;background:var(--sea);overflow:hidden;touch-action:none;border-bottom:1px solid var(--line)}
+.mapwrap svg{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
+.mapwrap svg.drag{cursor:grabbing}
+.land{fill:var(--land);stroke:var(--coast);stroke-width:1}
+.lake{fill:var(--loch);stroke:none}
+.town{fill:var(--mute);font-weight:600}
+.area{fill:var(--mute);font-style:italic;opacity:.75}
+svg text{paint-order:stroke;stroke:var(--land);stroke-linejoin:round}
+.leg{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.leg.casing{stroke:var(--land);opacity:.9}
+.mk circle{stroke:var(--land);cursor:pointer}
+.mk text{fill:#fff;stroke:none;font-weight:700;pointer-events:none;text-anchor:middle;dominant-baseline:central}
+.mk.sel circle.ring{fill:none;stroke:var(--ink)}
+.mapctl{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
+.mapctl button{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:20px;font-weight:600;cursor:pointer;box-shadow:0 1px 3px #0002}
+.legend{position:absolute;left:10px;bottom:16px;display:flex;gap:10px;flex-wrap:wrap;background:color-mix(in srgb,var(--card) 88%,transparent);border-radius:10px;padding:6px 10px;font-size:13px;font-weight:600}
+.legend i{display:inline-block;width:18px;height:4px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.list{overflow-y:auto;min-height:0;-webkit-overflow-scrolling:touch}
+.inner{padding:16px max(4vw,16px,env(safe-area-inset-right,0px)) calc(40px + env(safe-area-inset-bottom,0px)) max(4vw,16px,env(safe-area-inset-left,0px));max-width:760px}
+.dayhead h2{font:700 clamp(24px,4vw,30px)/1.1 "Barlow Condensed",sans-serif;margin:0}
+.dayhead p{margin:4px 0 0;color:var(--mute)}
+.sun{margin:16px 0 6px}
+.sunbar{position:relative;height:30px;border-radius:8px;overflow:hidden;background:var(--night)}
+.sunbar span{position:absolute;top:0;bottom:0}
+.sunbar .tk{width:2px;background:var(--bg);opacity:.85;top:auto;height:10px;bottom:0}
+.sunbar .tk.sel{height:30px;width:3px;background:var(--ink);opacity:1}
+.sunbar .now{width:3px;background:#fff;box-shadow:0 0 0 1px #000}
+.sunlab{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:4px;font-variant-numeric:tabular-nums}
+.sunlab b{color:var(--ink)}
+.nextbox{margin:14px 0 4px;padding:12px 14px;border-radius:12px;background:var(--soft);display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.nextbox .k{font-size:13px;color:var(--mute)}
+.nextbox .v{font-weight:700;font-size:17px}
+.note{margin:12px 0;padding:12px 14px;border-left:4px solid var(--dusk);background:var(--soft);border-radius:0 10px 10px 0;font-size:15px}
+.note.snow{border-color:var(--night)}
+.navlegs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr));gap:8px;margin:12px 0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);text-decoration:none;font-weight:600;font-size:15px;cursor:pointer;text-align:center}
+.btn.pri{background:var(--band);border-color:var(--band);color:#fff}
+.btn:hover{border-color:var(--mute)}
+.btn:focus-visible,.tabs button:focus-visible,.chk:focus-within{outline:3px solid var(--dusk);outline-offset:2px}
+ol.stops{list-style:none;margin:0;padding:0}
+.stop{display:grid;grid-template-columns:auto 1fr;column-gap:14px;position:relative}
+.stop .time{font:700 22px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;width:3.1em;text-align:right;padding-top:16px;white-space:nowrap}
+.stop .body{border:1px solid var(--line);border-left:5px solid var(--c);border-radius:12px;padding:12px 14px;background:var(--card);margin-top:8px;scroll-margin-top:12px}
+.stop.sel .body{box-shadow:0 0 0 2px var(--ink)}
+.stop.done .body{opacity:.62}
+.stop.done .body h3{text-decoration:line-through;text-decoration-thickness:2px}
+.row1{display:flex;gap:10px;align-items:flex-start}
+.num{flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:var(--c);color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center;margin-top:1px}
+.stop h3{font:700 20px/1.15 "Barlow Condensed",sans-serif;margin:0;flex:1}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 0}
+.tag{font-size:13px;font-weight:600;padding:2px 8px;border-radius:20px;background:var(--soft);white-space:nowrap}
+.tag.l{background:color-mix(in srgb,var(--c) 18%,transparent)}
+.stop p{margin:8px 0 0;font-size:15.5px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.acts .btn{flex:1 1 auto;min-height:40px;padding:6px 12px;font-size:14.5px}
+.chk{display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:600;font-size:15px;min-height:40px;padding:0 4px;user-select:none}
+.chk input{width:24px;height:24px;accent-color:var(--ok);margin:0}
+.next{grid-column:2;font-size:14px;color:var(--mute);padding:8px 0 0 14px;border-left:2px dashed var(--line);margin-left:16px}
+.tips h3{font:700 22px/1.1 "Barlow Condensed",sans-serif;margin:24px 0 8px}
+.tips ul{margin:0;padding:0;list-style:none}
+.tips li{padding:10px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.tips li b{font-weight:700}
+.tips .chk{align-items:flex-start;font-weight:500;padding:0}
+.tips .chk input{margin-top:1px;flex:0 0 auto}
+.small{font-size:13px;color:var(--mute);margin-top:18px}
+.confirm{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.layers{position:absolute;left:10px;top:10px;display:flex;gap:6px;flex-wrap:wrap;max-width:calc(100% - 70px)}
+.lay{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:4px 10px;border-radius:20px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 92%,transparent);font-size:13px;font-weight:600;cursor:pointer}
+.lay.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.lay i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.li-f{background:var(--fuel)}.li-w{background:var(--wc)}.li-s{background:var(--day);clip-path:polygon(50% 0,61% 38%,100% 38%,69% 61%,80% 100%,50% 76%,20% 100%,31% 61%,0 38%,39% 38%)}
+.poi text{fill:#fff;stroke:none;font-weight:700;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.poi rect{cursor:pointer}
+.star{fill:var(--day);stroke:var(--land)}
+.poibox{position:absolute;left:10px;right:60px;bottom:52px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:0 2px 10px #0003;font-size:15px;max-width:360px}
+.mute{color:var(--mute)} .fl{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600;margin-top:8px} .fl input,.fl select{font:16px Barlow,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px} .who{display:flex;gap:8px;flex-wrap:wrap} .drv{background:#f3b52a;color:#1b2a5c;border-radius:20px;padding:2px 10px;font-weight:700;font-size:13px;opacity:1} .inner{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))!important}
+.gpsbar{position:fixed;left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:20;display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--band);color:#fff;border-radius:14px;padding:10px 12px;box-shadow:0 4px 16px #0005;max-width:560px;margin:0 auto}
+.gpsbar .mute{color:#c9d3f0;font-size:14px}.gpsbar .btn{background:#fff;color:var(--band);border-color:#fff;flex:0 0 auto}
+.gpson{width:100%;margin-top:10px}
+.gpsst{display:flex;gap:10px;align-items:center;margin-top:10px;font-size:14px;font-weight:600}
+.gpsst .btn{min-height:36px;padding:4px 12px;font-size:14px}
+.dot{width:12px;height:12px;border-radius:50%;background:#2f80ff;box-shadow:0 0 0 4px color-mix(in srgb,#2f80ff 30%,transparent);flex:0 0 auto}
+.me{fill:#2f80ff;stroke:#fff}.acc{fill:#2f80ff;opacity:.15}
+.plan{margin-top:10px}
+.btn.ghost{min-height:36px;padding:4px 12px;font-size:14px;color:var(--mute)}
+.stop.skipped .body{opacity:.5}
+.v2tag{font:600 12px/1 Barlow,sans-serif;background:#f3b52a;color:#1b2a5c;border-radius:6px;padding:3px 6px;vertical-align:middle;margin-left:6px}
+.mapctl svg{position:static;width:22px;height:22px;display:block;margin:auto;pointer-events:none;cursor:pointer}
+.mmenu{position:absolute;right:58px;top:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 2px 10px #0003;padding:6px;display:flex;flex-direction:column;gap:4px;z-index:3}
+.mmenu button{display:flex;align-items:center;gap:8px;border:1px solid transparent;background:transparent;border-radius:8px;padding:6px 10px;font:600 14px/1 Barlow,sans-serif;color:var(--ink);min-height:40px;cursor:pointer;text-align:left}
+.mmenu button[aria-pressed=true]{border-color:var(--ink);background:var(--soft)}
+.mmenu i{width:28px;height:28px;border-radius:6px;display:inline-block;flex:0 0 auto;border:1px solid var(--line)}
+.mi-plano{background:var(--land)}.mi-relieve{background:linear-gradient(135deg,#c4d6aa,#b49e80 55%,#f3f3f5)}.mi-sat{background:linear-gradient(135deg,#2f4a2a,#56643c 50%,#8c8a7a)}
+.attr{position:absolute;right:0;bottom:0;font-size:9.5px;line-height:1.25;color:var(--mute);background:color-mix(in srgb,var(--card) 80%,transparent);padding:1px 5px;border-radius:4px;pointer-events:none}
+.sat-ko{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px;font-weight:600;box-shadow:0 2px 10px #0003;max-width:80%;text-align:center}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .relief{filter:brightness(.62) saturate(.85)}}
+:root[data-theme=dark] .relief{filter:brightness(.62) saturate(.85)}
+.zhint{position:absolute;left:10px;bottom:54px;font-size:12.5px;font-weight:600;background:color-mix(in srgb,var(--card) 88%,transparent);padding:3px 8px;border-radius:8px}
+.wx{margin-top:8px;font-size:14.5px;color:var(--mute)}
+.wx b{color:var(--ink);font-weight:600}
+.livebar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:16px 0 0;font-size:14px;color:var(--mute)}
+.livebar .btn{min-height:36px;padding:4px 12px;font-size:14px}
+.btn[disabled]{opacity:.5;cursor:default}
+.panel{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0;background:var(--card)}
+.panel h3{font:700 20px/1.1 "Barlow Condensed",sans-serif;margin:0 0 4px}
+.plist{list-style:none;margin:0;padding:0}
+.plist li{padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.plist li:last-child{border-bottom:0}
+.pn{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.pv{margin-top:3px}
+.rd{display:inline-block;font-size:13px;font-weight:700;padding:1px 8px;border-radius:20px;white-space:nowrap}
+.rd.ok{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
+.rd.amb{background:color-mix(in srgb,var(--amb) 18%,transparent);color:var(--amb)}
+.rd.red{background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--bad)}
+.kp{font:700 22px/1 "Barlow Condensed",sans-serif;margin-left:auto}
+@media(min-width:900px){
+.main{grid-template-rows:none;grid-template-columns:minmax(0,1.15fr) minmax(380px,1fr)}
+.mapwrap{border-bottom:0;border-right:1px solid var(--line)}
+}
+@media(max-width:520px){.sunlab .edge{display:none}.tabs button small{display:none}.tabs button{padding:10px 11px;font-size:16px}
+.stop .time{font-size:19px;width:2.7em}.stop{column-gap:10px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* ===== portada: lista de viajes ===== */
+.back{display:inline-grid;place-items:center;width:34px;height:34px;margin:0 8px 0 -4px;border-radius:10px;background:#ffffff1f;color:#fff;text-decoration:none;font:600 26px/1 Barlow,sans-serif;vertical-align:4px}
+.back:hover{background:#ffffff33}
+.home{min-height:100%;display:flex;flex-direction:column}
+.home header{padding-bottom:22px}
+.home h1{font-size:clamp(34px,8vw,46px)}
+.home .lead{margin:6px 0 0;color:#c9d3f0;max-width:40em}
+.hwrap{width:100%;max-width:760px;margin:0 auto;padding:18px max(16px,4vw) calc(28px + env(safe-area-inset-bottom,0px))}
+.hsec{font:700 15px/1 Barlow,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:22px 0 10px}
+.hsec:first-child{margin-top:4px}
+.trips{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.trip{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden;position:relative}
+.trip:hover{border-color:color-mix(in srgb,var(--tc) 55%,var(--line))}
+.trip .band{height:8px;background:var(--tc)}
+.trip .tb{padding:14px 16px 16px}
+.trip .st{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:20px;background:color-mix(in srgb,var(--tc) 16%,transparent);color:var(--ink)}
+.trip .st.now{background:#f3b52a;color:#1b2a5c}
+.trip .st.past{background:var(--soft);color:var(--mute)}
+.trip h2{font:700 27px/1.05 "Barlow Condensed",sans-serif;margin:8px 0 2px}
+.trip .dt{color:var(--mute);font-weight:600;font-size:15px}
+.trip p{margin:8px 0 0}
+.trip .pg{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:14px;color:var(--mute)}
+.trip .pg i{flex:1;height:6px;border-radius:6px;background:var(--soft);overflow:hidden}
+.trip .pg i b{display:block;height:100%;background:var(--ok)}
+.trip .go{position:absolute;right:16px;top:24px;font:600 26px/1 Barlow,sans-serif;color:var(--mute)}
+.hempty{padding:16px;border-radius:12px;background:var(--soft);color:var(--mute)}
+.hfoot{margin-top:26px;font-size:14px;color:var(--mute)}
+
+</style>
+</head>
+<body>
+<div class="home" id="home" hidden>
+<header><h1>Viajes</h1><p class="lead">Cada viaje con su ruta, mapa sin conexión, tiempo y grupo compartido.</p></header>
+<main class="hwrap" id="hlist"><p class="mute">Cargando…</p></main>
+</div>
+<div class="app" id="trip" hidden><div class="gpsbar" id="gpsbar" hidden></div>
+<header>
+  <div class="top"><h1><a class="back" id="back" href="./?inicio" aria-label="Todos los viajes">‹</a><span id="ttl"></span></h1><div class="prog" id="prog"></div><div class="prog drv" id="drv" hidden></div></div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+</header>
+<div class="main" id="main">
+  <div class="mapwrap" id="mapwrap">
+    <svg id="map" aria-label="Mapa de la ruta"><g id="g-base"></g><g id="g-legs"></g><g id="g-lab"></g><g id="g-mk"></g></svg>
+    <div class="layers" id="layers"></div><div class="poibox" id="poibox" hidden></div><div class="zhint" id="zhint" hidden></div><div class="mapctl"><button id="zme" aria-label="Centrar en mi posición" hidden style="font-size:15px">◎</button><button id="zin" aria-label="Acercar">+</button><button id="zout" aria-label="Alejar">−</button><button id="zfit" aria-label="Ver la ruta entera" style="font-size:15px">⤢</button><button id="zmode" aria-label="Tipo de mapa" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg></button></div><div class="mmenu" id="mmenu" hidden></div><div class="attr" id="attr" hidden></div><div class="sat-ko" id="satko" hidden>El satélite necesita cobertura. Sin conexión, usad Relieve.</div>
+    <div class="legend"><span><i style="background:var(--dawn)"></i>Amanecer</span><span><i style="background:var(--day)"></i>Con luz</span><span><i style="background:var(--dusk)"></i>Atardecer</span><span><i style="background:var(--night)"></i>De noche</span></div>
+  </div>
+  <div class="list" id="list"><div class="inner" id="content"></div></div>
+</div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
