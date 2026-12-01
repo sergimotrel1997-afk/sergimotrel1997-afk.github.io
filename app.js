@@ -289,17 +289,27 @@ function startTrip(V,GEO,POIS,IDX,BASE){
   const fmtM=m=>{m=Math.round(m);return Math.floor(m/60)+":"+String(((m%60)+60)%60).padStart(2,"0")};
   const kmTxt=d=>d<1000?Math.round(d/10)*10+" m":f1(d/1000)+" km";
   function geoErr(e){const m=e&&e.message?` (${e.message})`:"";
-    return e.code==1?"Sin permiso de ubicación. En la APK: Ajustes > Aplicaciones > Viajes > Permisos > Ubicación. En Chrome: candado junto a la dirección > Permisos > Ubicación."+m
+    return e.code==1?"No consigo tu ubicación. Comprueba que la ubicación del móvil está activada; si lo está, revisa el permiso. En la APK: Ajustes > Aplicaciones > Viajes > Permisos > Ubicación. En Chrome: candado junto a la dirección > Permisos > Ubicación."+m
       :e.code==2?"El móvil no da la posición: comprueba que la ubicación está activada en los ajustes rápidos"+m+"."
       :"Buscando señal GPS… tarda más de lo normal (error 3"+m+")."}
+  /* Mientras no hay posición se reintenta cada pocos segundos (por si activas la ubicación después);
+     el aviso detallado solo sale si pasan 15 s sin posición desde que activas el modo o vuelves a la app. */
+  const GPS_ESPERA=15000;let gpsRetry=null;
+  function gpsMsg(){if(GPS.pos||!GPS.lastErr)return"";
+    return Date.now()-GPS.t0<GPS_ESPERA?"Buscando ubicación… Si la tienes desactivada, actívala en los ajustes rápidos del móvil: te localizo en cuanto esté.":geoErr(GPS.lastErr)}
+  function gpsShow(){const m=gpsMsg();if(m===GPS.err)return;GPS.err=m;refreshLive()}
+  function gpsWatch(){if(watchId!=null)navigator.geolocation.clearWatch(watchId);
+    navigator.geolocation.getCurrentPosition(p=>{if(!GPS.pos)onPos(p)},e=>{if(!GPS.pos){GPS.lastErr=e;gpsShow()}},{enableHighAccuracy:false,maximumAge:600000,timeout:10000});
+    watchId=navigator.geolocation.watchPosition(onPos,e=>{if(GPS.pos)return;GPS.lastErr=e;gpsShow()},{enableHighAccuracy:true,maximumAge:10000,timeout:30000})}
   function gpsStart(){if(!navigator.geolocation){GPS.err="Este navegador no da la ubicación.";refreshLive();return}
-    GPS.on=true;GPS.err="";try{localStorage.setItem(KEY+"-gps","1")}catch(e){}
-    navigator.geolocation.getCurrentPosition(p=>{if(!GPS.pos)onPos(p)},()=>{},{enableHighAccuracy:false,maximumAge:600000,timeout:10000});
-    watchId=navigator.geolocation.watchPosition(onPos,e=>{if(GPS.pos)return;GPS.err=geoErr(e);refreshLive()},{enableHighAccuracy:true,maximumAge:10000,timeout:30000});
+    GPS.on=true;GPS.err="";GPS.lastErr=null;GPS.t0=Date.now();try{localStorage.setItem(KEY+"-gps","1")}catch(e){}
+    gpsWatch();clearInterval(gpsRetry);
+    gpsRetry=setInterval(()=>{if(!GPS.on||GPS.pos){clearInterval(gpsRetry);gpsRetry=null;return}if(GPS.lastErr)gpsWatch();gpsShow()},4000);
     try{navigator.wakeLock&&navigator.wakeLock.request("screen").then(w=>wake=w).catch(()=>{})}catch(e){}
     refreshLive()}
-  function gpsStop(){GPS.on=false;GPS.pos=null;GPS.banner=null;if(watchId!=null)navigator.geolocation.clearWatch(watchId);watchId=null;try{wake&&wake.release();localStorage.removeItem(KEY+"-gps")}catch(e){}refreshLive();drawOverlay();gpsBar()}
-  document.addEventListener("visibilitychange",()=>{if(GPS.on&&document.visibilityState=="visible"&&navigator.wakeLock)navigator.wakeLock.request("screen").then(w=>wake=w).catch(()=>{})});
+  function gpsStop(){GPS.on=false;GPS.pos=null;GPS.lastErr=null;clearInterval(gpsRetry);gpsRetry=null;GPS.banner=null;if(watchId!=null)navigator.geolocation.clearWatch(watchId);watchId=null;try{wake&&wake.release();localStorage.removeItem(KEY+"-gps")}catch(e){}refreshLive();drawOverlay();gpsBar()}
+  document.addEventListener("visibilitychange",()=>{if(!GPS.on||document.visibilityState!="visible")return;if(navigator.wakeLock)navigator.wakeLock.request("screen").then(w=>wake=w).catch(()=>{});
+    if(!GPS.pos){GPS.t0=Date.now();GPS.lastErr=null;gpsShow();gpsWatch()}});
   function onPos(p){const first=!GPS.pos;GPS.pos=[p.coords.latitude,p.coords.longitude];GPS.acc=p.coords.accuracy;GPS.t=Date.now();GPS.err="";checkArrival();drawOverlay();if(first)refreshLive();else{const st=document.querySelector(".gpsst span:nth-child(2)");if(st)st.textContent=fueraZona(GPS.pos)?`Ubicación encontrada, pero estás a ${kmTxt(distRuta(GPS.pos))} de la ruta: el modo en ruta funcionará al llegar`:`Modo en ruta activo · precisión ${Math.round(GPS.acc)} m`}
     if(GPS.follow&&!fueraZona(GPS.pos)){const q=proj(...GPS.pos);view.x=q[0]-view.w/2;view.y=q[1]-view.h/2;setVB()}}
   function checkArrival(){const day=DAYS.find(d=>d.id==cur);if(!day||!GPS.pos)return;
