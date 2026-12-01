@@ -1,8 +1,8 @@
 {
   "packageId": "io.github.sergimotrel1997afk.viajes",
   "host": "sergimotrel1997-afk.github.io",
-  "name": "Viajes",
-  "launcherName": "Viajes",
+  "name": "ViajApp",
+  "launcherName": "ViajApp",
   "display": "standalone",
   "orientation": "default",
   "themeColor": "#1b2a5c",
@@ -21,8 +21,8 @@
     "path": "/mnt/project-files/viajes-apk/viajes-android.keystore",
     "alias": "viajes"
   },
-  "appVersionName": "1.0.1",
-  "appVersionCode": 2,
+  "appVersionName": "1.1.0",
+  "appVersionCode": 3,
   "shortcuts": [
     {
       "name": "Highlands en coche",
@@ -50,5 +50,5 @@
   "fileHandlers": [],
   "launchHandlerClientMode": "",
   "displayOverride": [],
-  "appVersion": "1.0.1"
+  "appVersion": "1.1.0"
 }

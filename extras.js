@@ -1,4 +1,4 @@
-/* Viajes: extras comunes a todos los viajes.
+/* ViajApp: extras comunes a todos los viajes.
    - Botón SOS: ubicación lista para enviar (también por SMS, sin datos), teléfonos del país y del viaje,
      y urgencias más cercanas.
    - Chuleta de conducir por la izquierda (solo si el país del viaje conduce por la izquierda).
@@ -34,7 +34,7 @@ function setPos(p){const n={lat:p.coords.latitude,lon:p.coords.longitude,acc:p.c
 function locate(){const g=C.getPos&&C.getPos();if(g&&Date.now()-g.t<120e3){pos=g;render()}
   if(!navigator.geolocation){err="Este navegador no da la ubicación.";render();return}
   stopWatch();err="";t0=Date.now();watching=true;
-  const fail=e=>{lastErr=`Código ${e.code}${e.message?": "+e.message:""}`;if(e.code==1){stopWatch();watching=false;err="Sin permiso de ubicación. Actívalo en Ajustes del móvil > Aplicaciones > (Viajes o Chrome) > Permisos > Ubicación, y vuelve a intentarlo."}
+  const fail=e=>{lastErr=`Código ${e.code}${e.message?": "+e.message:""}`;if(e.code==1){stopWatch();watching=false;err="Sin permiso de ubicación. Actívalo en Ajustes del móvil > Aplicaciones > (ViajApp o Chrome) > Permisos > Ubicación, y vuelve a intentarlo."}
     if(!pos){const g=C.getPos&&C.getPos();if(g)pos=g}if(open=="sos")render()};
   // 1) posición rápida (wifi o antenas, o la última conocida), 2) GPS preciso que se va afinando
   navigator.geolocation.getCurrentPosition(setPos,fail,{enableHighAccuracy:false,maximumAge:600000,timeout:10000});

@@ -1,4 +1,4 @@
-/* Viajes: un solo motor para todos los viajes.
+/* ViajApp: un solo motor para todos los viajes.
    Cada viaje vive en viajes/<id>/ (viaje.json, mapa.json, pois.json y el relieve).
    La lista de viajes está en viajes/index.json. Ver README.md. */
 (function(){
@@ -21,7 +21,7 @@ try{if("serviceWorker" in navigator&&(location.protocol=="https:"||ONWEB)&&!/cla
   setOff("wait","Guardando la app en este móvil…");
   navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(()=>setOff("ok","✓ Guardada en este móvil: funciona sin cobertura.")).catch(()=>setOff("no","No se ha podido guardar para usar sin conexión. Dejad la pestaña abierta."))}}catch(e){}
 
-function fail(msg){document.title="Viajes";$("trip").hidden=true;$("home").hidden=false;$("hlist").innerHTML=`<div class="hempty">${msg}</div><p class="hfoot"><a href="./?inicio">Ver todos los viajes</a></p>`}
+function fail(msg){document.title="ViajApp";$("trip").hidden=true;$("home").hidden=false;$("hlist").innerHTML=`<div class="hempty">${msg}</div><p class="hfoot"><a href="./?inicio">Ver todos los viajes</a></p>`}
 
 /* ===== portada ===== */
 function estado(t,hoy){if(hoy<t.ini){const n=dias(hoy,t.ini);return{c:"fut",txt:n==1?"Mañana":n<=60?`Faltan ${n} días`:"Próximo"}}
@@ -31,7 +31,7 @@ function progreso(V){let done={};try{done=JSON.parse(localStorage.getItem(V.clav
   const all=[];V.dias.filter(d=>!d.alternativo).forEach(d=>d.stops.forEach((s,i)=>all.push(d.id+"-"+(i+1))));
   const n=all.filter(k=>done[k]&&done[k]!=="skip").length;return{n,tot:all.length}}
 function renderHome(IDX){
-  document.title=IDX.titulo||"Viajes";$("trip").hidden=true;$("home").hidden=false;
+  document.title=IDX.titulo||"ViajApp";$("trip").hidden=true;$("home").hidden=false;
   const hoy=hoyISO();const T=(IDX.viajes||[]).filter(t=>!t.oculto);
   const fut=T.filter(t=>t.fin>=hoy).sort((a,b)=>a.ini<b.ini?-1:1),pas=T.filter(t=>t.fin<hoy).sort((a,b)=>a.ini<b.ini?1:-1);
   const card=t=>{const e=estado(t,hoy);return `<li><a class="trip" href="./?v=${encodeURIComponent(t.id)}" style="--tc:${esc(t.color||"#1b2a5c")}"><div class="band"></div><div class="tb">
@@ -289,7 +289,7 @@ function startTrip(V,GEO,POIS,IDX,BASE){
   const fmtM=m=>{m=Math.round(m);return Math.floor(m/60)+":"+String(((m%60)+60)%60).padStart(2,"0")};
   const kmTxt=d=>d<1000?Math.round(d/10)*10+" m":f1(d/1000)+" km";
   function geoErr(e){const m=e&&e.message?` (${e.message})`:"";
-    return e.code==1?"No consigo tu ubicación. Comprueba que la ubicación del móvil está activada; si lo está, revisa el permiso. En la APK: Ajustes > Aplicaciones > Viajes > Permisos > Ubicación. En Chrome: candado junto a la dirección > Permisos > Ubicación."+m
+    return e.code==1?"No consigo tu ubicación. Comprueba que la ubicación del móvil está activada; si lo está, revisa el permiso. En la APK: Ajustes > Aplicaciones > ViajApp > Permisos > Ubicación. En Chrome: candado junto a la dirección > Permisos > Ubicación."+m
       :e.code==2?"El móvil no da la posición: comprueba que la ubicación está activada en los ajustes rápidos"+m+"."
       :"Buscando señal GPS… tarda más de lo normal (error 3"+m+")."}
   /* Mientras no hay posición se reintenta cada pocos segundos (por si activas la ubicación después);

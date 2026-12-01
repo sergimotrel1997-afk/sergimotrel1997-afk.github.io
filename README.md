@@ -1,4 +1,4 @@
-# Viajes
+# ViajApp
 
 Web app de itinerarios de viaje. Una sola base de código para todos los viajes: cada viaje es una carpeta de datos dentro de `viajes/`. Funciona sin conexión (abrid la página una vez con cobertura y añadidla a la pantalla de inicio).
 
