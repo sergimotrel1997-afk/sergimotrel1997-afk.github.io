@@ -1,0 +1,1169 @@
+{
+ "id": "highlands",
+ "nombre": "Highlands en coche",
+ "corto": "Highlands",
+ "color": "#1b2a5c",
+ "zonaHoraria": "Europe/London",
+ "clave": "highlands-2026-v2",
+ "claveAntigua": "highlands-2026-v1",
+ "claveDatos": "highlands-live-v1",
+ "proyeccion": {
+  "lat0": 56.7,
+  "lon0": -4
+ },
+ "mapa": {
+  "relieve": {
+   "lo": "relieve-lo.jpg",
+   "hi": "relieve.jpg",
+   "box": [
+    -122.23,
+    -144.72,
+    275.03,
+    267.17
+   ],
+   "atribucion": "Relieve: Copernicus DEM © DLR, Airbus (UE/ESA)"
+  },
+  "zonaSatelite": [
+   -7.2,
+   55.3,
+   -1.0,
+   58.4
+  ],
+  "aviso": "Acercad para ver gasolineras y baños",
+  "zona": [
+   -7.2,
+   55.3,
+   -1.0,
+   58.4
+  ],
+  "paleta": "invierno",
+  "pueblos": {
+   "Edimburgo": [
+    55.95,
+    -3.19
+   ],
+   "Stirling": [
+    56.12,
+    -3.94
+   ],
+   "Perth": [
+    56.396,
+    -3.43
+   ],
+   "Dundee": [
+    56.462,
+    -2.97
+   ],
+   "Aberdeen": [
+    57.15,
+    -2.1
+   ],
+   "Inverness": [
+    57.48,
+    -4.22
+   ],
+   "Fort William": [
+    56.82,
+    -5.105
+   ],
+   "Aviemore": [
+    57.195,
+    -3.83
+   ],
+   "Pitlochry": [
+    56.703,
+    -3.735
+   ],
+   "Oban": [
+    56.415,
+    -5.47
+   ],
+   "Glasgow": [
+    55.86,
+    -4.25
+   ]
+  },
+  "zonas": {
+   "Cairngorms": [
+    57.08,
+    -3.65
+   ],
+   "Rannoch Moor": [
+    56.62,
+    -4.68
+   ],
+   "Great Glen": [
+    57.0,
+    -4.95
+   ],
+   "Trossachs": [
+    56.24,
+    -4.42
+   ],
+   "Mar del Norte": [
+    56.55,
+    -1.75
+   ],
+   "Moray Firth": [
+    57.72,
+    -3.6
+   ]
+  }
+ },
+ "luz": {
+  "inicio": "7:00",
+  "fin": "23:30",
+  "alba": "8:05",
+  "amanece": "8:50",
+  "ocaso": "15:35",
+  "noche": "16:25"
+ },
+ "lugares": {
+  "lubnaig": [
+   56.2866,
+   -4.28406
+  ],
+  "dochart": [
+   56.46424,
+   -4.31935
+  ],
+  "welly": [
+   56.43832,
+   -4.71183
+  ],
+  "tulla": [
+   56.55558,
+   -4.74628
+  ],
+  "sisters": [
+   56.6694,
+   -5.0052
+  ],
+  "lochan": [
+   56.68759,
+   -5.09665
+  ],
+  "fortwilliam": [
+   56.81807,
+   -5.10952
+  ],
+  "augustus": [
+   57.14655,
+   -4.68225
+  ],
+  "clava": [
+   57.47343,
+   -4.07207
+  ],
+  "culloden": [
+   57.47654,
+   -4.10012
+  ],
+  "nessbank": [
+   57.47384,
+   -4.22932
+  ],
+  "queensferry": [
+   56.00293,
+   -3.41386
+  ],
+  "meikleour": [
+   56.53035,
+   -3.36508
+  ],
+  "blairgowrie": [
+   56.58901,
+   -3.33376
+  ],
+  "spittal": [
+   56.81416,
+   -3.4673
+  ],
+  "braemar": [
+   57.00586,
+   -3.4006
+  ],
+  "crathie": [
+   57.0386,
+   -3.2186
+  ],
+  "ballater": [
+   57.04992,
+   -3.04069
+  ],
+  "dunnottar": [
+   56.94526,
+   -2.20542
+  ],
+  "harbour": [
+   56.96108,
+   -2.20201
+  ],
+  "marischal": [
+   57.14953,
+   -2.09684
+  ],
+  "dundeevna": [
+   56.4573,
+   -2.9667
+  ],
+  "dunkeld": [
+   56.56512,
+   -3.58964
+  ],
+  "hermitage": [
+   56.56092,
+   -3.60788
+  ],
+  "killiecrankie": [
+   56.7424,
+   -3.7716
+  ],
+  "pitdam": [
+   56.70127,
+   -3.73989
+  ],
+  "waverley": [
+   55.9519,
+   -3.1904
+  ],
+  "buachaille": [
+   56.638,
+   -4.86
+  ],
+  "commando": [
+   56.8916,
+   -4.9327
+  ],
+  "urquhart": [
+   57.3242,
+   -4.4418
+  ],
+  "hootananny": [
+   57.479,
+   -4.2262
+  ],
+  "glenshee": [
+   56.8797,
+   -3.4175
+  ],
+  "linndee": [
+   56.9893,
+   -3.5465
+  ],
+  "warmem": [
+   56.9541,
+   -2.2103
+  ],
+  "queensview": [
+   56.7165,
+   -3.857
+  ],
+  "drumochter": [
+   56.866,
+   -4.235
+  ],
+  "abbeach": [
+   57.156,
+   -2.077
+  ]
+ },
+ "radios": {
+  "fortwilliam": 900,
+  "nessbank": 900,
+  "hootananny": 700,
+  "braemar": 800,
+  "ballater": 800,
+  "pitdam": 800,
+  "harbour": 700,
+  "dundeevna": 1500,
+  "waverley": 800,
+  "queensferry": 1500,
+  "dunkeld": 700,
+  "tulla": 700,
+  "buachaille": 700,
+  "sisters": 600,
+  "urquhart": 700,
+  "clava": 900
+ },
+ "nombresMaps": {
+  "Loch Lubnaig viewpoint": "56.2866,-4.28406",
+  "Blairgowrie petrol station": "56.58901,-3.33376",
+  "Falls of Dochart Killin": "Falls of Dochart, Killin",
+  "Green Welly Stop Tyndrum": "The Green Welly Stop, Tyndrum",
+  "Loch Tulla viewpoint A82": "Loch Tulla Viewpoint",
+  "Buachaille Etive Mor viewpoint A82": "Buachaille Etive Mòr Viewpoint",
+  "Three Sisters viewpoint Glencoe": "Three Sisters Viewpoint, Glencoe",
+  "Commando Memorial Spean Bridge": "Commando Memorial, Spean Bridge",
+  "Fort Augustus locks": "Fort Augustus Locks",
+  "The Hermitage Dunkeld": "The Hermitage, Dunkeld",
+  "Queen's View Loch Tummel": "Queen's View, Loch Tummel"
+ },
+ "nombresFotos": {
+  "lubnaig": "Loch Lubnaig",
+  "dochart": "Falls of Dochart",
+  "welly": "The Green Welly Stop Tyndrum",
+  "tulla": "Loch Tulla",
+  "buachaille": "Buachaille Etive Mòr",
+  "sisters": "Three Sisters of Glen Coe",
+  "lochan": "Glencoe Lochan",
+  "fortwilliam": "Fort William",
+  "commando": "Commando Memorial",
+  "augustus": "Fort Augustus Locks",
+  "urquhart": "Urquhart Castle",
+  "clava": "Clava Cairns",
+  "nessbank": "Ness Islands Inverness",
+  "hootananny": "Hootananny Inverness",
+  "waverley": "Edinburgh Waverley",
+  "queensferry": "Queensferry Crossing",
+  "meikleour": "Meikleour Beech Hedges",
+  "blairgowrie": "Blairgowrie",
+  "spittal": "Spittal of Glenshee",
+  "glenshee": "Cairnwell Pass",
+  "braemar": "Braemar",
+  "linndee": "Linn of Dee",
+  "crathie": "Crathie Kirk",
+  "ballater": "Ballater",
+  "dunnottar": "Dunnottar Castle",
+  "warmem": "Stonehaven War Memorial",
+  "harbour": "Stonehaven Harbour",
+  "dundeevna": "V&A Dundee",
+  "dunkeld": "Dunkeld Cathedral",
+  "hermitage": "The Hermitage Dunkeld",
+  "killiecrankie": "Soldier's Leap Killiecrankie",
+  "queensview": "Queen's View Loch Tummel",
+  "pitdam": "Pitlochry Dam Fish Ladder"
+ },
+ "tiempo": {
+  "enlaces": [
+   [
+    "Traffic Scotland",
+    "https://trafficscotland.org/"
+   ],
+   [
+    "Avisos Met Office",
+    "https://weather.metoffice.gov.uk/warnings-and-advice/uk-warnings"
+   ]
+  ],
+  "viento": {
+   "pt": "dunnottar",
+   "parada": "Dunnottar",
+   "rachas": 60,
+   "texto": "el castillo puede cerrar por viento, pero se ve igual desde el acantilado."
+  }
+ },
+ "auroras": {
+  "auroraWatchUK": true,
+  "enlace": [
+   "AuroraWatch UK",
+   "https://aurorawatch.lancs.ac.uk/"
+  ]
+ },
+ "grupo": {
+  "personas": 5,
+  "primero": "Sergio",
+  "conductores": true,
+  "mensaje": "Nuestra app del viaje por los Highlands: "
+ },
+ "consejos": {
+  "pestana": "Conductores · lista",
+  "titulo": "Para los conductores",
+  "subtitulo": "Nissan Juke manual · kilometraje ilimitado · dos conductores",
+  "lista": [
+   [
+    "Por la izquierda.",
+    "La palanca va en la mano izquierda. En las rotondas se gira en sentido horario y se cede el paso a quien viene por la derecha."
+   ],
+   [
+    "Límites:",
+    "60 mph (97 km/h) en carretera normal y 70 mph (113 km/h) en autovía. La A9 y la A82 tienen radares de tramo."
+   ],
+   [
+    "Carreteras de un carril",
+    "(Linn of Dee): se usan los «passing places» para dejar pasar y nunca se aparca en ellos."
+   ],
+   [
+    "Puntos altos con riesgo de nieve:",
+    "Rannoch Moor (A82), Drumochter (A9) y Glenshee (A93). Mirad Traffic Scotland y el Met Office la noche antes."
+   ],
+   [
+    "Gasolina:",
+    "Tyndrum o Fort William e Inverness el domingo; Blairgowrie y Stonehaven o Dundee el lunes. Fuera de las ciudades hay pocas gasolineras."
+   ],
+   [
+    "De noche,",
+    "ciervos en la A9 y la A93. Luces largas cuando se pueda."
+   ],
+   [
+    "Relevos:",
+    "uno hasta Fort William y el otro hasta Edimburgo el domingo; uno hasta Ballater y el otro la vuelta el lunes."
+   ]
+  ],
+  "antes": [
+   "Los dos conductores en el contrato, con sus carnets y la tarjeta del titular.",
+   "Preguntad cómo dejar las llaves a las 23:30 (seguramente buzón).",
+   "Dónde duerme el coche el domingo: parking cubierto (NCP, Q-Park) o el del apartamento.",
+   "Mapas de Google descargados sin conexión: en Rannoch Moor y Glenshee no hay cobertura.",
+   "Bocadillos para el mediodía, agua, abrigo, guantes, manta, linternas y cargadores.",
+   "Reservad la cena del domingo en Inverness.",
+   "Si hay cielo despejado, mirad AuroraWatch UK: en diciembre a veces hay auroras en Drumochter."
+  ],
+  "sinCobertura": "La navegación paso a paso es de Google Maps: descargad antes el mapa sin conexión de las Highlands en la app de Google Maps.",
+  "fuentes": "Horarios aproximados. Horas de sol: timeanddate (Highlands, diciembre). Precios y horarios de invierno consultados en noviembre de 2026 en las webs oficiales de Historic Environment Scotland, National Trust for Scotland y Dunnottar Castle. Mapa: Natural Earth; rutas: OpenStreetMap (OSRM). Relieve: elaborado con Copernicus WorldDEM-90 © DLR e.V. 2010-2014 y © Airbus Defence and Space GmbH 2014-2018, proporcionado bajo COPERNICUS por la Unión Europea y la ESA. Satélite: Esri World Imagery (Esri, Maxar, Earthstar Geographics)."
+ },
+ "dias": [
+  {
+   "id": "dia1",
+   "tab": "Dom 13",
+   "sub": "Glencoe · Inverness",
+   "title": "Glencoe, Loch Ness e Inverness",
+   "meta": "Recogida 7:30 en Waverley · unos 600 km · 8 h al volante · llegada 22:30",
+   "note": "Si vais con retraso, quitad Killin y Glencoe Lochan antes que el Loch Ness con luz. El viaducto de Glenfinnan (el del tren de Harry Potter) añadiría 1 h 15 y os haría llegar al Loch Ness de noche.",
+   "legs": [
+    {
+     "n": "Edimburgo → Glencoe",
+     "o": "Edinburgh Waverley station",
+     "d": "Three Sisters viewpoint Glencoe",
+     "w": [
+      "Falls of Dochart Killin",
+      "Green Welly Stop Tyndrum"
+     ]
+    },
+    {
+     "n": "Glencoe → Loch Ness",
+     "o": "Three Sisters viewpoint Glencoe",
+     "d": "Urquhart Castle",
+     "w": [
+      "Glencoe Lochan",
+      "Commando Memorial Spean Bridge",
+      "Fort Augustus"
+     ]
+    },
+    {
+     "n": "Loch Ness → Inverness",
+     "o": "Urquhart Castle",
+     "d": "Inverness city centre",
+     "w": [
+      "Clava Cairns"
+     ]
+    },
+    {
+     "n": "Inverness → Edimburgo",
+     "o": "Inverness city centre",
+     "d": "Edinburgh",
+     "w": []
+    }
+   ],
+   "stops": [
+    {
+     "t": "7:30",
+     "n": "Recogida en Waverley",
+     "l": "night",
+     "q": "Edinburgh Waverley station",
+     "pt": "waverley",
+     "d": "Revisad el coche (fotos de golpes y nivel de gasolina) y comprobad si es gasolina o diésel. Salida a las 7:50 como tarde.",
+     "next": "M9 hacia Stirling y A84 a Callander · 1 h 20"
+    },
+    {
+     "t": "9:10",
+     "n": "Callander y Loch Lubnaig",
+     "l": "day",
+     "price": "Gratis",
+     "q": "Loch Lubnaig viewpoint",
+     "pt": "lubnaig",
+     "leg": "waverley>lubnaig",
+     "d": "Amanece al entrar en los Trossachs. Desde la M9 se ven el castillo de Stirling y el Wallace Monument.",
+     "next": "A84 y A85, desvío corto por la A827 · 35 min"
+    },
+    {
+     "t": "9:45",
+     "n": "Falls of Dochart (Killin)",
+     "l": "day",
+     "price": "Gratis",
+     "q": "Falls of Dochart Killin",
+     "pt": "dochart",
+     "leg": "lubnaig>dochart",
+     "d": "Cascadas bajo el puente de piedra del pueblo. 20 minutos.",
+     "next": "A85 y A82 · 35 min"
+    },
+    {
+     "t": "10:30",
+     "n": "Tyndrum · Green Welly Stop",
+     "l": "day",
+     "q": "Green Welly Stop Tyndrum",
+     "pt": "welly",
+     "leg": "dochart>welly",
+     "d": "Gasolina, baño y café. Máximo 25 minutos: la luz manda.",
+     "next": "A82 hacia el norte · 15 min"
+    },
+    {
+     "t": "11:00",
+     "n": "Loch Tulla y Rannoch Moor",
+     "l": "day",
+     "price": "Gratis",
+     "q": "Loch Tulla viewpoint A82",
+     "pt": "tulla",
+     "leg": "welly>tulla",
+     "d": "Mirador sobre el lago en la subida desde Bridge of Orchy y después el páramo más salvaje de Escocia.",
+     "next": "A82 · 20 min"
+    },
+    {
+     "t": "11:25",
+     "n": "Buachaille Etive Mòr",
+     "l": "day",
+     "price": "Gratis",
+     "q": "Buachaille Etive Mor viewpoint A82",
+     "pt": "buachaille",
+     "leg": "tulla>buachaille",
+     "d": "La montaña piramidal que abre Glencoe. Apartadero en el cruce con Glen Etive.",
+     "next": "A82 · 10 min"
+    },
+    {
+     "t": "11:45",
+     "n": "Three Sisters (Glencoe)",
+     "l": "day",
+     "price": "Gratis",
+     "q": "Three Sisters viewpoint Glencoe",
+     "pt": "sisters",
+     "leg": "buachaille>sisters",
+     "d": "El mirador clásico del valle, con aparcamiento junto a la A82. 20 minutos.",
+     "next": "A82 · 10 min"
+    },
+    {
+     "t": "12:20",
+     "n": "Glencoe Lochan",
+     "l": "day",
+     "price": "Gratis",
+     "q": "Glencoe Lochan car park",
+     "pt": "lochan",
+     "leg": "sisters>lochan",
+     "d": "Paseo de 30 minutos entre pinos alrededor de un lago con las montañas reflejadas.",
+     "next": "A82 por Ballachulish · 30 min"
+    },
+    {
+     "t": "13:20",
+     "n": "Fort William",
+     "l": "day",
+     "q": "Fort William High Street",
+     "pt": "fortwilliam",
+     "leg": "lochan>fortwilliam",
+     "d": "Comida rápida o bocadillos. El Ben Nevis, el pico más alto del Reino Unido, está encima del pueblo.",
+     "next": "A82 · 15 min"
+    },
+    {
+     "t": "13:50",
+     "n": "Commando Memorial",
+     "l": "day",
+     "price": "Gratis",
+     "q": "Commando Memorial Spean Bridge",
+     "pt": "commando",
+     "leg": "fortwilliam>commando",
+     "d": "Monumento con vista panorámica del Ben Nevis y la cordillera de Nevis.",
+     "next": "A82 por el Great Glen · 40 min"
+    },
+    {
+     "t": "14:40",
+     "n": "Fort Augustus",
+     "l": "day",
+     "price": "Gratis",
+     "q": "Fort Augustus locks",
+     "pt": "augustus",
+     "leg": "commando>augustus",
+     "d": "Escalera de esclusas del Canal de Caledonia y primera vista del Loch Ness desde el muelle.",
+     "next": "A82 junto al lago · 30 min"
+    },
+    {
+     "t": "15:30",
+     "n": "Urquhart Castle",
+     "l": "dusk",
+     "price": "Gratis desde fuera",
+     "q": "Urquhart Castle",
+     "pt": "urquhart",
+     "leg": "augustus>urquhart",
+     "d": "Las ruinas sobre el Loch Ness justo al ocaso (15:35). Fotos desde los apartaderos de la A82 al sur del castillo. Entrar cuesta 14 a 16 £ y no hay tarifa de estudiante.",
+     "next": "A82 a Inverness y B9006 · 40 min"
+    },
+    {
+     "t": "16:15",
+     "n": "Culloden y Clava Cairns",
+     "l": "dusk",
+     "price": "Gratis",
+     "q": "Clava Cairns",
+     "pt": "clava",
+     "leg": "urquhart>clava",
+     "d": "Campo de la última batalla jacobita (1746) y círculos de piedra de 4.000 años en la hora azul. Llevad linternas.",
+     "next": "B9006 de vuelta a Inverness · 15 min"
+    },
+    {
+     "t": "17:00",
+     "n": "Inverness de noche",
+     "l": "night",
+     "price": "Gratis",
+     "q": "Ness Bank Inverness",
+     "pt": "nessbank",
+     "leg": "clava>nessbank",
+     "d": "Paseo por el río Ness y las Ness Islands, catedral de St Andrew, jardines del castillo (gratis), Victorian Market y luces navideñas.",
+     "next": "A pie"
+    },
+    {
+     "t": "18:00",
+     "n": "Cena en Inverness",
+     "l": "night",
+     "q": "Hootananny Inverness",
+     "pt": "hootananny",
+     "d": "Reservad: en domingo y en invierno muchas cocinas cierran pronto. Hootananny suele tener música tradicional en directo. Cambio de conductor aquí.",
+     "next": "Repostad y salid por la A9 · 3 h"
+    },
+    {
+     "t": "22:30",
+     "n": "Llegada a Edimburgo",
+     "l": "night",
+     "q": "Edinburgh",
+     "pt": "waverley",
+     "leg": "nessbank>waverley",
+     "d": "Por Aviemore, el puerto de Drumochter y Pitlochry. Ojo con los ciervos en la A9 de noche. Aparcad el coche para el día siguiente."
+    }
+   ],
+   "fecha": "2026-12-13",
+   "puertos": [
+    {
+     "n": "Rannoch Moor (A82)",
+     "pt": "tulla",
+     "t": "11:00"
+    },
+    {
+     "n": "Glencoe (A82)",
+     "pt": "sisters",
+     "t": "11:45"
+    },
+    {
+     "n": "Drumochter (A9), a la vuelta",
+     "pt": "drumochter",
+     "t": "20:30"
+    }
+   ],
+   "oscuro": [
+    {
+     "n": "Clava Cairns",
+     "pt": "clava",
+     "t": "17:00",
+     "d": "Círculos de piedra lejos de farolas. Mirad al norte con las linternas apagadas."
+    },
+    {
+     "n": "Puerto de Drumochter (A9)",
+     "pt": "drumochter",
+     "t": "20:30",
+     "d": "El tramo más alto y oscuro de la vuelta. Parad solo en un apartadero grande (lay-by) y apagad las luces."
+    }
+   ],
+   "clave": "dia1-12",
+   "recortes": [
+    [
+     "dia1-3",
+     25
+    ],
+    [
+     "dia1-8",
+     40
+    ],
+    [
+     "dia1-10",
+     15
+    ]
+   ]
+  },
+  {
+   "id": "dia2",
+   "tab": "Lun 14",
+   "sub": "Glenshee · Dunnottar",
+   "title": "Glenshee, Royal Deeside y Dunnottar",
+   "meta": "Salida 8:00 · unos 450 km · 6 h al volante · devolución antes de las 23:30",
+   "snow": "¿Nieve en Glenshee? Si el puerto está cerrado, tenéis un plan B completo en la pestaña «Plan B nieve» (Dunkeld, Pitlochry y Dunnottar).",
+   "legs": [
+    {
+     "n": "Edimburgo → Braemar",
+     "o": "Edinburgh",
+     "d": "Braemar",
+     "w": [
+      "Meikleour Beech Hedge",
+      "Spittal of Glenshee"
+     ]
+    },
+    {
+     "n": "Braemar → Ballater",
+     "o": "Braemar",
+     "d": "Ballater",
+     "w": [
+      "Linn of Dee car park",
+      "Crathie Kirk"
+     ]
+    },
+    {
+     "n": "Ballater → Stonehaven",
+     "o": "Ballater",
+     "d": "Stonehaven Harbour",
+     "w": [
+      "Dunnottar Castle"
+     ]
+    },
+    {
+     "n": "Stonehaven → Edimburgo",
+     "o": "Stonehaven Harbour",
+     "d": "Edinburgh Waverley station",
+     "w": [
+      "Dundee"
+     ]
+    }
+   ],
+   "stops": [
+    {
+     "t": "8:00",
+     "n": "Salida de Edimburgo",
+     "l": "night",
+     "price": "Gratis",
+     "q": "Queensferry Crossing",
+     "pt": "queensferry",
+     "leg": "waverley>queensferry",
+     "d": "Cruzad el Queensferry Crossing al amanecer, con los tres puentes del Forth a la vista.",
+     "next": "M90 y A93 · 1 h 15"
+    },
+    {
+     "t": "9:15",
+     "n": "Meikleour Beech Hedge",
+     "l": "day",
+     "price": "Gratis",
+     "q": "Meikleour Beech Hedge",
+     "pt": "meikleour",
+     "leg": "queensferry>meikleour",
+     "d": "El seto más alto del mundo (30 m) junto a la carretera. Parada de 5 minutos.",
+     "next": "A93 · 10 min"
+    },
+    {
+     "t": "9:30",
+     "n": "Blairgowrie",
+     "l": "day",
+     "q": "Blairgowrie petrol station",
+     "pt": "blairgowrie",
+     "leg": "meikleour>blairgowrie",
+     "d": "Última gasolina segura antes de la montaña.",
+     "next": "A93 hacia el norte · 45 min"
+    },
+    {
+     "t": "10:15",
+     "n": "Spittal of Glenshee",
+     "l": "day",
+     "price": "Gratis",
+     "q": "Spittal of Glenshee",
+     "pt": "spittal",
+     "leg": "blairgowrie>spittal",
+     "d": "Valle glaciar con el río y las primeras cumbres nevadas.",
+     "next": "A93 · 15 min"
+    },
+    {
+     "t": "10:30",
+     "n": "Paso de Cairnwell (Glenshee)",
+     "l": "day",
+     "price": "Gratis",
+     "q": "Glenshee Ski Centre",
+     "pt": "glenshee",
+     "leg": "spittal>glenshee",
+     "d": "La carretera principal más alta del Reino Unido, unos 670 m, junto a la estación de esquí.",
+     "next": "A93 · 20 min"
+    },
+    {
+     "t": "11:00",
+     "n": "Braemar",
+     "l": "day",
+     "price": "Gratis",
+     "q": "Braemar village",
+     "pt": "braemar",
+     "leg": "glenshee>braemar",
+     "d": "Pueblo de los Highland Games. Castillo de Braemar por fuera y café en el Fife Arms, un hotel lleno de arte.",
+     "next": "Carretera estrecha al oeste · 15 min"
+    },
+    {
+     "t": "11:40",
+     "n": "Linn of Dee",
+     "l": "day",
+     "price": "Gratis (parking de pago)",
+     "q": "Linn of Dee car park",
+     "pt": "linndee",
+     "leg": "braemar>linndee",
+     "d": "Garganta del río Dee con puente victoriano. Paseo de 20 minutos.",
+     "next": "Vuelta por Braemar y A93 · 25 min"
+    },
+    {
+     "t": "12:50",
+     "n": "Balmoral y Crathie Kirk",
+     "l": "day",
+     "price": "Gratis",
+     "q": "Crathie Kirk",
+     "pt": "crathie",
+     "leg": "linndee>crathie",
+     "d": "Verjas del castillo de la familia real y la iglesia a la que van. Solo por fuera: Balmoral cierra en invierno.",
+     "next": "A93 · 15 min"
+    },
+    {
+     "t": "13:15",
+     "n": "Ballater",
+     "l": "day",
+     "q": "Ballater",
+     "pt": "ballater",
+     "leg": "crathie>ballater",
+     "d": "Pueblo victoriano con escudos reales en las tiendas. Comida y cambio de conductor.",
+     "next": "A93, Banchory y Slug Road (A957) · 1 h"
+    },
+    {
+     "t": "15:15",
+     "n": "Dunnottar Castle",
+     "l": "dusk",
+     "price": "Gratis desde fuera",
+     "q": "Dunnottar Castle",
+     "pt": "dunnottar",
+     "d": "Ruinas sobre un peñón en el mar justo al ocaso. La mejor vista, la del sendero del acantilado. Por dentro cierra a las 15:00 y puede cerrar por viento.",
+     "next": "5 min",
+     "leg": "ballater>dunnottar"
+    },
+    {
+     "t": "16:15",
+     "n": "Stonehaven War Memorial",
+     "l": "dusk",
+     "price": "Gratis",
+     "q": "Stonehaven War Memorial",
+     "pt": "warmem",
+     "leg": "dunnottar>warmem",
+     "d": "Templo en lo alto de una colina sobre el pueblo, en la hora azul.",
+     "next": "5 min"
+    },
+    {
+     "t": "16:45",
+     "n": "Puerto de Stonehaven",
+     "l": "night",
+     "q": "Stonehaven Harbour",
+     "pt": "harbour",
+     "leg": "warmem>harbour",
+     "d": "Paseo por el puerto iluminado y cena temprana. The Bay es un fish and chips famoso.",
+     "next": "Elegid opción A o B"
+    },
+    {
+     "t": "18:00",
+     "n": "Aberdeen o Dundee",
+     "l": "night",
+     "price": "Gratis",
+     "q": "Marischal College Aberdeen",
+     "pt": "dundeevna",
+     "leg": "harbour>dundeevna",
+     "alt": [
+      "harbour>marischal"
+     ],
+     "altPt": "marischal",
+     "d": "A: Aberdeen (25 min al norte), ciudad de granito con luces navideñas, Marischal College iluminado y el barrio pesquero de Footdee. B: Dundee (55 min, de camino), museo V&A y barco RRS Discovery iluminados.",
+     "next": "A90 y M90 · 2 h desde Aberdeen, 1 h 10 desde Dundee",
+     "opciones": [
+      {
+       "n": "Ir a Aberdeen (A)",
+       "q": "Marischal College Aberdeen"
+      },
+      {
+       "n": "Ir a Dundee (B)",
+       "q": "V&A Dundee"
+      }
+     ]
+    },
+    {
+     "t": "21:30",
+     "n": "Edimburgo y devolución",
+     "l": "night",
+     "q": "Edinburgh Waverley station",
+     "pt": "waverley",
+     "leg": "dundeevna>waverley",
+     "d": "Repostad (mismo nivel que al recoger), sacad el equipaje y devolved el coche en Waverley antes de las 23:30."
+    }
+   ],
+   "fecha": "2026-12-14",
+   "puertos": [
+    {
+     "n": "Spittal of Glenshee (A93)",
+     "pt": "spittal",
+     "t": "10:15"
+    },
+    {
+     "n": "Paso de Cairnwell (A93)",
+     "pt": "glenshee",
+     "t": "10:30"
+    },
+    {
+     "n": "Braemar (A93)",
+     "pt": "braemar",
+     "t": "11:00"
+    }
+   ],
+   "oscuro": [
+    {
+     "n": "Acantilado de Dunnottar",
+     "pt": "dunnottar",
+     "t": "17:00",
+     "d": "Horizonte norte sobre el mar y sin farolas: el mejor sitio de la ruta si hay actividad."
+    },
+    {
+     "n": "Playa de Aberdeen (opción A)",
+     "pt": "abbeach",
+     "t": "19:00",
+     "d": "Al norte del barrio de Footdee hay menos luz; mirad hacia el mar."
+    }
+   ],
+   "clave": "dia2-10",
+   "recortes": [
+    [
+     "dia2-2",
+     10
+    ],
+    [
+     "dia2-4",
+     15
+    ],
+    [
+     "dia2-7",
+     45
+    ]
+   ],
+   "regreso": {
+    "limite": "23:30",
+    "texto": "Devolución estimada del coche"
+   },
+   "nieve": {
+    "alternativa": "planb",
+    "texto": "La previsión da nieve en Glenshee.",
+    "consejo": "Mirad Traffic Scotland a las 7:00 y, si la A93 está cerrada o con aviso, id por el plan B."
+   }
+  },
+  {
+   "id": "planb",
+   "tab": "Plan B",
+   "sub": "Lun 14 si cierra la A93",
+   "title": "Plan B: Dunkeld, Pitlochry y Dunnottar",
+   "meta": "Salida 8:00 · unos 480 km · solo carreteras bajas y principales · devolución antes de las 23:30",
+   "snow": "Cuándo usarlo. El domingo por la noche y el lunes a las 7:00 mirad Traffic Scotland (trafficscotland.org) y buscad «A93». Si las barreras de nieve de Spittal of Glenshee o de Braemar están cerradas, o hay aviso amarillo de nieve o hielo del Met Office para Grampian o Perthshire, id por aquí. Ninguna parada coincide con el día 1; solo se repite el tramo de A9 entre Perth y Pitlochry, que el domingo hicisteis de noche.",
+   "note": "Si vais con retraso, quitad Queen's View antes que nada: lo importante es llegar a Dunnottar antes de las 15:30. El Juke no es 4x4: con nieve, marchas largas, suavidad con el embrague y distancia de seguridad doble.",
+   "legs": [
+    {
+     "n": "Edimburgo → Killiecrankie",
+     "o": "Edinburgh",
+     "d": "Killiecrankie Visitor Centre",
+     "w": [
+      "Dunkeld Cathedral",
+      "The Hermitage Dunkeld"
+     ]
+    },
+    {
+     "n": "Killiecrankie → Pitlochry",
+     "o": "Killiecrankie Visitor Centre",
+     "d": "Pitlochry Dam",
+     "w": [
+      "Queen's View Loch Tummel"
+     ]
+    },
+    {
+     "n": "Pitlochry → Stonehaven",
+     "o": "Pitlochry",
+     "d": "Stonehaven Harbour",
+     "w": [
+      "Dunnottar Castle"
+     ]
+    },
+    {
+     "n": "Stonehaven → Edimburgo",
+     "o": "Stonehaven",
+     "d": "Edinburgh Waverley station",
+     "w": []
+    }
+   ],
+   "stops": [
+    {
+     "t": "8:00",
+     "n": "Salida por el Queensferry Crossing",
+     "l": "night",
+     "price": "Gratis",
+     "q": "Queensferry Crossing",
+     "pt": "queensferry",
+     "leg": "waverley>queensferry",
+     "d": "Mismo arranque que el plan A: los tres puentes del Forth al amanecer. Luego M90 hasta Perth y A9, la carretera principal, que es la primera que limpian y echan sal.",
+     "next": "M90 y A9 · 1 h 05"
+    },
+    {
+     "t": "9:05",
+     "n": "Dunkeld",
+     "l": "day",
+     "price": "Gratis",
+     "q": "Dunkeld Cathedral",
+     "pt": "dunkeld",
+     "leg": "queensferry>dunkeld",
+     "d": "Pueblo de casitas blancas junto al río Tay. Catedral medio en ruinas a orillas del río (los jardines son libres) y el puente de piedra de Telford. 30 minutos.",
+     "next": "A9 · 5 min"
+    },
+    {
+     "t": "9:40",
+     "n": "The Hermitage",
+     "l": "day",
+     "price": "Gratis (parking de pago)",
+     "q": "The Hermitage Dunkeld",
+     "pt": "hermitage",
+     "leg": "dunkeld>hermitage",
+     "d": "Bosque de abetos gigantes con la cascada Black Linn y el mirador de Ossian's Hall encima del agua. Paseo llano de 45 minutos ida y vuelta. Con hielo, calzado con buena suela.",
+     "next": "A9 hacia el norte, pasando Pitlochry · 25 min"
+    },
+    {
+     "t": "10:55",
+     "n": "Killiecrankie",
+     "l": "day",
+     "price": "Gratis (parking de pago)",
+     "q": "Killiecrankie Visitor Centre",
+     "pt": "killiecrankie",
+     "leg": "hermitage>killiecrankie",
+     "d": "Garganta boscosa del río Garry y el Soldier's Leap, el salto de un soldado que huía de la batalla de 1689. Bajada de 10 minutos desde el aparcamiento; el centro de visitantes cierra en invierno pero el sendero está abierto.",
+     "next": "B8019 hacia el oeste · 10 min"
+    },
+    {
+     "t": "11:45",
+     "n": "Queen's View",
+     "l": "day",
+     "price": "Gratis",
+     "q": "Queen's View Loch Tummel",
+     "pt": "queensview",
+     "leg": "killiecrankie>queensview",
+     "d": "El mirador más famoso de Perthshire: el Loch Tummel con el monte Schiehallion al fondo. Si la B8019 está helada o con nieve, saltáoslo y bajad directos a Pitlochry.",
+     "next": "B8019 y Pitlochry · 15 min"
+    },
+    {
+     "t": "12:20",
+     "n": "Pitlochry",
+     "l": "day",
+     "price": "Gratis",
+     "q": "Pitlochry Dam",
+     "pt": "pitdam",
+     "leg": "queensview>pitdam",
+     "d": "Presa y escalera de salmones sobre el río Tummel y paseo por la calle principal victoriana. Comida y cambio de conductor. Salid a las 13:15 como tarde.",
+     "next": "A9, M90 y A90 por Perth y Dundee · 1 h 50"
+    },
+    {
+     "t": "15:05",
+     "n": "Dunnottar Castle",
+     "l": "dusk",
+     "price": "Gratis desde fuera",
+     "q": "Dunnottar Castle",
+     "pt": "dunnottar",
+     "d": "Aquí el plan B se junta con el A. Ruinas sobre un peñón en el mar justo al ocaso; la mejor vista, la del sendero del acantilado. Por dentro cierra a las 15:00 y puede cerrar por viento. Ojo, el sendero puede estar helado.",
+     "next": "5 min",
+     "leg": "pitdam>dunnottar"
+    },
+    {
+     "t": "16:15",
+     "n": "Stonehaven War Memorial",
+     "l": "dusk",
+     "price": "Gratis",
+     "q": "Stonehaven War Memorial",
+     "pt": "warmem",
+     "leg": "dunnottar>warmem",
+     "d": "Templo en lo alto de una colina sobre el pueblo, en la hora azul.",
+     "next": "5 min"
+    },
+    {
+     "t": "16:45",
+     "n": "Puerto de Stonehaven",
+     "l": "night",
+     "q": "Stonehaven Harbour",
+     "pt": "harbour",
+     "leg": "warmem>harbour",
+     "d": "Paseo por el puerto iluminado y cena temprana. The Bay es un fish and chips famoso.",
+     "next": "Elegid opción A o B"
+    },
+    {
+     "t": "18:00",
+     "n": "Aberdeen o Dundee",
+     "l": "night",
+     "price": "Gratis",
+     "q": "Marischal College Aberdeen",
+     "pt": "dundeevna",
+     "leg": "harbour>dundeevna",
+     "alt": [
+      "harbour>marischal"
+     ],
+     "altPt": "marischal",
+     "d": "A: Aberdeen (25 min al norte), ciudad de granito con luces navideñas, Marischal College iluminado y el barrio pesquero de Footdee. B: Dundee (55 min, de camino), museo V&A y barco RRS Discovery iluminados. Con nieve, mejor Dundee: es de camino y por autovía.",
+     "next": "A90 y M90 · 2 h desde Aberdeen, 1 h 10 desde Dundee",
+     "opciones": [
+      {
+       "n": "Ir a Aberdeen (A)",
+       "q": "Marischal College Aberdeen"
+      },
+      {
+       "n": "Ir a Dundee (B)",
+       "q": "V&A Dundee"
+      }
+     ]
+    },
+    {
+     "t": "21:30",
+     "n": "Edimburgo y devolución",
+     "l": "night",
+     "q": "Edinburgh Waverley station",
+     "pt": "waverley",
+     "leg": "dundeevna>waverley",
+     "d": "Repostad (mismo nivel que al recoger), sacad el equipaje y devolved el coche en Waverley antes de las 23:30."
+    }
+   ],
+   "fecha": "2026-12-14",
+   "puertos": [
+    {
+     "n": "A9 en Killiecrankie",
+     "pt": "killiecrankie",
+     "t": "10:55"
+    },
+    {
+     "n": "Queen's View (B8019)",
+     "pt": "queensview",
+     "t": "11:45"
+    },
+    {
+     "n": "Stonehaven (A90)",
+     "pt": "harbour",
+     "t": "16:45"
+    }
+   ],
+   "oscuro": [
+    {
+     "n": "Acantilado de Dunnottar",
+     "pt": "dunnottar",
+     "t": "17:00",
+     "d": "Horizonte norte sobre el mar y sin farolas: el mejor sitio de la ruta si hay actividad."
+    },
+    {
+     "n": "Playa de Aberdeen (opción A)",
+     "pt": "abbeach",
+     "t": "19:00",
+     "d": "Al norte del barrio de Footdee hay menos luz; mirad hacia el mar."
+    }
+   ],
+   "clave": "planb-7",
+   "recortes": [
+    [
+     "planb-5",
+     35
+    ],
+    [
+     "planb-4",
+     40
+    ],
+    [
+     "planb-3",
+     50
+    ]
+   ],
+   "regreso": {
+    "limite": "23:30",
+    "texto": "Devolución estimada del coche"
+   },
+   "alternativo": true
+  }
+ ]
+}
