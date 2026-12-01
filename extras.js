@@ -27,14 +27,14 @@ function show(kind){open=kind;const sh=$("sheet");sh.hidden=false;document.body.
 function hide(fromPop){stopWatch();watching=false;open=null;$("sheet").hidden=true;document.body.style.overflow="";if(!fromPop&&history.state&&history.state.sheet)history.back()}
 
 /* ===== ubicación ===== */
-let wid=null,wT=0,t0=0,slowT=0;
+let wid=null,wT=0,t0=0,slowT=0,lastErr="";
 function stopWatch(){if(wid!=null)try{navigator.geolocation.clearWatch(wid)}catch(e){}wid=null;clearTimeout(wT);clearTimeout(slowT)}
 function setPos(p){const n={lat:p.coords.latitude,lon:p.coords.longitude,acc:p.coords.accuracy,t:Date.now()};
   if(!pos||n.acc<=pos.acc*1.5||Date.now()-pos.t>60e3)pos=n;err="";if(pos.acc<=25)stopWatch();if(open=="sos")render()}
 function locate(){const g=C.getPos&&C.getPos();if(g&&Date.now()-g.t<120e3){pos=g;render()}
   if(!navigator.geolocation){err="Este navegador no da la ubicación.";render();return}
   stopWatch();err="";t0=Date.now();watching=true;
-  const fail=e=>{if(e.code==1){stopWatch();watching=false;err="Sin permiso de ubicación. Actívalo en Ajustes del móvil > Aplicaciones > (Viajes o Chrome) > Permisos > Ubicación, y vuelve a intentarlo."}
+  const fail=e=>{lastErr=`Código ${e.code}${e.message?": "+e.message:""}`;if(e.code==1){stopWatch();watching=false;err="Sin permiso de ubicación. Actívalo en Ajustes del móvil > Aplicaciones > (Viajes o Chrome) > Permisos > Ubicación, y vuelve a intentarlo."}
     if(!pos){const g=C.getPos&&C.getPos();if(g)pos=g}if(open=="sos")render()};
   // 1) posición rápida (wifi o antenas, o la última conocida), 2) GPS preciso que se va afinando
   navigator.geolocation.getCurrentPosition(setPos,fail,{enableHighAccuracy:false,maximumAge:600000,timeout:10000});
@@ -56,7 +56,7 @@ function render(){if(open!="sos")return;const E=C.E,el=$("sheetbody");
     <p class="mute" style="margin:2px 0 8px">${esc(dms(pos.lat,"N","S"))} · ${esc(dms(pos.lon,"E","O"))}<br>Precisión ±${Math.round(pos.acc)} m · ${hora(pos.t)}${wid!=null?" · afinando con el GPS…":""}</p>
     <div class="acts"><a class="btn pri" href="sms:?&body=${encodeURIComponent(m)}">Enviar por SMS</a>${navigator.share?`<button class="btn" data-sos="share">Compartir</button>`:""}<button class="btn" data-sos="copy">Copiar</button><button class="btn" data-sos="loc">Actualizar</button></div>
     <p class="small" style="margin-top:6px">El SMS no necesita datos, solo algo de cobertura. Si no hay red de vuestra compañía, llamad al ${esc(main?main.tel:"112")}: entra por cualquier red.</p>`}
-  else h+=`<p class="mute" style="margin:4px 0">${esc(err||"Buscando tu posición… (funciona sin datos)")}</p><div class="acts"><button class="btn" data-sos="loc">Reintentar</button></div>`;
+  else h+=`<p class="mute" style="margin:4px 0">${esc(err||"Buscando tu posición… (funciona sin datos)")}</p>${lastErr?`<p class="small">Detalle: ${esc(lastErr)}</p>`:""}<div class="acts"><button class="btn" data-sos="loc">Reintentar</button></div>`;
   h+=`</section>`;
   // urgencias más cercanas
   const H=(E.hospitales||[]).slice();if(H.length){const ref=pos?[pos.lat,pos.lon]:C.refPoint&&C.refPoint();

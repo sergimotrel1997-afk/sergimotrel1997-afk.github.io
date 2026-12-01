@@ -288,10 +288,14 @@ function startTrip(V,GEO,POIS,IDX,BASE){
   function nextIdx(day){let last=-1;day.stops.forEach((s,i)=>{if(isDone(s.k))last=i});let i=day.stops.findIndex((s,j)=>j>last&&!done[s.k]);if(i<0)i=day.stops.findIndex(s=>!done[s.k]);return i}const isDone=k=>done[k]&&done[k]!=="skip";
   const fmtM=m=>{m=Math.round(m);return Math.floor(m/60)+":"+String(((m%60)+60)%60).padStart(2,"0")};
   const kmTxt=d=>d<1000?Math.round(d/10)*10+" m":f1(d/1000)+" km";
+  function geoErr(e){const m=e&&e.message?` (${e.message})`:"";
+    return e.code==1?"Sin permiso de ubicación. En la APK: Ajustes > Aplicaciones > Viajes > Permisos > Ubicación. En Chrome: candado junto a la dirección > Permisos > Ubicación."+m
+      :e.code==2?"El móvil no da la posición: comprueba que la ubicación está activada en los ajustes rápidos"+m+"."
+      :"Buscando señal GPS… tarda más de lo normal (error 3"+m+")."}
   function gpsStart(){if(!navigator.geolocation){GPS.err="Este navegador no da la ubicación.";refreshLive();return}
     GPS.on=true;GPS.err="";try{localStorage.setItem(KEY+"-gps","1")}catch(e){}
     navigator.geolocation.getCurrentPosition(p=>{if(!GPS.pos)onPos(p)},()=>{},{enableHighAccuracy:false,maximumAge:600000,timeout:10000});
-    watchId=navigator.geolocation.watchPosition(onPos,e=>{GPS.err=e.code==1?"Sin permiso de ubicación: activadlo en los ajustes del navegador para esta web.":"Buscando señal GPS…";refreshLive()},{enableHighAccuracy:true,maximumAge:10000,timeout:30000});
+    watchId=navigator.geolocation.watchPosition(onPos,e=>{if(GPS.pos)return;GPS.err=geoErr(e);refreshLive()},{enableHighAccuracy:true,maximumAge:10000,timeout:30000});
     try{navigator.wakeLock&&navigator.wakeLock.request("screen").then(w=>wake=w).catch(()=>{})}catch(e){}
     refreshLive()}
   function gpsStop(){GPS.on=false;GPS.pos=null;GPS.banner=null;if(watchId!=null)navigator.geolocation.clearWatch(watchId);watchId=null;try{wake&&wake.release();localStorage.removeItem(KEY+"-gps")}catch(e){}refreshLive();drawOverlay();gpsBar()}
