@@ -104,10 +104,20 @@ function startTrip(V,GEO,POIS,IDX,BASE){
   $("g-base").innerHTML=`<defs><clipPath id="lclip"><path d="${GEO.land}"/></clipPath></defs><path class="land" vector-effect="non-scaling-stroke" d="${GEO.land}"/><g id="g-rel" clip-path="url(#lclip)"><image class="relief" id="rel-lo" href="${RELIEF.lo}" x="${RELIEF.box[0]}" y="${RELIEF.box[1]}" width="${RELIEF.box[2]}" height="${RELIEF.box[3]}" preserveAspectRatio="none"/></g><path class="lake" d="${GEO.lakes}"/><g id="g-sat"></g>`;
   /* tipo de mapa: plano, relieve (propio, sin conexión) o satélite (Esri, con cobertura) */
   let MAPM="relieve";try{MAPM=localStorage.getItem(KEY+"-mapa")||"relieve"}catch(e){}
-  let relHi=false;
-  function loadRelHi(){if(relHi)return;relHi=true;const im=new Image();im.onload=()=>{const e=document.createElementNS(NS,"image");["x","y","width","height"].forEach((a,i)=>e.setAttribute(a,RELIEF.box[i]));e.setAttribute("preserveAspectRatio","none");e.setAttribute("class","relief");e.setAttribute("href",RELIEF.hi);$("g-rel").appendChild(e)};im.src=RELIEF.hi}
+  let relHi=false,relHiW=3000;
+  function relImg(href,b){const e=document.createElementNS(NS,"image");[b[0],b[1],b[2],b[3]].forEach((v,i)=>e.setAttribute(["x","y","width","height"][i],v));e.setAttribute("preserveAspectRatio","none");e.setAttribute("class","relief");e.setAttribute("href",href);return e}
+  function loadRelHi(){if(relHi)return;relHi=true;const im=new Image();im.onload=()=>{relHiW=im.naturalWidth||relHiW;$("g-rel").insertBefore(relImg(RELIEF.hi,RELIEF.box),$("g-rel").children[1]||null);relTiles()};im.src=RELIEF.hi}
+  /* teselas de detalle: se cargan solo las que se ven cuando el relieve general ya se queda corto */
+  const TS=V.mapa.relieve.teselas,relT=new Map();
+  function relTiles(){if(!TS||!relHi||MAPM!="relieve")return;const b=RELIEF.box,[nc,nf]=TS.n;
+    const dpr=Math.min(devicePixelRatio||1,2),need=pxPerUnit()*dpr>1.3*relHiW/b[2];const want=new Set();
+    if(need)for(let f=0;f<nf;f++)for(let c=0;c<nc;c++){const x=b[0]+b[2]*c/nc,y=b[1]+b[3]*f/nf,w=b[2]/nc,h=b[3]/nf;
+      if(x>view.x+view.w||x+w<view.x||y>view.y+view.h||y+h<view.y||TS.mar.includes(""+f+c))continue;
+      const k=""+f+c;want.add(k);if(!relT.has(k)){const src=BASE+TS.f.replace("{f}",f).replace("{c}",c);const e=relImg(src,[x,y,w+.05,h+.05]);relT.set(k,e);
+        const im=new Image();im.onload=()=>{if(relT.get(k)==e)$("g-rel").appendChild(e)};im.src=src}}
+    if(relT.size>6)relT.forEach((e,k)=>{if(!want.has(k)){e.remove();relT.delete(k)}})}
   function mapMode(m){MAPM=m;try{localStorage.setItem(KEY+"-mapa",m)}catch(e){}
-    $("g-rel").style.display=m=="relieve"?"":"none";if(m=="relieve")setTimeout(loadRelHi,400);
+    $("g-rel").style.display=m=="relieve"?"":"none";if(m=="relieve")setTimeout(()=>{loadRelHi();relTiles()},400);
     const a=$("attr");a.hidden=m=="plano";a.textContent=m=="sat"?"Imágenes © Esri, Maxar, Earthstar Geographics":(V.mapa.relieve.atribucion||"Relieve: Copernicus DEM © DLR, Airbus (UE/ESA)");
     if(m!="sat"){satT.forEach(e=>e.remove());satT.clear();$("satko").hidden=true}
     $("mmenu").innerHTML=[["plano","Plano"],["relieve","Relieve"],["sat","Satélite"]].map(([k,n])=>`<button data-m="${k}" aria-pressed="${k==m}"><i class="mi-${k}"></i>${n}</button>`).join("");
@@ -129,10 +139,10 @@ function startTrip(V,GEO,POIS,IDX,BASE){
     const SZ=V.mapa.zonaSatelite;if(SZ)for(let x=tx(SZ[0],7);x<=tx(SZ[2],7);x++)for(let y=ty(SZ[3],7);y<=ty(SZ[1],7);y++)add(7,x,y);
     for(let x=x0;x<=x1;x++)for(let y=y0;y<=y1;y++)add(z,x,y);
     satT.forEach((e,k)=>{if(!want.has(k)){e.remove();satT.delete(k)}})}
-  let satRaf=0;
+  let satRaf=0,relRaf=0;
   let view={x:0,y:0,w:200,h:200};
   const pxPerUnit=()=>svg.clientWidth/view.w;
-  function setVB(){svg.setAttribute("viewBox",`${view.x} ${view.y} ${view.w} ${view.h}`);drawOverlay();if(MAPM=="sat"){clearTimeout(satRaf);satRaf=setTimeout(drawSat,120)}}
+  function setVB(){svg.setAttribute("viewBox",`${view.x} ${view.y} ${view.w} ${view.h}`);drawOverlay();clearTimeout(relRaf);relRaf=setTimeout(relTiles,150);if(MAPM=="sat"){clearTimeout(satRaf);satRaf=setTimeout(drawSat,120)}}
   function fitTo(pts){
     const W=svg.clientWidth||400,H=svg.clientHeight||300;if(!pts.length)return;
     const x0=Math.min(...pts.map(p=>p[0])),x1=Math.max(...pts.map(p=>p[0])),y0=Math.min(...pts.map(p=>p[1])),y1=Math.max(...pts.map(p=>p[1]));
