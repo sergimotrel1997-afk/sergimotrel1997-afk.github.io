@@ -16,12 +16,26 @@
    "lo": "relieve-lo.jpg",
    "hi": "relieve.jpg",
    "box": [
-    -122.23,
-    -144.72,
-    275.03,
-    267.17
+    -195.58,
+    -189.24,
+    378.93,
+    345.09
    ],
-   "atribucion": "Relieve: Copernicus DEM © DLR, Airbus (UE/ESA)"
+   "atribucion": "Relieve: Copernicus DEM © DLR, Airbus (UE/ESA)",
+   "teselas": {
+    "n": [
+     5,
+     5
+    ],
+    "px": [
+     1895,
+     1725
+    ],
+    "f": "relieve/t{f}{c}.jpg",
+    "mar": [
+     "04"
+    ]
+   }
   },
   "zonaSatelite": [
    -7.2,
