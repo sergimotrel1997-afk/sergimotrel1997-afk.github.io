@@ -22,8 +22,8 @@ function init(cfg){C=cfg;C.E=Object.assign({},(cfg.pais&&cfg.pais.emergencia)||{
 /* ===== hoja (panel a pantalla completa) ===== */
 function show(kind){open=kind;const sh=$("sheet");sh.hidden=false;document.body.style.overflow="hidden";
   try{history.pushState({sheet:kind},"")}catch(e){}
-  if(kind=="sos"){render();locate()}else{$("sheetbody").innerHTML=chuletaHTML(true)}
-  $("sheetttl").textContent=kind=="sos"?"Emergencia":"Conducir por la izquierda";sh.dataset.kind=kind;sh.querySelector(".sheetin").scrollTop=0}
+  if(kind=="sos"){render();locate()}else if(kind=="pub"){$("sheetbody").innerHTML=pubHTML()}else{$("sheetbody").innerHTML=chuletaHTML(true)}
+  $("sheetttl").textContent=kind=="sos"?"Emergencia":kind=="pub"?(pubData().titulo||"En el pub"):"Conducir por la izquierda";sh.dataset.kind=kind;sh.querySelector(".sheetin").scrollTop=0}
 function hide(fromPop){stopWatch();watching=false;open=null;$("sheet").hidden=true;document.body.style.overflow="";if(!fromPop&&history.state&&history.state.sheet)history.back()}
 
 /* ===== ubicación ===== */
@@ -93,6 +93,11 @@ function chuletaHTML(inSheet){const P=C&&C.pais&&C.pais.conduccion;if(!P||!P.izq
   ${(P.claves||[]).map(c=>card(c.s,c.t,c.d)).join("")}
   ${(P.secciones||[]).map(s=>`<h4>${esc(s.t)}</h4><ul class="sosl">${s.l.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`).join("")}
   ${P.fuente?`<p class="small">${esc(P.fuente)}</p>`:""}</section>`}
+/* ===== chuleta de pub (datos del país: "pub" en viajes/paises/<código>.json) ===== */
+const pubData=()=>(C&&C.pais&&C.pais.pub)||{};
+function tienePub(){return !!(pubData().secciones||[]).length}
+function pubHTML(){const P=pubData();return `<section class="panel chuleta">${(P.secciones||[]).map(s=>`<h4>${esc(s.t)}</h4><ul class="sosl">${s.l.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`).join("")}${P.fuente?`<p class="small">${esc(P.fuente)}</p>`:""}</section>`}
+const sig=k=>SIG[k]||"";
 function izquierda(){return !!(C&&C.pais&&C.pais.conduccion&&C.pais.conduccion.izquierda)}
 
-return {init,show,hide,chuletaHTML,izquierda}})();
+return {init,show,hide,chuletaHTML,izquierda,tienePub,pubHTML,sig}})();

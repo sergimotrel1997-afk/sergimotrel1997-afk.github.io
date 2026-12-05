@@ -77,6 +77,8 @@ function startTrip(V,GEO,POIS,IDX,BASE){
   const DAYS=V.dias;
   const TIPS=V.consejos||{};TIPS.lista=TIPS.lista||[];TIPS.antes=TIPS.antes||[];
   DAYS.forEach(d=>d.stops.forEach((s,i)=>s.k=d.id+"-"+(i+1)));
+  const PUBS=V.pubs||[],FAUNA=V.fauna||[],SM=V.saberMas||{};
+  const faunaLeg=leg=>leg&&FAUNA.find(f=>(f.legs||[]).includes(leg));
 
   /* state */
   const KEY=V.clave||("viaje-"+V.id);let done={};
@@ -251,7 +253,7 @@ function startTrip(V,GEO,POIS,IDX,BASE){
     if(!PASSES(day).length&&!LINKS)return"";
     const date=day.fecha;const rows=PASSES(day).map(p=>{const w=wxAt(p.pt,date,p.t);const r=road(w);
       return `<li><div class="pn"><b>${esc(p.n)}</b><span class="mute"> · ${p.t}</span></div><div class="pv">${w?`<span class="rd ${r[0]}">${r[1]}</span> <span class="mute">${esc(wxLine(w))}</span>`:`<span class="mute">Sin previsión todavía</span>`}</div></li>`}).join("");
-    let rec="";if(day.nieve){const bad=PASSES(day).map(p=>road(wxAt(p.pt,date,p.t))).filter(r=>r&&r[0]=="red").length;if(bad)rec=`<div class="note snow"><b>${esc(day.nieve.texto)}</b> ${esc(day.nieve.consejo||"")} <a href="#${esc(day.nieve.alternativa)}">Ver plan B</a>.</div>`}
+    let rec="";if(false&&day.nieve){const bad=PASSES(day).map(p=>road(wxAt(p.pt,date,p.t))).filter(r=>r&&r[0]=="red").length;if(bad)rec=`<div class="note snow"><b>${esc(day.nieve.texto)}</b> ${esc(day.nieve.consejo||"")} <a href="#${esc(day.nieve.alternativa)}">Ver plan B</a>.</div>`}
     const VW=TW.viento;const dn=VW&&day.stops.find(s=>s.pt==VW.pt);let wind="";if(dn){const w=wxAt(VW.pt,date,dn.t);if(w&&w.G>=(VW.rachas||60))wind=`<p class="mute" style="margin:6px 0 0">Rachas de ${f0(w.G)} km/h en ${esc(VW.parada)}: ${esc(VW.texto)}</p>`}
     return `<section class="panel"><h3>Tiempo y carreteras</h3>${rows?`<ul class="plist">${rows}</ul>`:""}${rec}${wind}${LINKS}</section>`}
   function skyPanel(day){if(!AUR||!DARK(day).length&&!AUR.siempre)return"";
@@ -261,22 +263,25 @@ function startTrip(V,GEO,POIS,IDX,BASE){
     const awNow=AUR.auroraWatchUK&&day.fecha==nowInfo().date&&awc?`<li><div class="pn"><b>AuroraWatch UK ahora</b></div><div class="pv"><span class="rd ${awc[0]}">${awc[1]}</span></div></li>`:"";
     const spots=DARK(day).map(s=>{const w=wxAt(s.pt,date,s.t);return `<li><div class="pn"><b>${esc(s.n)}</b><span class="mute"> · hacia las ${s.t}</span></div><div class="pv">${w?`<span class="rd ${w.N<=30?"ok":w.N<=70?"amb":"red"}">Nubes ${f0(w.N)} %</span> `:""}<span class="mute">${esc(s.d)}</span></div></li>`}).join("");
     return `<section class="panel"><h3>Auroras y cielo nocturno</h3><ul class="plist"><li><div class="pn"><b>Índice Kp previsto</b>${kp!=null?`<span class="kp">${f1(kp)}</span>`:""}</div><div class="pv mute">${verdict}</div></li>${awNow}<li><div class="pn"><b>Luna</b></div><div class="pv mute">${m.txt}</div></li>${spots}</ul>
-    <div class="acts">${AUR.enlace?`<a class="btn" href="${esc(AUR.enlace[1])}" target="_blank" rel="noopener">${esc(AUR.enlace[0])}</a>`:""}<button class="btn" data-dark="1">Ver puntos oscuros en el mapa</button></div></section>`}
+    <div class="acts">${AUR.enlace?`<a class="btn" href="${esc(AUR.enlace[1])}" target="_blank" rel="noopener">${esc(AUR.enlace[0])}</a>`:""}<button class="btn" data-dark="1">${LAY.s?"Ocultar puntos oscuros del mapa":"Ver puntos oscuros en el mapa"}</button></div></section>`}
   function liveBar(){return `<div class="livebar"><span id="livest">${esc(statusLine())}</span><button class="btn" id="liverf" ${navigator.onLine===false||loading?"disabled":""}>Actualizar</button></div>${!ONWEB&&!LIVE.t?`<p class="small" style="margin-top:4px">El tiempo y las auroras en vivo funcionan en la versión web: <a href="${WEB}" target="_blank" rel="noopener">abrir la app</a>.</p>`:""}`}
   function refreshLive(){const day=DAYS.find(d=>d.id==cur);if(!day)return;const y=$("list").scrollTop;render();$("list").scrollTop=y}
   /* ===== capas del mapa ===== */
-  let LAY={f:true,w:false,s:false};try{Object.assign(LAY,JSON.parse(localStorage.getItem(KEY+"-lay")||"{}"))}catch(e){}
+  PUBS.forEach((p,i)=>{if(p.ll)POIS.push(["p",p.ll[0],p.ll[1],p.n,p.tipo,i])});
+  let LAY={f:true,w:false,s:false,p:true};try{Object.assign(LAY,JSON.parse(localStorage.getItem(KEY+"-lay")||"{}"))}catch(e){}
   let poiSel=null;
   function poiMarks(u){let h="";const vis=[view.x-5,view.y-5,view.x+view.w+5,view.y+view.h+5];const far=view.w>150;if(!$("zhint").classList.contains("on"))$("zhint").hidden=!(far&&(LAY.f||LAY.w));
     POIS.forEach((p,i)=>{if(!LAY[p[0]]||far)return;const q=proj(p[1],p[2]);if(q[0]<vis[0]||q[0]>vis[2]||q[1]<vis[1]||q[1]>vis[3])return;const s=(poiSel==i?9:6.5)*u;
-      h+=`<g class="poi" data-p="${i}"><rect x="${q[0]-s}" y="${q[1]-s}" width="${2*s}" height="${2*s}" rx="${2*u}" fill="${p[0]=="f"?"var(--fuel)":"var(--wc)"}" stroke="var(--land)" stroke-width="${1.5*u}"/><text x="${q[0]}" y="${q[1]}" font-size="${(p[0]=="f"?8:6.5)*u}">${p[0]=="f"?"G":"WC"}</text></g>`});
+      h+=`<g class="poi" data-p="${i}"><rect x="${q[0]-s}" y="${q[1]-s}" width="${2*s}" height="${2*s}" rx="${2*u}" fill="${p[0]=="f"?"var(--fuel)":p[0]=="p"?"var(--pub)":"var(--wc)"}" stroke="var(--land)" stroke-width="${1.5*u}"/><text x="${q[0]}" y="${q[1]}" font-size="${(p[0]=="w"?6.5:8)*u}">${p[0]=="f"?"G":p[0]=="p"?(p[4]=="café"?"C":"P"):"WC"}</text></g>`});
     if(LAY.s){const day=DAYS.find(d=>d.id==cur);(day?DARK(day):ALLDARK).forEach(s=>{const q=GEO.pts[s.pt];const r=9*u;
       h+=`<path class="star" d="${starPath(q[0]+10*u,q[1]-10*u,r)}" stroke-width="${1.5*u}"/>`})}
     return h}
   function starPath(x,y,r){let d="";for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.45:r;d+=(i?"L":"M")+(x+rr*Math.cos(a)).toFixed(2)+","+(y+rr*Math.sin(a)).toFixed(2)}return d+"Z"}
   function poiBox(){const b=$("poibox");if(poiSel==null){b.hidden=true;return}const p=POIS[poiSel];
+    if(p[0]=="p"){const pb=PUBS[p[5]];const day=DAYS.find(d=>d.id==cur);const hit=day&&pubsDia(day,plan(day)).find(o=>o.p==pb);const e=hit&&pubEstado(pb,day.fecha,hit.m);
+      b.hidden=false;b.innerHTML=`<div><b>${esc(pb.n)}</b><div class="mute">${pb.tipo=="café"?"Café":"Pub"}${hit?` · hacia las ${fmtM(hit.m)} `:""}${e?`<span class="rd ${e[0]}">${esc(e[1])}</span>`:""}</div></div><div class="acts" style="margin-top:6px"><a class="btn pri" href="${gm(pb.q)}" target="_blank" rel="noopener">Ficha en Maps</a><a class="btn" href="${nav(pb.q)}" target="_blank" rel="noopener">Navegar</a><button class="btn" id="poix">Cerrar</button></div>`;return}
     b.hidden=false;b.innerHTML=`<div><b>${esc(p[3]|| (p[0]=="f"?"Gasolinera":"Baños públicos"))}</b><div class="mute">${p[0]=="f"?"Gasolinera":"Baños públicos"}${p[4]?" · "+esc(p[4]):""}</div></div><div class="acts" style="margin-top:6px"><a class="btn pri" href="https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=${p[1]},${p[2]}" target="_blank" rel="noopener">Navegar</a><button class="btn" id="poix">Cerrar</button></div>`}
-  function layersUI(){$("layers").innerHTML=[["f","Gasolineras"],["w","Baños"],["s","Cielo oscuro"]].map(([k,n])=>`<button class="lay${LAY[k]?" on":""}" data-l="${k}" aria-pressed="${LAY[k]}"><i class="li-${k}"></i>${n}</button>`).join("")}
+  function layersUI(){$("layers").innerHTML=[["f","Gasolineras"],["w","Baños"]].concat(PUBS.length?[["p","Pubs y cafés"]]:[]).map(([k,n])=>`<button class="lay${LAY[k]?" on":""}" data-l="${k}" aria-pressed="${LAY[k]}"><i class="li-${k}"></i>${n}</button>`).join("")}
 
   let syncPush=null;
   /* ===== modo en ruta (GPS) ===== */
@@ -423,21 +428,108 @@ function startTrip(V,GEO,POIS,IDX,BASE){
     const nx=day.stops[nextIdx(day)];
     if(!nx)return `<div class="nextbox"><div><div class="k">Día completado</div><div class="v">Todas las paradas marcadas</div></div></div>`;
     return `<div class="nextbox"><div><div class="k">Siguiente parada sin marcar</div><div class="v">${esc(nx.t)} · ${esc(nx.n)}</div></div><a class="btn pri" href="${nav(nx.q)}" target="_blank" rel="noopener">Navegar ahí</a></div>`}
-  function stopHTML(s,i,day){
+
+  /* ===== luz del día calculada: salida y puesta del sol en cada sitio ===== */
+  const TZM=new Intl.DateTimeFormat("en-GB",{timeZone:V.zonaHoraria||"UTC",hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
+  const locMin=ms=>{const p={};TZM.formatToParts(new Date(ms)).forEach(x=>p[x.type]=x.value);return(+p.hour%24)*60+ +p.minute};
+  const SOLC={};
+  function sol(ll,date){if(!ll||!date)return null;const k=ll+"|"+date;if(k in SOLC)return SOLC[k];
+    const r=Math.PI/180,lat=ll[0],lon=ll[1];const n=Math.round(Date.parse(date+"T12:00:00Z")/864e5+2440587.5-2451545+0.0008);
+    const J=n-lon/360,M=((357.5291+0.98560028*J)%360+360)%360,C=1.9148*Math.sin(M*r)+0.02*Math.sin(2*M*r)+0.0003*Math.sin(3*M*r);
+    const L=(M+C+282.9372)%360,Jt=2451545+J+0.0053*Math.sin(M*r)-0.0069*Math.sin(2*L*r);
+    const sd=Math.sin(L*r)*Math.sin(23.4397*r),cd=Math.cos(Math.asin(sd));
+    const at=h=>{const c=(Math.sin(h*r)-Math.sin(lat*r)*sd)/(Math.cos(lat*r)*cd);if(c<-1||c>1)return null;const w=Math.acos(c)/r/360;return[locMin((Jt-w-2440587.5)*864e5),locMin((Jt+w-2440587.5)*864e5)]};
+    const a=at(-0.833),c6=at(-6);return SOLC[k]=a&&c6?{alba:c6[0],sale:a[0],pone:a[1],noche:c6[1]}:null}
+  function luzDia(day){if(V.luzAuto===false||!day.fecha)return null;const st=(day.clave&&day.stops.find(s=>s.k==day.clave))||day.stops[Math.floor(day.stops.length/2)];
+    const so=st&&sol(LL[st.pt],day.fecha);return so?{alba:fmtM(so.alba),amanece:fmtM(so.sale),ocaso:fmtM(so.pone),noche:fmtM(so.noche)}:null}
+  function eta(day,i,P){const m=mins(day.stops[i].t);if(!P||P.delay<=0)return m;return i>=nextIdx(day)?m+P.delay:m}
+  function luzParada(s,day,m){if(s.l=="night")return null;const so=sol(LL[s.pt],day.fecha);if(!so)return null;
+    if(m>=so.noche)return["red",`Ya de noche: oscurece a las ${fmtM(so.noche)}`];
+    if(m>=so.pone)return["amb",`Sol ya puesto (${fmtM(so.pone)}): hora azul`];
+    if(m<so.alba)return["red",`Aún de noche: amanece a las ${fmtM(so.sale)}`];
+    if(m<so.sale)return["amb",`Amaneciendo: sale el sol a las ${fmtM(so.sale)}`];
+    const q=so.pone-m;return q<=60?["amb",`Quedan ${q} min de sol (se pone a las ${fmtM(so.pone)})`]:["ok",`Con luz · sol hasta las ${fmtM(so.pone)}`]}
+  function luzResumen(day,P){const bad=[];day.stops.forEach((s,i)=>{const r=luzParada(s,day,eta(day,i,P));if(r&&r[0]=="red")bad.push(s)});
+    const first=day.stops.find(s=>LL[s.pt]),last=day.stops.slice().reverse().find(s=>LL[s.pt]);const a=first&&sol(LL[first.pt],day.fecha),b=last&&sol(LL[last.pt],day.fecha);
+    let h=`<p class="luzres">Sale el sol a las <b>${LUZ.amanece}</b> y se pone a las <b>${LUZ.ocaso}</b>; noche cerrada a las <b>${LUZ.noche}</b>.</p>`;
+    if(bad.length)h+=`<div class="note luzw"><b>Con ${P&&P.delay>=10?"el retraso actual":"este horario"} llegaréis de noche a:</b> ${bad.map(s=>`${esc(s.n)} (${fmtM(eta(day,day.stops.indexOf(s),P))})`).join(", ")}.</div>`;
+    return h}
+
+  /* ===== pubs y cafés: horario de invierno y estado a la hora de paso ===== */
+  const DOW=["dom","lun","mar","mie","jue","vie","sab"],DOWL={dom:"el domingo",lun:"el lunes",mar:"el martes",mie:"el miércoles",jue:"el jueves",vie:"el viernes",sab:"el sábado"};
+  const dowK=date=>DOW[new Date(date+"T12:00:00Z").getUTCDay()];
+  function pubHoras(p,date){if(!p.h)return null;const h=p.h[dowK(date)]??p.h["*"];if(h==null)return null;if(!h||h=="cerrado")return[];
+    return h.split(",").map(x=>{let[a,b]=x.trim().split("-").map(mins);if(b<=a)b+=1440;return[a,b]})}
+  function pubEstado(p,date,m){const R=pubHoras(p,date);if(R==null)return["amb","Horario sin confirmar"];if(!R.length)return["red","Cerrado ese día"];
+    const o=R.find(([a,b])=>m>=a&&m<b);if(o){const q=o[1]-m;return q<=60?["amb",`Cierra pronto (${fmtM(o[1]%1440)})`]:["ok",`Abierto hasta las ${fmtM(o[1]%1440)}`]}
+    const nx=R.find(([a])=>a>m);if(nx)return nx[0]-m<=30?["amb",`Abre a las ${fmtM(nx[0])}`]:["red",`Cerrado: abre a las ${fmtM(nx[0])}`];
+    return["red",`Cerrado: cierra a las ${fmtM(R[R.length-1][1]%1440)}`]}
+  function pubsDia(day,P){const out=[];day.stops.forEach((s,i)=>PUBS.forEach(p=>{if((p.cerca==s.pt||p.cerca==s.altPt)&&!out.some(o=>o.p==p))out.push({p,s,i,m:eta(day,i,P)})}));return out}
+  const horTxt=(p,date)=>{const R=pubHoras(p,date);return R==null?"sin confirmar":!R.length?"cerrado":R.map(([a,b])=>fmtM(a)+" a "+fmtM(b%1440)).join(" y ")};
+  function pubPanel(day,P){const L=pubsDia(day,P);if(!L.length)return"";const dk=DOWL[dowK(day.fecha)]||"ese día";
+    return `<section class="panel" id="pubs-${day.id}"><h3>Pubs y cafés de camino</h3><p class="mute" style="margin:2px 0 6px">Estado a la hora a la que pasáis${P&&P.delay>=10?", con el retraso actual":""}. Horarios de invierno orientativos: si pone «Llamad antes», confirmadlo.</p><ul class="plist">${L.map(({p,s,m},j)=>{const e=pubEstado(p,day.fecha,m);
+      return `<li id="pub-${day.id}-${j}"><div class="pn"><b>${esc(p.n)}</b><span class="mute">${p.tipo=="café"?"Café":"Pub"} · en ${esc(s.n)} hacia las ${fmtM(m)}</span></div>
+      <div class="pv"><span class="rd ${e[0]}">${esc(e[1])}</span>${p.confirmar?` <span class="rd amb">Llamad antes</span>`:""}</div>
+      <div class="pv mute">Horario ${dk}: ${horTxt(p,day.fecha)}${p.comida?` · cocina: ${esc(p.comida)}`:""}</div>${p.d?`<div class="pv">${esc(p.d)}</div>`:""}
+      <div class="acts"><a class="btn" href="${gm(p.q)}" target="_blank" rel="noopener">Ficha en Maps</a><a class="btn" href="${nav(p.q)}" target="_blank" rel="noopener">Navegar</a>${p.tel?`<a class="btn" href="tel:${p.tel.replace(/[^\d+]/g,"")}">Llamar</a>`:""}</div></li>`}).join("")}</ul>
+      ${window.ViajesExtras&&ViajesExtras.tienePub()?`<div class="acts"><button class="btn pri" data-pubchu="1">Chuleta de pub: qué pedir y propinas</button></div>`:""}</section>`}
+  function pubLine(day,s,i,P){const L=pubsDia(day,P).filter(o=>o.s==s);if(!L.length)return"";
+    return `<div class="publn">${L.map(o=>{const e=pubEstado(o.p,day.fecha,o.m);const j=pubsDia(day,P).indexOf(o);return `<button class="pubchip" data-pubgo="pub-${day.id}-${j}"><i class="pk">${o.p.tipo=="café"?"C":"P"}</i>${esc(o.p.n)} <span class="rd ${e[0]}">${esc(e[1])}</span></button>`}).join("")}</div>`}
+
+  /* ===== fauna en la carretera ===== */
+  function faunaDia(day,P){const out=[];day.stops.forEach((s,i)=>{const f=faunaLeg(s.leg);if(!f)return;const a=i?eta(day,i-1,P):eta(day,i,P),b=eta(day,i,P);const o=out.find(x=>x.f==f);if(o)o.b=b;else out.push({f,a,b,s})});return out}
+  function faunaRiesgo(day,x){const so=sol(LL[x.s.pt],day.fecha);if(!so)return null;if(x.a<so.sale+30)return["red","Noche o amanecer: riesgo alto"];if(x.b>=so.pone-30)return["red","Anochecer o noche: riesgo alto"];
+    return["amb","Con luz: atentos igualmente"]}
+  function faunaPanel(day,P){const L=faunaDia(day,P);if(!L.length)return"";const sig=window.ViajesExtras&&ViajesExtras.sig?ViajesExtras.sig("deer"):"";
+    return `<section class="panel fauna"><h3>${sig?`<span class="fsig">${sig}</span>`:""}Animales en la carretera</h3><ul class="plist">${L.map(x=>{const r=faunaRiesgo(day,x);
+      return `<li><div class="pn"><b>${esc(x.f.n)}</b><span class="mute">${fmtM(x.a)}–${fmtM(x.b)}</span></div><div class="pv">${r?`<span class="rd ${r[0]}">${r[1]}</span> `:""}<span class="mute">${esc(x.f.animales)}</span></div><div class="pv">${esc(x.f.d)}</div></li>`}).join("")}</ul>
+      <p class="small" style="margin-top:6px">Si se cruza un animal, frenad recto y sin volantazos: un volantazo es más peligroso que el golpe. Si hay un accidente con un ciervo, llamad al 101 (policía).</p></section>`}
+  function faunaNext(day,i,P){const nx=day.stops[i+1];const f=nx&&faunaLeg(nx.leg);if(!f)return"";const so=sol(LL[nx.pt],day.fecha);const late=so&&eta(day,i+1,P)>=so.pone-30;
+    return ` <span class="fw${late?" late":""}">Ojo: ${esc(f.animales.toLowerCase())}${late?" al anochecer":""}</span>`}
+
+  /* ===== carreteras: hielo, nieve o puerto cortado ===== */
+  function roadAlert(day){const date=day.fecha;const ct=day.cortes;
+    const ps=PASSES(day).map(p=>({p,r:road(wxAt(p.pt,date,p.t))})).filter(x=>x.r&&x.r[0]!="ok");
+    const alt=(ct&&ct.alternativa)||(day.nieve&&day.nieve.alternativa);const ad=alt&&DAYS.find(d=>d.id==alt);
+    const altBtn=pri=>ad?`<a class="btn${pri?" pri":""}" href="#${esc(alt)}">Pasar al ${esc(ad.tab)}</a>`:"";
+    if(!ps.length)return ct?`<details class="roadchk"><summary>¿Puerto cortado o con hielo? Qué hacer</summary><p>${esc(ct.texto)}</p><div class="acts">${altBtn(false)}${(TW.enlaces||[]).map(([n,u])=>`<a class="btn" href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join("")}</div></details>`:"";
+    const red=ps.some(x=>x.r[0]=="red");
+    return `<section class="alert ${red?"red":"amb"}"><h3>${red?"Aviso de carretera":"Ojo con el hielo"}</h3><ul>${ps.map(x=>`<li><b>${esc(x.p.n)}</b> hacia las ${esc(x.p.t)}: ${esc(x.r[1])}</li>`).join("")}</ul>
+      ${ct?`<p>${esc(ct.texto)}</p>`:day.nieve?`<p>${esc(day.nieve.consejo||"")}</p>`:""}<div class="acts">${altBtn(red)}${(TW.enlaces||[]).map(([n,u])=>`<a class="btn" href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join("")}</div></section>`}
+
+  /* ===== saber más ===== */
+  const masOpen=new Set();
+  function masHTML(s){const m=SM[s.pt];if(!m)return"";const k=s.k;
+    return `<details class="mas" data-mas="${k}"${masOpen.has(k)?" open":""}><summary>Saber más</summary>${m.h?`<p><b>Historia.</b> ${esc(m.h)}</p>`:""}${m.c?`<p><b>Curiosidad.</b> ${esc(m.c)}</p>`:""}${m.n?`<p><b>No os perdáis:</b> ${esc(m.n)}</p>`:""}</details>`}
+
+  /* ===== modo conductor ===== */
+  let DRV=false;try{DRV=localStorage.getItem(KEY+"-conductor")=="1"}catch(e){}
+  const drvSwitch=()=>`<label class="swt"><input type="checkbox" id="drvmode" ${DRV?"checked":""}><span class="sl"></span><span><b>Modo conductor</b><br><small>Botones grandes y sin mapa</small></span></label>`;
+  function setDrv(on){DRV=on;try{on?localStorage.setItem(KEY+"-conductor","1"):localStorage.removeItem(KEY+"-conductor")}catch(e){}document.body.classList.toggle("drive",on);render();
+    if(on){const day=DAYS.find(d=>d.id==cur);const s=day&&day.stops[nextIdx(day)];const el=s&&$("d-"+s.k);el&&el.scrollIntoView({block:"center"})}else $("list").scrollTop=0}
+  const tramo=t=>{if(!t)return"";const m=/(\d+\s*h(?:\s*\d+)?|\d+\s*min)\s*$/.exec(t);return m?m[1]:t.length<16?t:""};
+  function renderDrive(day){const P=plan(day);const ni=nextIdx(day);
+    return `<div class="dayhead"><h2>${esc(day.tab)} · ${esc(day.sub)}</h2></div>${drvSwitch()}${roadAlert(day)}${gpsToggleHTML()}
+    <ol class="dstops">${day.stops.map((s,i)=>{const d=isDone(s.k),sk=isSkip(s.k);const nx=day.stops[i+1];const t=nx?tramo(s.next):"";const f=nx&&faunaLeg(nx.leg);const lz=luzParada(s,day,eta(day,i,P));
+      const navs=s.opciones?s.opciones.map(o=>`<a class="btn pri big" href="${nav(o.q)}" target="_blank" rel="noopener">${esc(o.n)}</a>`).join(""):`<a class="btn pri big" href="${nav(s.q)}" target="_blank" rel="noopener">Navegar</a>`;
+      return `<li class="dstop${d||sk?" done":""}${i==ni?" cur":""}" id="d-${s.k}" style="--c:${col[s.l]}"><div class="dtop"><span class="dnum">${d?"✓":sk?"–":i+1}</span><div class="dn"><b>${esc(s.n)}</b><span>${esc(s.t)}${(m=>m!=mins(s.t)&&!d?` (llegada ~${fmtM(m)})`:"")(eta(day,i,P))}${lz&&lz[0]!="ok"?` · <span class="rd ${lz[0]}">${esc(lz[1])}</span>`:""}</span></div></div>
+      <div class="dacts">${navs}<a class="btn big" href="${ph(s)}" target="_blank" rel="noopener">Ficha en Maps</a><button class="btn big" data-dk="${s.k}">${d?"Desmarcar":"Hecho ✓"}</button></div></li>
+      ${nx?`<li class="dleg"><span>${t?`<b>${esc(t)}</b> hasta la siguiente`:"Siguiente parada"}</span>${f?`<span class="fw">${esc(f.animales)} en la carretera</span>`:""}</li>`:""}`}).join("")}</ol>`}
+  function stopHTML(s,i,day,P){
     const d=isDone(s.k),sk=isSkip(s.k);const navs=s.opciones?s.opciones.map(o=>`<a class="btn pri" href="${nav(o.q)}" target="_blank" rel="noopener">${esc(o.n)}</a>`).join(""):`<a class="btn pri" href="${nav(s.q)}" target="_blank" rel="noopener">Navegar</a>`;
     return `<li class="stop${d||sk?" done":""}${sk?" skipped":""}${sel==s.k?" sel":""}" id="s-${s.k}" style="--c:${col[s.l]}">
     <div class="time">${esc(s.t)}</div>
     <div class="body"><div class="row1"><span class="num">${i+1}</span><h3>${esc(s.n)}</h3></div>
     <div class="tags">${sk?`<span class="tag">Saltada</span>`:""}<span class="tag l">${lname[s.l]}</span>${s.price?`<span class="tag">${esc(s.price)}</span>`:""}</div>
-    <p>${esc(s.d)}</p>${(w=>w?`<div class="wx">Previsión a las ${esc(s.t)}: <b>${esc(wxLine(w))}</b></div>`:"")(wxAt(s.pt,day.fecha,s.t))}
+    <p>${esc(s.d)}</p>${(r=>r&&r[0]!="ok"?`<div class="luzst"><span class="rd ${r[0]}">${esc(r[1])}</span></div>`:"")(luzParada(s,day,eta(day,i,P)))}${pubLine(day,s,i,P)}${masHTML(s)}${(w=>w?`<div class="wx">Previsión a las ${esc(s.t)}: <b>${esc(wxLine(w))}</b></div>`:"")(wxAt(s.pt,day.fecha,s.t))}
     <div class="acts">${navs}<button class="btn" data-show="${s.k}">Ver en el mapa</button><a class="btn" href="${ph(s)}" target="_blank" rel="noopener">Fotos y ficha</a></div>
     <div class="acts" style="margin-top:4px;align-items:center"><label class="chk" style="flex:1"><input type="checkbox" data-k="${s.k}" ${d?"checked":""}> Visitado</label>${sk?`<button class="btn" data-unskip="${s.k}">Recuperar</button>`:`<button class="btn ghost" data-skip="${s.k}">Saltar</button>`}</div></div>
-    ${s.next&&i<day.stops.length-1?`<div class="next">Siguiente tramo: ${esc(s.next)}</div>`:""}</li>`}
-  function renderDay(day){
-    return `<div class="dayhead"><h2>${esc(day.title)}</h2><p>${esc(day.meta)}</p></div>${sunbar(day)}${nextBox(day)}${liveBar()}${weatherPanel(day)}
+    ${s.next&&i<day.stops.length-1?`<div class="next">Siguiente tramo: ${esc(s.next)}${faunaNext(day,i,P)}</div>`:""}</li>`}
+  function renderDay(day){if(DRV)return renderDrive(day);const P=plan(day);
+    return `<div class="dayhead"><h2>${esc(day.title)}</h2><p>${esc(day.meta)}</p></div>${roadAlert(day)}${sunbar(day)}${luzResumen(day,P)}${drvSwitch()}${nextBox(day)}${liveBar()}${weatherPanel(day)}
     ${day.snow?`<div class="note snow">${esc(day.snow)}${day.nieve?` <a href="#${esc(day.nieve.alternativa)}">Ver plan B</a>`:""}</div>`:""}
-    <ol class="stops">${day.stops.map((s,i)=>stopHTML(s,i,day)).join("")}</ol>
-    ${skyPanel(day)}
+    <ol class="stops">${day.stops.map((s,i)=>stopHTML(s,i,day,P)).join("")}</ol>
+    ${pubPanel(day,P)}${faunaPanel(day,P)}${skyPanel(day)}
     ${day.note?`<div class="note">${esc(day.note)}</div>`:""}
     ${(day.legs||[]).length?`<h3 style="font:700 20px/1.1 'Barlow Condensed',sans-serif;margin:22px 0 0">Navegación por tramos</h3>
     <div class="navlegs">${day.legs.map(l=>`<a class="btn" href="${dir(l)}" target="_blank" rel="noopener">${esc(l.n)}</a>`).join("")}</div>`:""}
@@ -453,11 +545,12 @@ function startTrip(V,GEO,POIS,IDX,BASE){
     ${TIPS.fuentes?`<p class="small">${esc(TIPS.fuentes)}</p>`:""}</div>`}
   function render(){
     const day=DAYS.find(d=>d.id==cur);
+    document.body.classList.toggle("drive",DRV&&!!day);
     $("content").innerHTML=day?renderDay(day):cur=="grupo"?renderGroup():renderTips();
     progress();drawOverlay()}
   function go(id,keepScroll){
     if(!TABS.some(t=>t.id==id))id=DAYS[0].id;
-    const changed=cur!=id;cur=id;{const dd=DAYS.find(d=>d.id==id);setLuz(dd&&dd.luz)}sel=null;confirmReset=false;
+    const changed=cur!=id;cur=id;{const dd=DAYS.find(d=>d.id==id);setLuz(dd&&(dd.luz||luzDia(dd)))}sel=null;confirmReset=false;
     TABS.forEach(t=>$("tab-"+t.id).setAttribute("aria-selected",t.id==id));
     try{localStorage.setItem(KEY+"-tab",id)}catch(e){}
     if(location.hash.slice(1)!=id)history.replaceState(null,"","#"+id);
@@ -469,18 +562,22 @@ function startTrip(V,GEO,POIS,IDX,BASE){
     if(sel&&scrollList){const el=$("s-"+k);el&&el.querySelector(".body").scrollIntoView({behavior:"smooth",block:"nearest"})}
     if(sel&&center&&s){const p=GEO.pts[s.pt];const w=Math.min(view.w,60);const h=w*svg.clientHeight/svg.clientWidth;view={x:p[0]-w/2,y:p[1]-h/2,w,h};setVB();
       const el=$("s-"+k);el&&el.scrollIntoView({behavior:"smooth",block:"start"})}}
-  $("content").addEventListener("change",e=>{const k=e.target.dataset.k;if(!k)return;if(e.target.checked)done[k]=Date.now();else delete done[k];save();syncPush&&syncPush(k);
+  $("content").addEventListener("toggle",e=>{const d=e.target;if(d.dataset&&d.dataset.mas){d.open?masOpen.add(d.dataset.mas):masOpen.delete(d.dataset.mas)}},true);
+  $("content").addEventListener("change",e=>{if(e.target.id=="drvmode"){setDrv(e.target.checked);return}const k=e.target.dataset.k;if(!k)return;if(e.target.checked)done[k]=Date.now();else delete done[k];save();syncPush&&syncPush(k);
     const li=e.target.closest(".stop");if(li){li.classList.toggle("done",e.target.checked);const day=DAYS.find(d=>d.id==cur);const nb=$("content").querySelector(".nextbox");if(nb)$("nb").outerHTML=nextBox(day)}
     progress();drawOverlay()});
   $("content").addEventListener("submit",e=>groupSubmit(e));
   $("content").addEventListener("click",e=>{if(groupClick(e))return;
     if(e.target.closest("[data-izq]")){ViajesExtras.show("izq");return}
+    if(e.target.closest("[data-pubchu]")){ViajesExtras.show("pub");return}
+    const pg=e.target.closest("[data-pubgo]");if(pg){const el=$(pg.dataset.pubgo);if(el){el.scrollIntoView({behavior:"smooth",block:"center"});el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),1600)}return}
+    const dk=e.target.closest("[data-dk]");if(dk){const k=dk.dataset.dk;if(isDone(k))delete done[k];else done[k]=Date.now();save();syncPush&&syncPush(k);const y=$("list").scrollTop;render();$("list").scrollTop=y;return}
     const b=e.target.closest("[data-show]");if(b){pick(b.dataset.show,false,true);return}
     const sk=e.target.closest("[data-skip]");if(sk){done[sk.dataset.skip]="skip";save();syncPush&&syncPush(sk.dataset.skip);refreshLive();return}
     const us=e.target.closest("[data-unskip]");if(us){delete done[us.dataset.unskip];save();syncPush&&syncPush(us.dataset.unskip);refreshLive();return}
     if(e.target.id=="gpson"){gpsStart();return}if(e.target.id=="gpsoff"){gpsStop();return}
     if(e.target.id=="liverf"){fetchLive(true);return}
-    if(e.target.closest("[data-dark]")){LAY.s=true;try{localStorage.setItem(KEY+"-lay",JSON.stringify(LAY))}catch(x){}layersUI();const d=DAYS.find(d=>d.id==cur);fitTo(DARK(d).map(s=>GEO.pts[s.pt]).concat(dayPts(d)));$("mapwrap").scrollIntoView({behavior:"smooth",block:"nearest"});return}
+    if(e.target.closest("[data-dark]")){LAY.s=!LAY.s;if(!LAY.s){try{localStorage.setItem(KEY+"-lay",JSON.stringify(LAY))}catch(x){}refreshLive();return}try{localStorage.setItem(KEY+"-lay",JSON.stringify(LAY))}catch(x){}layersUI();refreshLive();const d=DAYS.find(d=>d.id==cur);fitTo(DARK(d).map(s=>GEO.pts[s.pt]).concat(dayPts(d)));$("mapwrap").scrollIntoView({behavior:"smooth",block:"nearest"});return}
     if(e.target.id=="rs"){confirmReset=true;render()}
     else if(e.target.id=="rs-no"){confirmReset=false;render()}
     else if(e.target.id=="rs-yes"){const ks=Object.keys(done);done={};save();ks.forEach(k=>syncPush&&syncPush(k));confirmReset=false;render()}
@@ -489,7 +586,7 @@ function startTrip(V,GEO,POIS,IDX,BASE){
   let start=location.hash.slice(1);if(!start){try{start=localStorage.getItem(KEY+"-tab")}catch(e){}}
   if(!start){const n=nowInfo();start=(DAYS.find(d=>d.fecha==n.date)||DAYS[0]).id}
   if(window.ViajesExtras)ViajesExtras.init({V,pais:V.paisDatos,KEY,nav,getPos:()=>GPS.pos&&{lat:GPS.pos[0],lon:GPS.pos[1],acc:GPS.acc,t:GPS.t},refPoint:()=>{const d=DAYS.find(d=>d.id==cur)||DAYS[0];const s=d.stops[Math.max(0,nextIdx(d))];return s&&LL[s.pt]}});
-  layersUI();go(start);driverChip();if(GR.id)joinGroup();addEventListener("online",()=>{if(GR.id&&GR.status!="ok")joinGroup();grRender()});addEventListener("offline",grRender);try{if(localStorage.getItem(KEY+"-gps"))gpsStart()}catch(e){}
+  document.body.classList.toggle("drive",DRV);layersUI();go(start);driverChip();if(GR.id)joinGroup();addEventListener("online",()=>{if(GR.id&&GR.status!="ok")joinGroup();grRender()});addEventListener("offline",grRender);try{if(localStorage.getItem(KEY+"-gps"))gpsStart()}catch(e){}
   $("gpsbar").addEventListener("click",e=>{const b=e.target.closest("[data-gk]");if(!b)return;const k=b.dataset.gk;if(b.dataset.ga=="undo"){delete done[k];GPS.arr={k,since:Date.now()+36e5}}else done[k]=Date.now();save();syncPush&&syncPush(k);GPS.banner=null;gpsBar();refreshLive()});fetchLive();addEventListener("online",()=>fetchLive());
   setInterval(()=>{const day=DAYS.find(d=>d.id==cur);if(day){const sb=$("content").querySelector(".sun");if(sb)sb.outerHTML=sunbar(day);const st=$("livest");if(st)st.textContent=statusLine()}fetchLive()},60000);
   const net=()=>{progress();refreshLive()};

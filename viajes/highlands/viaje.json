@@ -670,7 +670,10 @@
      "dia1-10",
      15
     ]
-   ]
+   ],
+   "cortes": {
+    "texto": "Si la A82 está cortada en Rannoch Moor o en Glencoe, no hay otra carretera por la montaña. Id por la A9 (Perth, Pitlochry y Aviemore) hasta Inverness y haced el Loch Ness desde el norte: Urquhart y Fort Augustus, y vuelta a Inverness."
+   }
   },
   {
    "id": "dia2",
@@ -935,6 +938,10 @@
     "alternativa": "planb",
     "texto": "La previsión da nieve en Glenshee.",
     "consejo": "Mirad Traffic Scotland a las 7:00 y, si la A93 está cerrada o con aviso, id por el plan B."
+   },
+   "cortes": {
+    "texto": "Si las barreras de nieve de Spittal of Glenshee o de Braemar están cerradas, o hay aviso de nieve o hielo, id por el plan B.",
+    "alternativa": "planb"
    }
   },
   {
@@ -1163,7 +1170,10 @@
     "limite": "23:30",
     "texto": "Devolución estimada del coche"
    },
-   "alternativo": true
+   "alternativo": true,
+   "cortes": {
+    "texto": "La A9 es la primera carretera que limpian y echan sal. Si aun así hubiera problemas, id directos por la M90 y la A90 por Perth y Dundee hasta Dunnottar, siempre por autovía."
+   }
   }
  ],
  "pais": "GB",
@@ -1229,6 +1239,553 @@
    "n": "Consulado de España en Edimburgo: urgencias",
    "tel": "07801 371704",
    "nota": "Solo para casos muy graves (accidentes, desapariciones, peligro de muerte, enfermedad grave). Para lo demás: 020 7201 5559, de lunes a viernes de 9 a 14 h. 63 North Castle Street."
+  }
+ },
+ "pubs": [
+  {
+   "n": "Falls of Dochart Inn",
+   "tipo": "pub",
+   "q": "Falls of Dochart Inn",
+   "ll": [
+    56.46234,
+    -4.31922
+   ],
+   "cerca": "dochart",
+   "h": {
+    "*": "12:00-23:00"
+   },
+   "comida": "12:00-15:00 y 17:00-21:00",
+   "tel": "01567 820270",
+   "d": "Antigua posada de piedra junto a las cascadas, con chimenea. Buen sitio para un café caliente.",
+   "confirmar": true
+  },
+  {
+   "n": "The Real Food Cafe",
+   "tipo": "café",
+   "q": "The Real Food Cafe Tyndrum",
+   "ll": [
+    56.43585,
+    -4.71091
+   ],
+   "cerca": "welly",
+   "h": {
+    "*": "09:00-20:00"
+   },
+   "d": "Fish and chips y cafés muy bien valorados, al lado del Green Welly. Alternativa si el Green Welly va lleno.",
+   "confirmar": true
+  },
+  {
+   "n": "Kingshouse Hotel",
+   "tipo": "pub",
+   "q": "Kingshouse Hotel Glencoe",
+   "ll": [
+    56.65149,
+    -4.84129
+   ],
+   "cerca": "buachaille",
+   "h": {
+    "*": "11:00-22:30",
+    "dom": "12:30-22:30"
+   },
+   "tel": "01855 851259",
+   "d": "Hotel aislado frente al Buachaille Etive Mòr. Tiene el Way Inn, el bar de montañeros de siempre, y suele haber ciervos en el aparcamiento. Piden reservar mesa incluso para tomar algo.",
+   "confirmar": true
+  },
+  {
+   "n": "Clachaig Inn",
+   "tipo": "pub",
+   "q": "Clachaig Inn",
+   "ll": [
+    56.66446,
+    -5.05657
+   ],
+   "cerca": "lochan",
+   "h": {
+    "*": "11:00-23:00",
+    "dom": "12:30-23:00"
+   },
+   "tel": "01855 811252",
+   "d": "El pub más famoso de Glencoe, en pleno valle y con muchas cervezas escocesas. En invierno a veces abre solo cuatro días a la semana y el horario de cocina cambia: llamad antes.",
+   "confirmar": true
+  },
+  {
+   "n": "The Malt Man (antes Grog & Gruel)",
+   "tipo": "pub",
+   "q": "The Malt Man Fort William",
+   "ll": [
+    56.81716,
+    -5.11235
+   ],
+   "cerca": "fortwilliam",
+   "h": {
+    "*": "12:00-23:00",
+    "dom": "12:30-23:00"
+   },
+   "tel": "01397 705078",
+   "d": "Pub clásico de la calle principal, conocido durante años como Grog & Gruel. Cerveza de barril y comida de pub.",
+   "confirmar": true
+  },
+  {
+   "n": "The Lock Inn",
+   "tipo": "pub",
+   "q": "The Lock Inn Fort Augustus",
+   "ll": [
+    57.14459,
+    -4.68195
+   ],
+   "cerca": "augustus",
+   "h": {
+    "*": "11:00-23:00"
+   },
+   "comida": "12:00-21:00",
+   "tel": "01320 366302",
+   "d": "Pub junto a las esclusas del canal, en el mismo paseo. Ideal para entrar en calor antes del Loch Ness."
+  },
+  {
+   "n": "Fiddler's",
+   "tipo": "pub",
+   "q": "Fiddler's Drumnadrochit",
+   "ll": [
+    57.3356,
+    -4.47967
+   ],
+   "cerca": "urquhart",
+   "h": {
+    "*": "10:00-22:00"
+   },
+   "tel": "01456 450678",
+   "d": "Restaurante y bar de whiskies en Drumnadrochit, 3 km al norte del castillo. En noviembre y diciembre abre menos días: llamad antes.",
+   "confirmar": true
+  },
+  {
+   "n": "Café de Culloden (centro de visitantes)",
+   "tipo": "café",
+   "q": "Culloden Battlefield Visitor Centre",
+   "ll": [
+    57.47715,
+    -4.09257
+   ],
+   "cerca": "clava",
+   "h": {
+    "*": "09:00-15:00"
+   },
+   "d": "El centro de visitantes de la National Trust for Scotland cierra a las 16:00 en invierno y el café, a las 15:00. El campo de batalla se puede recorrer siempre."
+  },
+  {
+   "n": "Black Isle Bar",
+   "tipo": "pub",
+   "q": "Black Isle Bar Inverness",
+   "ll": [
+    57.47949,
+    -4.22724
+   ],
+   "cerca": "nessbank",
+   "h": {
+    "*": "12:00-24:00"
+   },
+   "comida": "Pizzas de horno de leña hasta las 21:00 o 22:00",
+   "tel": "01463 229920",
+   "d": "Bar de la cervecería ecológica Black Isle, con decenas de grifos. A dos minutos de Hootananny."
+  },
+  {
+   "n": "Hootananny",
+   "tipo": "pub",
+   "q": "Hootananny Inverness",
+   "ll": [
+    57.47906,
+    -4.2273
+   ],
+   "cerca": "hootananny",
+   "h": {
+    "*": "12:00-01:00",
+    "dom": "17:00-24:00"
+   },
+   "tel": "01463 233651",
+   "d": "Pub de música tradicional en directo casi todas las noches. Las fuentes no coinciden en el horario del domingo: llamad o reservad antes.",
+   "confirmar": true
+  },
+  {
+   "n": "The Flying Stag (Fife Arms)",
+   "tipo": "pub",
+   "q": "The Flying Stag Braemar",
+   "ll": [
+    57.00615,
+    -3.40008
+   ],
+   "cerca": "braemar",
+   "h": {
+    "*": "12:00-23:00"
+   },
+   "comida": "12:00-15:00 y 17:00-21:00",
+   "d": "El bar del hotel Fife Arms, lleno de arte y trofeos de ciervo. Abre a mediodía: por la mañana el café está en The Bothy."
+  },
+  {
+   "n": "The Bothy",
+   "tipo": "café",
+   "q": "The Bothy Braemar",
+   "ll": [
+    57.00652,
+    -3.3987
+   ],
+   "cerca": "braemar",
+   "d": "Cafetería junto al río Clunie con estufa de leña, desayunos y bollería. Abre todos los días, pero no hemos encontrado su horario de invierno."
+  },
+  {
+   "n": "Orka Artisan Cafe & Bistro",
+   "tipo": "café",
+   "q": "Orka Artisan Cafe Ballater",
+   "ll": [
+    57.04969,
+    -3.04111
+   ],
+   "cerca": "ballater",
+   "h": {
+    "*": "10:00-16:00"
+   },
+   "d": "Café y bistró en el centro de Ballater, buen sitio para la comida del lunes. En invierno muchos sitios del pueblo solo dan comidas el fin de semana.",
+   "confirmar": true
+  },
+  {
+   "n": "The Bay Fish & Chips",
+   "tipo": "café",
+   "q": "The Bay Fish & Chips Stonehaven",
+   "ll": [
+    56.96857,
+    -2.2055
+   ],
+   "cerca": "harbour",
+   "h": {
+    "*": "12:00-20:00"
+   },
+   "tel": "01569 762000",
+   "d": "Uno de los fish and chips más premiados de Escocia, en el paseo marítimo. Para llevar: se come mirando al mar."
+  },
+  {
+   "n": "The Ship Inn",
+   "tipo": "pub",
+   "q": "The Ship Inn Stonehaven",
+   "ll": [
+    56.96053,
+    -2.20376
+   ],
+   "cerca": "harbour",
+   "h": {
+    "*": "07:00-24:00",
+    "sab": "08:00-01:00",
+    "dom": "08:00-24:00",
+    "vie": "07:00-01:00"
+   },
+   "comida": "17:00-20:30 entre semana (pescado y marisco)",
+   "d": "Posada de 1771 en el mismo muelle del puerto. Cambió de dueños en noviembre de 2025: confirmad la cocina.",
+   "confirmar": true
+  },
+  {
+   "n": "Prince of Wales",
+   "tipo": "pub",
+   "q": "Prince of Wales Aberdeen",
+   "ll": [
+    57.14705,
+    -2.09837
+   ],
+   "cerca": "marischal",
+   "h": {
+    "*": "10:00-24:00"
+   },
+   "comida": "hasta las 21:00",
+   "tel": "01224 640597",
+   "d": "Pub clásico con la barra más larga de Aberdeen, en un callejón junto a Union Street. Solo opción A.",
+   "confirmar": true
+  },
+  {
+   "n": "The Taybank",
+   "tipo": "pub",
+   "q": "The Taybank Dunkeld",
+   "ll": [
+    56.56513,
+    -3.58449
+   ],
+   "cerca": "dunkeld",
+   "h": {
+    "*": "12:00-23:00"
+   },
+   "comida": "12:00-14:45 y 17:30-20:45",
+   "tel": "01350 677123",
+   "d": "Pub junto al puente de Dunkeld, famoso por sus sesiones de música folk. Abre a mediodía, así que en el plan B os pilla cerrado por la mañana."
+  },
+  {
+   "n": "Moulin Inn",
+   "tipo": "pub",
+   "q": "Moulin Inn",
+   "ll": [
+    56.71317,
+    -3.72654
+   ],
+   "cerca": "pitdam",
+   "h": {
+    "*": "11:00-23:00"
+   },
+   "tel": "01796 472196",
+   "d": "Posada de 1695 con cervecería propia, en la aldea de Moulin, a 1,5 km de Pitlochry. Comida casera junto al fuego."
+  },
+  {
+   "n": "Hettie's Tearooms",
+   "tipo": "café",
+   "q": "Hettie's Tearooms Pitlochry",
+   "ll": [
+    56.7036,
+    -3.73609
+   ],
+   "cerca": "pitdam",
+   "h": {
+    "*": "11:00-16:00"
+   },
+   "tel": "01796 472346",
+   "d": "Salón de té en la calle principal de Pitlochry, con tartas y scones. Abre todo el año."
+  }
+ ],
+ "fauna": [
+  {
+   "n": "A84 por los Trossachs",
+   "legs": [
+    "waverley>lubnaig",
+    "lubnaig>dochart"
+   ],
+   "animales": "Corzos y ciervos",
+   "d": "Salís de noche y amanece por el camino: a primera hora los corzos cruzan entre los bosques de Callander y el Loch Lubnaig."
+  },
+  {
+   "n": "A82 por Rannoch Moor y Glencoe",
+   "legs": [
+    "welly>tulla",
+    "tulla>buachaille",
+    "buachaille>sisters",
+    "sisters>lochan"
+   ],
+   "animales": "Ciervos rojos y ovejas sueltas",
+   "d": "En invierno los ciervos bajan del monte y se plantan en los arcenes y aparcamientos, sobre todo cerca del Kingshouse. Están acostumbrados a la gente y cruzan sin mirar. No les deis de comer. Las ovejas van sueltas porque no hay vallas."
+  },
+  {
+   "n": "A82 junto al Loch Ness",
+   "legs": [
+    "augustus>urquhart",
+    "urquhart>clava"
+   ],
+   "animales": "Ciervos y corzos",
+   "d": "Pasáis con la última luz: los animales bajan al lago entre bosques y la carretera es estrecha y con curvas. Velocidad moderada aunque no haya tráfico."
+  },
+  {
+   "n": "A9 de vuelta: Slochd, Drumochter y Dalwhinnie",
+   "legs": [
+    "nessbank>waverley"
+   ],
+   "animales": "Ciervos rojos",
+   "d": "El tramo con más choques con ciervos de Escocia, y lo hacéis de noche. Atentos a los paneles luminosos con un ciervo. Largas cuando no venga nadie y, si veis uno, frenad recto: suelen ir en grupo, detrás del primero viene otro."
+  },
+  {
+   "n": "A93 por Glenshee y el Cairnwell",
+   "legs": [
+    "blairgowrie>spittal",
+    "spittal>glenshee",
+    "glenshee>braemar"
+   ],
+   "animales": "Ciervos rojos, ovejas y faisanes",
+   "d": "En invierno grupos de ciervos bajan al fondo del valle y a la carretera, y las ovejas pastan sin vallas. Cuidado en las curvas ciegas antes del puerto."
+  },
+  {
+   "n": "Royal Deeside: Braemar, Linn of Dee y Ballater",
+   "legs": [
+    "braemar>linndee",
+    "linndee>crathie",
+    "crathie>ballater"
+   ],
+   "animales": "Ciervos rojos y ardillas rojas",
+   "d": "La carretera estrecha a Linn of Dee cruza fincas de caza: es fácil ver manadas de ciervos a pocos metros. Por los pinares del Dee cruzan ardillas rojas."
+  },
+  {
+   "n": "Slug Road (A957) hacia Stonehaven",
+   "legs": [
+    "ballater>dunnottar"
+   ],
+   "animales": "Corzos y faisanes",
+   "d": "Carretera de montaña entre bosques y campos. Los faisanes se quedan quietos en mitad del carril y arrancan a volar en el último momento."
+  },
+  {
+   "n": "A9 y B8019 por Highland Perthshire (plan B)",
+   "legs": [
+    "dunkeld>hermitage",
+    "hermitage>killiecrankie",
+    "killiecrankie>queensview",
+    "queensview>pitdam"
+   ],
+   "animales": "Corzos, faisanes y ardillas rojas",
+   "d": "Perthshire está lleno de faisanes y corzos en los bordes del bosque. En la B8019 de Queen's View, estrecha y sombría, id despacio: también suele haber hielo."
+  }
+ ],
+ "saberMas": {
+  "waverley": {
+   "h": "Es una de las pocas estaciones del mundo que lleva el nombre de una novela: «Waverley» (1814), de Walter Scott, la primera novela histórica escocesa.",
+   "c": "Justo encima está el Scott Monument, la torre gótica negra de 61 m, uno de los monumentos a un escritor más grandes del mundo.",
+   "n": "Al volver de noche, subid a la calle por Waverley Steps y mirad el castillo iluminado."
+  },
+  "lubnaig": {
+   "h": "Su nombre gaélico significa «lago torcido», por la curva que dibuja entre las montañas. Marca la entrada a los Trossachs, la región que Walter Scott hizo famosa con «La dama del lago».",
+   "c": "A pocos kilómetros al norte, en Balquhidder, está enterrado Rob Roy MacGregor, el forajido escocés del siglo XVIII.",
+   "n": "El Ben Ledi (879 m) se alza sobre la orilla oeste; con el sol bajo de diciembre se tiñe de naranja."
+  },
+  "dochart": {
+   "h": "El río Dochart baja en rápidos bajo el puente de piedra de Killin justo antes de entrar en el Loch Tay.",
+   "c": "La isla boscosa bajo el puente, Inchbuie, es el cementerio tradicional del clan MacNab. Y en el pueblo se conservan las «piedras curativas» de San Fillán, un monje del siglo VIII.",
+   "n": "Las mejores fotos, desde el propio puente y desde las rocas de la orilla, con cuidado porque resbalan con hielo."
+  },
+  "welly": {
+   "h": "Empezó en 1965 como oficina de correos y tienda con un surtidor, abierta por Les y Betty Gosden. El nombre llegó por las botas de agua verdes («wellies») que vendían a los excursionistas.",
+   "c": "Tyndrum tiene la primera mina de oro comercial de Escocia, Cononish, en el valle de al lado. Y según la leyenda, cerca de aquí Robert the Bruce perdió un broche en la batalla de Dalrigh (1306).",
+   "n": "Es la última parada grande antes de Glencoe: gasolina, baños y algo caliente."
+  },
+  "tulla": {
+   "h": "Loch Tulla abre la puerta al Rannoch Moor, una meseta de turberas y lagunas de unos 130 km² a más de 300 m de altura, de las zonas más despobladas de Gran Bretaña.",
+   "c": "El tren de la West Highland Line cruza el páramo sobre un lecho de troncos, ramas y turba, porque los ingenieros del siglo XIX no encontraron suelo firme.",
+   "n": "El mirador está en la curva de la A82 al subir desde Bridge of Orchy: el lago con pinos escoceses y las montañas del Black Mount detrás."
+  },
+  "buachaille": {
+   "h": "Su nombre significa «el gran pastor de Etive». Su cima, el Stob Dearg, mide 1.022 m y vigila la entrada de Glencoe y de Glen Etive.",
+   "c": "La casita blanca a sus pies, Lagangarbh, es un refugio de montañeros. La carretera de Glen Etive sale en la película de James Bond «Skyfall».",
+   "n": "Desde el apartadero del cruce con Glen Etive tenéis la vista clásica de la pirámide, a menudo nevada en diciembre."
+  },
+  "sisters": {
+   "h": "Las Tres Hermanas son los espolones de Bidean nam Bian: Beinn Fhada, Gearr Aonach y Aonach Dubh. En este valle tuvo lugar la masacre de Glencoe, el 13 de febrero de 1692: soldados del gobierno alojados por los MacDonald mataron a 38 de ellos al amanecer, y otros murieron huyendo en la nieve.",
+   "c": "Aquí se rodaron escenas de «Harry Potter y el prisionero de Azkaban», «Skyfall» y «Los Monty Python y el Santo Grial».",
+   "n": "Andad unos minutos por el sendero desde el aparcamiento hasta el borde del valle para ver el río abajo."
+  },
+  "lochan": {
+   "h": "El lago y el bosque son obra de Lord Strathcona, un escocés que hizo fortuna en Canadá. En la década de 1890 los plantó con árboles de América del Norte, según se cuenta para que su mujer, Isabella, canadiense, no echara tanto de menos su tierra.",
+   "c": "Por eso hay abetos de Douglas, cedros y tsugas, árboles poco habituales en Escocia.",
+   "n": "Si el agua está quieta, el Pap of Glencoe se refleja en el lago desde la orilla norte."
+  },
+  "fortwilliam": {
+   "h": "Nació como fuerte del gobierno en el siglo XVII para controlar a los clanes, y tomó el nombre del rey Guillermo III. Hoy es la «capital del aire libre» del Reino Unido y el final del West Highland Way.",
+   "c": "En la cima del Ben Nevis (1.345 m), el pico más alto del Reino Unido, funcionó un observatorio meteorológico de 1883 a 1904. Sus ruinas siguen allí.",
+   "n": "El sendero del Ben Nevis empieza en Glen Nevis, a 5 minutos. Con la luz de diciembre no hay tiempo para subir, pero desde el pueblo se ve si está despejado."
+  },
+  "commando": {
+   "h": "Recuerda a los comandos británicos de la Segunda Guerra Mundial, que se entrenaban desde 1942 en el castillo de Achnacarry, a pocos kilómetros. Lo inauguró la reina madre en 1952.",
+   "c": "Las tres figuras de bronce, obra de Scott Sutherland, miden unos 5 m y miran hacia el Ben Nevis.",
+   "n": "El jardín del recuerdo, a un lado, tiene placas y fotos de comandos de todo el mundo."
+  },
+  "augustus": {
+   "h": "El canal de Caledonia, de Thomas Telford, une el Atlántico con el mar del Norte a través de los lagos del Great Glen. Se inauguró en 1822. El fuerte se construyó tras el levantamiento jacobita de 1715 y tomó el nombre del príncipe Guillermo Augusto.",
+   "c": "La escalera de cinco esclusas que baja al lago sigue funcionando y se maneja con cabrestantes, igual que hace 200 años.",
+   "n": "Desde el muelle al final de las esclusas veis el Loch Ness alargarse hacia el norte."
+  },
+  "urquhart": {
+   "h": "El castillo vigiló el Loch Ness durante más de 500 años. Las tropas del gobierno lo volaron en 1692 para que no lo usaran los jacobitas, y desde entonces es una ruina.",
+   "c": "El Loch Ness mide 37 km y llega a unos 230 m de profundidad: tiene más agua dulce que todos los lagos de Inglaterra y Gales juntos. La primera historia de un monstruo es la de san Columba, en el año 565; la fama de Nessie empezó con los avistamientos de 1933.",
+   "n": "Desde los apartaderos de la A82 al sur del castillo se ve la torre Grant recortada sobre el lago al ocaso."
+  },
+  "clava": {
+   "h": "Culloden fue la última gran batalla en suelo británico: el 16 de abril de 1746, en menos de una hora, el ejército del gobierno derrotó a los jacobitas de Carlos Eduardo Estuardo. Muy cerca, los Clava Cairns son tumbas de la Edad del Bronce de unos 4.000 años.",
+   "c": "Las entradas de los túmulos están alineadas con la puesta de sol del solsticio de invierno, que es pocos días después de vuestra visita. Se dice que inspiraron las piedras de la serie «Outlander».",
+   "n": "En Culloden, las piedras con los nombres de los clanes marcan dónde están enterrados sus muertos. En Clava, entrad en el pasillo del túmulo y mirad hacia el suroeste."
+  },
+  "nessbank": {
+   "h": "Inverness es la capital de las Highlands. El castillo de arenisca roja, de 1836, se ha reformado y abrió como centro de visitantes en 2026.",
+   "c": "Las Ness Islands son islas en mitad del río unidas por pasarelas victorianas. Y el Victorian Market, de 1890, es una galería cubierta con tiendas antiguas.",
+   "n": "El paseo por la orilla desde la catedral hasta las islas, con el castillo iluminado detrás."
+  },
+  "hootananny": {
+   "h": "Es uno de los pubs de música tradicional más conocidos de Escocia, en Church Street, una de las calles más antiguas de Inverness.",
+   "c": "Las sesiones suelen ser abiertas: los músicos se sientan en una mesa y cualquiera con un instrumento puede unirse.",
+   "n": "Probad un plato escocés antes de la vuelta, y que el conductor de la noche no beba nada."
+  },
+  "queensferry": {
+   "h": "Tres puentes de tres siglos cruzan el estuario del Forth: el ferroviario Forth Bridge (1890), patrimonio de la Humanidad, el Forth Road Bridge (1964) y el Queensferry Crossing (2017).",
+   "c": "El Queensferry Crossing mide 2,7 km y es el puente atirantado de tres torres más largo del mundo.",
+   "n": "Mirad a la derecha al cruzar hacia el norte: el puente rojo del tren sale de la bruma."
+  },
+  "meikleour": {
+   "h": "Se plantó en 1745. Robert Murray Nairne, el marido de la dueña, murió al año siguiente en Culloden y el seto se dejó crecer en su memoria.",
+   "c": "Mide unos 30 m de alto y 530 m de largo: es el seto más alto del mundo según el Guinness. Se recorta más o menos cada diez años.",
+   "n": "Aparcad en el apartadero junto a la A93 y mirad de abajo arriba."
+  },
+  "blairgowrie": {
+   "h": "Puerta de entrada a Glenshee y antiguo centro de la cosecha de frambuesas de Escocia.",
+   "c": "En el siglo XX llegaban familias enteras de Glasgow y Dundee a recoger frambuesas en verano.",
+   "n": "Llenad el depósito: no hay gasolinera hasta Braemar."
+  },
+  "spittal": {
+   "h": "«Spittal» viene de un antiguo hospital, en el sentido de albergue para viajeros, que había antes de subir el puerto. Glenshee significa «valle de las hadas».",
+   "c": "Según la leyenda, en la montaña de al lado, Ben Gulabin, murió el héroe Diarmid tras matar a un jabalí encantado.",
+   "n": "La iglesita blanca junto al puente y el valle glaciar en forma de U."
+  },
+  "glenshee": {
+   "h": "El Cairnwell es el punto más alto de una carretera principal en el Reino Unido, a unos 670 m. Hasta 1971 se subía por el Devil's Elbow, una doble curva cerradísima; aún se ve la carretera vieja.",
+   "c": "Glenshee es la estación de esquí con más remontes del Reino Unido. La barrera de la carretera se cierra cuando hay nieve.",
+   "n": "Mirad hacia el sur desde el aparcamiento de la estación para ver el antiguo Devil's Elbow en el valle."
+  },
+  "braemar": {
+   "h": "Cada septiembre se celebran aquí los Braemar Highland Games, con la familia real en el palco. El castillo, de 1628, lo gestiona hoy la comunidad del pueblo.",
+   "c": "Robert Louis Stevenson escribió buena parte de «La isla del tesoro» en Braemar en el verano de 1881. Y el hotel Fife Arms tiene obras de Picasso y Lucian Freud.",
+   "n": "Entrad al Fife Arms aunque sea a mirar el vestíbulo y el bar Flying Stag."
+  },
+  "linndee": {
+   "h": "«Linn» significa cascada o poza. El río Dee se estrecha aquí en una garganta de roca. La reina Victoria inauguró el puente de piedra en 1857.",
+   "c": "Se cuenta que Lord Byron, de niño, estuvo a punto de ahogarse aquí. Estáis en el Parque Nacional de Cairngorms, el más grande del Reino Unido.",
+   "n": "Desde el puente se ven las pozas negras; el sendero del bosque sale del aparcamiento."
+  },
+  "crathie": {
+   "h": "Es la iglesia de la familia real cuando está en Balmoral. La reina Victoria puso la primera piedra en 1893. Balmoral lo compró el príncipe Alberto en 1852, y allí murió Isabel II el 8 de septiembre de 2022.",
+   "c": "La princesa Ana se casó aquí en segundas nupcias en 1992.",
+   "n": "La iglesia de granito y, al otro lado del río, las verjas de Balmoral."
+  },
+  "ballater": {
+   "h": "Pueblo victoriano que creció como balneario y con el tren real que llevaba a Victoria a Balmoral.",
+   "c": "Las tiendas con escudos reales encima de la puerta son proveedoras de la Casa Real («Royal Warrant»). La antigua estación real se quemó en 2015 y se reconstruyó.",
+   "n": "Una vuelta por la plaza de la iglesia y las tiendas con escudos."
+  },
+  "dunnottar": {
+   "h": "Aquí se escondieron las Joyas de la Corona de Escocia de las tropas de Cromwell en 1651 y 1652. Durante el asedio las sacaron a escondidas y las enterraron en una iglesia cercana.",
+   "c": "William Wallace tomó el castillo en 1297. En 1685, 167 presbiterianos estuvieron encerrados en una de sus bodegas, el Whigs' Vault. Se dice que inspiró el castillo de «Brave» de Disney.",
+   "n": "El sendero del acantilado al sur del aparcamiento da la vista clásica del peñón con el mar."
+  },
+  "warmem": {
+   "h": "El memorial a los caídos de la Primera Guerra Mundial, de 1923, imita un templo griego en ruinas.",
+   "c": "El arquitecto lo dejó a propósito con aspecto inacabado, como las vidas de los 162 hombres cuyos nombres están grabados.",
+   "n": "Las vistas del pueblo y del puerto desde arriba al anochecer."
+  },
+  "harbour": {
+   "h": "Stonehaven es un pueblo pesquero con un puerto antiguo y el Tolbooth, el edificio más antiguo del pueblo, en el muelle.",
+   "c": "Aquí se inventó la barrita Mars rebozada y frita, en el Carron Fish Bar, en 1992. En Nochevieja celebran los Fireballs: vecinos que desfilan girando bolas de fuego.",
+   "n": "El paseo del puerto iluminado y el fish and chips de The Bay."
+  },
+  "dundeevna": {
+   "h": "A: Aberdeen es «la ciudad de granito», capital europea del petróleo. B: Dundee fue la ciudad de las tres jotas: yute, mermelada (jam) y periodismo (journalism).",
+   "c": "El Marischal College de Aberdeen se considera el segundo edificio de granito más grande del mundo, tras El Escorial. El V&A de Dundee (2018) es obra de Kengo Kuma, y el RRS Discovery es el barco de Scott en la Antártida, construido en Dundee.",
+   "n": "En Aberdeen, Marischal iluminado y el barrio de Footdee. En Dundee, el V&A desde el río."
+  },
+  "dunkeld": {
+   "h": "La catedral, medio en ruinas junto al río Tay, se empezó en el siglo XIII. El puente de piedra es de Thomas Telford (1809).",
+   "c": "Beatrix Potter veraneaba cerca, en Dalguise, y en Dunkeld escribió en 1893 la carta a un niño enfermo que se convirtió en «Peter Rabbit».",
+   "n": "El interior de la catedral (la parte con tejado sigue siendo iglesia) y el césped junto al río."
+  },
+  "hermitage": {
+   "h": "Los duques de Atholl lo crearon en el siglo XVIII como jardín romántico. Ossian's Hall, de 1757, es un mirador sobre la cascada Black Linn.",
+   "c": "Entre los abetos de Douglas hay algunos de los árboles más altos de Gran Bretaña, de más de 60 m.",
+   "n": "Entrad en Ossian's Hall: la pared de espejos y el ruido del agua al abrir la puerta."
+  },
+  "killiecrankie": {
+   "h": "El 27 de julio de 1689 los jacobitas ganaron aquí la batalla, pero su jefe, el vizconde de Dundee, murió en ella.",
+   "c": "El Soldier's Leap es el salto de unos 5,5 m sobre el río que dio el soldado Donald MacBean huyendo de los jacobitas.",
+   "n": "El mirador del Soldier's Leap, a 10 minutos bajando desde el aparcamiento."
+  },
+  "queensview": {
+   "h": "Se suele decir que el nombre viene de la visita de la reina Victoria en 1866, pero hay quien lo atribuye a Isabel, mujer de Robert the Bruce, siglos antes.",
+   "c": "La montaña cónica del fondo, el Schiehallion (1.083 m), sirvió en 1774 para «pesar» la Tierra, y en aquel experimento se inventaron las curvas de nivel de los mapas.",
+   "n": "Mirad hacia el oeste por el lago: con nieve, el Schiehallion es inconfundible."
+  },
+  "pitdam": {
+   "h": "La presa de Pitlochry forma parte del plan hidroeléctrico de las Highlands de los años 50. Su escalera de salmones, de 1951, fue la primera de Escocia.",
+   "c": "Son 34 pozas escalonadas para que los salmones suban el río. En diciembre no hay temporada de salmón, pero la presa se visita igual.",
+   "n": "Cruzad la pasarela sobre la presa y bajad a la calle principal victoriana."
   }
  }
 }

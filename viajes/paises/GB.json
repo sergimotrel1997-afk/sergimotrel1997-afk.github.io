@@ -86,5 +86,41 @@
    }
   ],
   "fuente": "Resumen del Highway Code británico. Velocidades para turismos."
+ },
+ "pub": {
+  "titulo": "Chuleta de pub",
+  "secciones": [
+   {
+    "t": "Cómo funciona",
+    "l": [
+     "Se pide y se paga en la barra: no hay servicio de mesa ni cuenta al final. Si coméis, se pide también en la barra diciendo el número de mesa.",
+     "Se paga al momento, con tarjeta o con el móvil.",
+     "Rondas («rounds»): en grupo, cada uno paga una ronda para todos por turnos. Con cinco personas, es lo normal.",
+     "«Last orders»: unos 15 minutos antes de cerrar suena una campana para las últimas peticiones. La cocina suele cerrar mucho antes que el bar, a veces a las 20:00 en invierno.",
+     "Llevad el DNI o el pasaporte: con la política «Challenge 25» lo piden a quien parezca menor de 25 años."
+    ]
+   },
+   {
+    "t": "Qué pedir",
+    "l": [
+     "Cerveza: «a pint» (568 ml) o «a half» (media pinta). Lager es la rubia de siempre (Tennent's es la escocesa). Ale o bitter, más tostada. Stout, negra (Guinness).",
+     "«Cask ale» o «real ale»: cerveza de barril tirada a mano con un grifo de palanca, menos fría y con poco gas. Probadla al menos una vez.",
+     "Whisky: «a dram». Pedid un single malt de la zona por donde paséis: Ben Nevis en Fort William, Dalwhinnie en la A9, Royal Lochnagar junto a Balmoral o Edradour en Pitlochry. Se toma solo o con un chorrito de agua, no con hielo.",
+     "Sin alcohol: Irn-Bru, el refresco naranja escocés, o cerveza «alcohol-free». Para el conductor, cero alcohol.",
+     "Comida de pub: fish and chips, haggis con «neeps and tatties» (nabo y patata), Cullen skink (sopa de eglefino ahumado), steak pie y, de postre, sticky toffee pudding.",
+     "Para brindar: «Slàinte mhath» (se dice «slanj-a va»)."
+    ]
+   },
+   {
+    "t": "Propina",
+    "l": [
+     "En la barra no se deja propina. Si os han atendido muy bien, podéis decir «and one for yourself» al pagar una ronda: invitáis al camarero a una bebida y suele quedarse el importe.",
+     "Si os sirven la comida en la mesa, lo normal es el 10 %, o el 12,5 % en restaurantes.",
+     "Mirad la cuenta: si pone «service charge» o «discretionary service», la propina ya está incluida y no hay que añadir nada. Podéis pedir que la quiten si el servicio fue malo.",
+     "En taxis, redondear hacia arriba."
+    ]
+   }
+  ],
+  "fuente": "Costumbres generales en el Reino Unido. Cada pub tiene las suyas: ante la duda, preguntad en la barra."
  }
 }
