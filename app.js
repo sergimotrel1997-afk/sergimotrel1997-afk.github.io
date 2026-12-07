@@ -495,7 +495,10 @@ function startTrip(V,GEO,POIS,IDX,BASE){
       return `<li><div class="pn"><b>${esc(x.f.n)}</b><span class="mute">${fmtM(x.a)}–${fmtM(x.b)}</span></div><div class="pv">${r?`<span class="rd ${r[0]}">${r[1]}</span> `:""}<span class="mute">${esc(x.f.animales)}</span></div><div class="pv">${esc(x.f.d)}</div></li>`}).join("")}</ul>
       <p class="small" style="margin-top:6px">Si se cruza un animal, frenad recto y sin volantazos: un volantazo es más peligroso que el golpe. Si hay un accidente con un ciervo, llamad al 101 (policía).</p></section>`}
   function faunaNext(day,i,P){const nx=day.stops[i+1];const f=nx&&faunaLeg(nx.leg);if(!f)return"";const so=sol(LL[nx.pt],day.fecha);const late=so&&eta(day,i+1,P)>=so.pone-30;
-    return ` <span class="fw${late?" late":""}">Ojo: ${esc(f.animales.toLowerCase())}${late?" al anochecer":""}</span>`}
+    return fwDet(f,day.id+"-n"+i,`Ojo: ${esc(f.animales.toLowerCase())}${late?" al anochecer":""}`,late)}
+  /* chip de fauna que se despliega con la explicación completa del tramo */
+  const fwOpen=new Set();
+  const fwDet=(f,k,lab,late)=>`<details class="fwd" data-fw="${k}"${fwOpen.has(k)?" open":""}><summary class="fw${late?" late":""}">${lab} <i class="fwi">${fwOpen.has(k)?"−":"+"}</i></summary><p><b>${esc(f.n)}.</b> ${esc(f.d)}</p><p class="small">Si se cruza un animal, frenad recto y sin volantazos. Accidente con un ciervo: llamad al 101.</p></details>`;
 
   /* ===== carreteras: hielo, nieve o puerto cortado ===== */
   function roadAlert(day){const date=day.fecha;const ct=day.cortes;
@@ -519,12 +522,16 @@ function startTrip(V,GEO,POIS,IDX,BASE){
     if(on){const day=DAYS.find(d=>d.id==cur);const s=day&&day.stops[nextIdx(day)];const el=s&&$("d-"+s.k);el&&el.scrollIntoView({block:"center"})}else $("list").scrollTop=0}
   const tramo=t=>{if(!t)return"";const m=/(\d+\s*h(?:\s*\d+)?|\d+\s*min)\s*$/.exec(t);return m?m[1]:t.length<16?t:""};
   function renderDrive(day){const P=plan(day);const ni=nextIdx(day);
-    return `<div class="dayhead"><h2>${esc(day.tab)} · ${esc(day.sub)}</h2></div>${drvSwitch()}${roadAlert(day)}${gpsToggleHTML()}
+    return `<div class="dayhead"><h2>${esc(day.tab)} · ${esc(day.sub)}</h2></div>${drvSwitch()}${roadAlert(day)}${gpsToggleHTML()}${previoHTML(day,true)}
     <ol class="dstops">${day.stops.map((s,i)=>{const d=isDone(s.k),sk=isSkip(s.k);const nx=day.stops[i+1];const t=nx?tramo(s.next):"";const f=nx&&faunaLeg(nx.leg);const lz=luzParada(s,day,eta(day,i,P));
       const navs=s.opciones?s.opciones.map(o=>`<a class="btn pri big" href="${nav(o.q)}" target="_blank" rel="noopener">${esc(o.n)}</a>`).join(""):`<a class="btn pri big" href="${nav(s.q)}" target="_blank" rel="noopener">Navegar</a>`;
       return `<li class="dstop${d||sk?" done":""}${i==ni?" cur":""}" id="d-${s.k}" style="--c:${col[s.l]}"><div class="dtop"><span class="dnum">${d?"✓":sk?"–":i+1}</span><div class="dn"><b>${esc(s.n)}</b><span>${esc(s.t)}${(m=>m!=mins(s.t)&&!d?` (llegada ~${fmtM(m)})`:"")(eta(day,i,P))}${lz&&lz[0]!="ok"?` · <span class="rd ${lz[0]}">${esc(lz[1])}</span>`:""}</span></div></div>
       <div class="dacts">${navs}<a class="btn big" href="${ph(s)}" target="_blank" rel="noopener">Ficha en Maps</a><button class="btn big" data-dk="${s.k}">${d?"Desmarcar":"Hecho ✓"}</button></div></li>
-      ${nx?`<li class="dleg"><span>${t?`<b>${esc(t)}</b> hasta la siguiente`:"Siguiente parada"}</span>${f?`<span class="fw">${esc(f.animales)} en la carretera</span>`:""}</li>`:""}`}).join("")}</ol>`}
+      ${nx?`<li class="dleg"><span>${t?`<b>${esc(t)}</b> hasta la siguiente`:"Siguiente parada"}</span></li>${f?`<li class="dleg dfw">${fwDet(f,day.id+"-d"+i,`${esc(f.animales)} en la carretera`)}</li>`:""}`:""}`}).join("")}</ol>`}
+  /* ===== antes de la primera parada (p. ej. taxi a la recogida del coche): sin número ni marca ===== */
+  function previoHTML(day,big){const L=day.previo||[];if(!L.length)return"";
+    return L.map(p=>`<section class="previo"><div class="pvt"><span class="pvh">${esc(p.t||"")}</span><div><b>${esc(p.n)}</b>${p.sub?`<span>${esc(p.sub)}</span>`:""}</div></div>${p.d&&!big?`<p>${esc(p.d)}</p>`:""}
+      <div class="acts">${p.q?`<a class="btn${big?" big":""}" href="${"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(fx(p.q))}" target="_blank" rel="noopener">${esc(p.mapa||"Ficha en Maps")}</a>`:""}${(p.llamar||[]).map(([n,t])=>`<a class="btn${big?" big":""}" href="tel:${esc(t.replace(/[^\d+]/g,""))}">Llamar a ${esc(n)}</a>`).join("")}</div></section>`).join("")}
   function stopHTML(s,i,day,P){
     const d=isDone(s.k),sk=isSkip(s.k);const navs=s.opciones?s.opciones.map(o=>`<a class="btn pri" href="${nav(o.q)}" target="_blank" rel="noopener">${esc(o.n)}</a>`).join(""):`<a class="btn pri" href="${nav(s.q)}" target="_blank" rel="noopener">Navegar</a>`;
     return `<li class="stop${d||sk?" done":""}${sk?" skipped":""}${sel==s.k?" sel":""}" id="s-${s.k}" style="--c:${col[s.l]}">
@@ -538,7 +545,7 @@ function startTrip(V,GEO,POIS,IDX,BASE){
   function renderDay(day){if(DRV)return renderDrive(day);const P=plan(day);
     return `<div class="dayhead"><h2>${esc(day.title)}</h2><p>${esc(day.meta)}</p></div>${roadAlert(day)}${sunbar(day)}${luzResumen(day,P)}${drvSwitch()}${nextBox(day)}${liveBar()}${weatherPanel(day)}
     ${day.snow?`<div class="note snow">${esc(day.snow)}${day.nieve?` <a href="#${esc(day.nieve.alternativa)}">Ver plan B</a>`:""}</div>`:""}
-    <ol class="stops">${day.stops.map((s,i)=>stopHTML(s,i,day,P)).join("")}</ol>
+    ${previoHTML(day)}<ol class="stops">${day.stops.map((s,i)=>stopHTML(s,i,day,P)).join("")}</ol>
     ${pubPanel(day,P)}${faunaPanel(day,P)}${skyPanel(day)}
     ${day.note?`<div class="note">${esc(day.note)}</div>`:""}
     ${(day.legs||[]).length?`<h3 style="font:700 20px/1.1 'Barlow Condensed',sans-serif;margin:22px 0 0">Navegación por tramos</h3>
@@ -572,7 +579,8 @@ function startTrip(V,GEO,POIS,IDX,BASE){
     if(sel&&scrollList){const el=$("s-"+k);el&&el.querySelector(".body").scrollIntoView({behavior:"smooth",block:"nearest"})}
     if(sel&&center&&s){const p=GEO.pts[s.pt];const w=Math.min(view.w,60);const h=w*svg.clientHeight/svg.clientWidth;view={x:p[0]-w/2,y:p[1]-h/2,w,h};setVB();
       const el=$("s-"+k);el&&el.scrollIntoView({behavior:"smooth",block:"start"})}}
-  $("content").addEventListener("toggle",e=>{const d=e.target;if(d.dataset&&d.dataset.mas){d.open?masOpen.add(d.dataset.mas):masOpen.delete(d.dataset.mas)}},true);
+  $("content").addEventListener("toggle",e=>{const d=e.target;if(d.dataset&&d.dataset.mas){d.open?masOpen.add(d.dataset.mas):masOpen.delete(d.dataset.mas)}
+    if(d.dataset&&d.dataset.fw){d.open?fwOpen.add(d.dataset.fw):fwOpen.delete(d.dataset.fw);const i=d.querySelector(".fwi");if(i)i.textContent=d.open?"−":"+"}},true);
   $("content").addEventListener("change",e=>{if(e.target.id=="drvmode"){setDrv(e.target.checked);return}const k=e.target.dataset.k;if(!k)return;if(e.target.checked)done[k]=Date.now();else delete done[k];save();syncPush&&syncPush(k);
     const li=e.target.closest(".stop");if(li){li.classList.toggle("done",e.target.checked);const day=DAYS.find(d=>d.id==cur);const nb=$("content").querySelector(".nextbox");if(nb)$("nb").outerHTML=nextBox(day)}
     progress();drawOverlay()});
