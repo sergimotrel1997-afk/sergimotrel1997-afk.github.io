@@ -519,12 +519,16 @@ function startTrip(V,GEO,POIS,IDX,BASE){
     if(on){const day=DAYS.find(d=>d.id==cur);const s=day&&day.stops[nextIdx(day)];const el=s&&$("d-"+s.k);el&&el.scrollIntoView({block:"center"})}else $("list").scrollTop=0}
   const tramo=t=>{if(!t)return"";const m=/(\d+\s*h(?:\s*\d+)?|\d+\s*min)\s*$/.exec(t);return m?m[1]:t.length<16?t:""};
   function renderDrive(day){const P=plan(day);const ni=nextIdx(day);
-    return `<div class="dayhead"><h2>${esc(day.tab)} · ${esc(day.sub)}</h2></div>${drvSwitch()}${roadAlert(day)}${gpsToggleHTML()}
+    return `<div class="dayhead"><h2>${esc(day.tab)} · ${esc(day.sub)}</h2></div>${drvSwitch()}${roadAlert(day)}${gpsToggleHTML()}${previoHTML(day,true)}
     <ol class="dstops">${day.stops.map((s,i)=>{const d=isDone(s.k),sk=isSkip(s.k);const nx=day.stops[i+1];const t=nx?tramo(s.next):"";const f=nx&&faunaLeg(nx.leg);const lz=luzParada(s,day,eta(day,i,P));
       const navs=s.opciones?s.opciones.map(o=>`<a class="btn pri big" href="${nav(o.q)}" target="_blank" rel="noopener">${esc(o.n)}</a>`).join(""):`<a class="btn pri big" href="${nav(s.q)}" target="_blank" rel="noopener">Navegar</a>`;
       return `<li class="dstop${d||sk?" done":""}${i==ni?" cur":""}" id="d-${s.k}" style="--c:${col[s.l]}"><div class="dtop"><span class="dnum">${d?"✓":sk?"–":i+1}</span><div class="dn"><b>${esc(s.n)}</b><span>${esc(s.t)}${(m=>m!=mins(s.t)&&!d?` (llegada ~${fmtM(m)})`:"")(eta(day,i,P))}${lz&&lz[0]!="ok"?` · <span class="rd ${lz[0]}">${esc(lz[1])}</span>`:""}</span></div></div>
       <div class="dacts">${navs}<a class="btn big" href="${ph(s)}" target="_blank" rel="noopener">Ficha en Maps</a><button class="btn big" data-dk="${s.k}">${d?"Desmarcar":"Hecho ✓"}</button></div></li>
       ${nx?`<li class="dleg"><span>${t?`<b>${esc(t)}</b> hasta la siguiente`:"Siguiente parada"}</span>${f?`<span class="fw">${esc(f.animales)} en la carretera</span>`:""}</li>`:""}`}).join("")}</ol>`}
+  /* ===== antes de la primera parada (p. ej. taxi a la recogida del coche): sin número ni marca ===== */
+  function previoHTML(day,big){const L=day.previo||[];if(!L.length)return"";
+    return L.map(p=>`<section class="previo"><div class="pvt"><span class="pvh">${esc(p.t||"")}</span><div><b>${esc(p.n)}</b>${p.sub?`<span>${esc(p.sub)}</span>`:""}</div></div>${p.d&&!big?`<p>${esc(p.d)}</p>`:""}
+      <div class="acts">${p.q?`<a class="btn${big?" big":""}" href="${"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(fx(p.q))}" target="_blank" rel="noopener">${esc(p.mapa||"Ficha en Maps")}</a>`:""}${(p.llamar||[]).map(([n,t])=>`<a class="btn${big?" big":""}" href="tel:${esc(t.replace(/[^\d+]/g,""))}">Llamar a ${esc(n)}</a>`).join("")}</div></section>`).join("")}
   function stopHTML(s,i,day,P){
     const d=isDone(s.k),sk=isSkip(s.k);const navs=s.opciones?s.opciones.map(o=>`<a class="btn pri" href="${nav(o.q)}" target="_blank" rel="noopener">${esc(o.n)}</a>`).join(""):`<a class="btn pri" href="${nav(s.q)}" target="_blank" rel="noopener">Navegar</a>`;
     return `<li class="stop${d||sk?" done":""}${sk?" skipped":""}${sel==s.k?" sel":""}" id="s-${s.k}" style="--c:${col[s.l]}">
@@ -538,7 +542,7 @@ function startTrip(V,GEO,POIS,IDX,BASE){
   function renderDay(day){if(DRV)return renderDrive(day);const P=plan(day);
     return `<div class="dayhead"><h2>${esc(day.title)}</h2><p>${esc(day.meta)}</p></div>${roadAlert(day)}${sunbar(day)}${luzResumen(day,P)}${drvSwitch()}${nextBox(day)}${liveBar()}${weatherPanel(day)}
     ${day.snow?`<div class="note snow">${esc(day.snow)}${day.nieve?` <a href="#${esc(day.nieve.alternativa)}">Ver plan B</a>`:""}</div>`:""}
-    <ol class="stops">${day.stops.map((s,i)=>stopHTML(s,i,day,P)).join("")}</ol>
+    ${previoHTML(day)}<ol class="stops">${day.stops.map((s,i)=>stopHTML(s,i,day,P)).join("")}</ol>
     ${pubPanel(day,P)}${faunaPanel(day,P)}${skyPanel(day)}
     ${day.note?`<div class="note">${esc(day.note)}</div>`:""}
     ${(day.legs||[]).length?`<h3 style="font:700 20px/1.1 'Barlow Condensed',sans-serif;margin:22px 0 0">Navegación por tramos</h3>

@@ -1,7 +1,7 @@
 // ViajApp: guarda la app y los viajes en el móvil para usarlos sin conexión.
 // Estrategia: responde con lo guardado al instante y lo actualiza en segundo plano.
 // Al instalarse guarda la app, la lista de viajes y los viajes próximos o en curso.
-const C="viajes-3";
+const C="viajes-4";
 const SHELL=["./","./app.js","./fuentes.css","./manifest.webmanifest","./icon.svg","./icon-180.png","./icon-192.png","./icon-512.png",
   "./vendor/firebase-app-compat.js","./vendor/firebase-auth-compat.js","./vendor/firebase-firestore-compat.js","./viajes/index.json","./extras.js"];
 const TRIP=["viaje.json","mapa.json","pois.json","relieve-lo.jpg","relieve.jpg"];

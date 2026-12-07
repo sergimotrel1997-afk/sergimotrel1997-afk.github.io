@@ -414,6 +414,7 @@
    ]
   ],
   "antes": [
+   "Reservad el sábado el taxi de las 7:10 del domingo desde Gilmore Place a Waverley (está al principio del domingo, con los teléfonos).",
    "Los dos conductores en el contrato, con sus carnets y la tarjeta del titular.",
    "Preguntad cómo dejar las llaves a las 23:30 (seguramente buzón).",
    "Dónde duerme el coche el domingo: parking cubierto (NCP, Q-Park) o el del apartamento.",
@@ -466,6 +467,26 @@
      "o": "Inverness city centre",
      "d": "Edinburgh",
      "w": []
+    }
+   ],
+   "previo": [
+    {
+     "t": "7:10",
+     "n": "Taxi a Waverley",
+     "sub": "Desde el alojamiento, 57 Gilmore Place",
+     "q": "Gilmore Guest House, 57 Gilmore Pl, Edinburgh EH3 9NT",
+     "mapa": "Alojamiento en Maps",
+     "d": "Unos 10 minutos hasta la estación de Waverley, donde se recoge el coche de Alamo a las 7:30; andando serían 25 a oscuras y con frío. Reservadlo el sábado: los taxis negros de Edimburgo llevan a 5 personas. Central Taxis atiende 24 h y cobra 80 p por pedirlo por teléfono.",
+     "llamar": [
+      [
+       "City Cabs",
+       "0131 228 1211"
+      ],
+      [
+       "Central Taxis",
+       "0131 229 2468"
+      ]
+     ]
     }
    ],
    "stops": [
