@@ -64,7 +64,7 @@ svg text{paint-order:stroke;stroke:var(--land);stroke-linejoin:round}
 .mapctl button{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:20px;font-weight:600;cursor:pointer;box-shadow:0 1px 3px #0002}
 .legend{position:absolute;left:10px;bottom:16px;display:flex;gap:10px;flex-wrap:wrap;background:color-mix(in srgb,var(--card) 88%,transparent);border-radius:10px;padding:6px 10px;font-size:13px;font-weight:600}
 .legend i{display:inline-block;width:18px;height:4px;border-radius:2px;vertical-align:middle;margin-right:5px}
-.list{overflow-y:auto;min-height:0;-webkit-overflow-scrolling:touch}
+.list{position:relative;overflow-y:auto;min-height:0;-webkit-overflow-scrolling:touch}
 .inner{padding:16px max(4vw,16px,env(safe-area-inset-right,0px)) calc(40px + env(safe-area-inset-bottom,0px)) max(4vw,16px,env(safe-area-inset-left,0px));max-width:760px}
 .dayhead h2{font:700 clamp(24px,4vw,30px)/1.1 "Barlow Condensed",sans-serif;margin:0}
 .dayhead p{margin:4px 0 0;color:var(--mute)}
@@ -247,7 +247,7 @@ details.mas summary::-webkit-details-marker{display:none}
 details.mas summary::before{content:"+";display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:color-mix(in srgb,var(--night) 16%,transparent);font-weight:700}
 details.mas[open] summary::before{content:"−"}
 details.mas p{margin:6px 0 0;font-size:15px}
-.swt{display:flex;align-items:center;gap:12px;margin:12px 0 0;padding:10px 14px;border-radius:12px;background:var(--soft);cursor:pointer;line-height:1.25}
+.swt{position:relative;display:flex;align-items:center;gap:12px;margin:12px 0 0;padding:10px 14px;border-radius:12px;background:var(--soft);cursor:pointer;line-height:1.25}
 .swt input{position:absolute;opacity:0;width:1px;height:1px}
 .swt .sl{flex:0 0 auto;width:48px;height:28px;border-radius:14px;background:var(--line);position:relative;transition:background .2s}
 .swt .sl::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0004;transition:left .2s}
