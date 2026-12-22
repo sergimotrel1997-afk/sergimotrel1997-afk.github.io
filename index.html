@@ -269,6 +269,56 @@ ol.dstops{list-style:none;margin:14px 0 0;padding:0}
 .dacts .btn.pri{grid-column:1/-1;min-height:68px;font-size:21px}
 .dleg{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 0 10px 26px;margin-left:18px;border-left:3px dashed var(--line);font-size:16px;color:var(--mute)}
 .dleg b{color:var(--ink);font-size:18px}
+/* ===== historias: ficha, cine, audio y modo recuerdo ===== */
+.hist{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+.hopen{display:block;width:100%;text-align:left;border:0;background:none;padding:2px 0 4px;cursor:pointer}
+.hopen .hk{display:block;font-size:13.5px;font-weight:700;color:var(--night)}
+.hopen b{font:700 21px/1.15 "Barlow Condensed",sans-serif}.hopen b::after{content:" ›";color:var(--mute)}
+.hchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.hchip{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:5px 12px 5px 9px;border:1px solid var(--line);border-radius:20px;background:var(--card);font-weight:600;font-size:14.5px;cursor:pointer;text-align:left;line-height:1.2}
+.hchip svg,.hdrive svg{width:19px;height:19px;flex:0 0 auto;color:var(--night)}
+.hchip:hover,.hopen:hover b{border-color:var(--mute);color:var(--night)}
+.hopen:focus-visible,.hchip:focus-visible,.hdrive:focus-visible,.foir:focus-visible,.edesde:focus-visible,.ftabs button:focus-visible,.player button:focus-visible,.rst:focus-visible{outline:3px solid var(--dusk);outline-offset:2px;border-radius:8px}
+.hdrive{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;margin-top:8px;border:0;background:none;color:var(--mute);font-weight:600;font-size:16px;cursor:pointer}.hdrive small{font-size:14px;font-weight:500}
+.ftabs{display:flex;gap:4px;background:var(--soft);border-radius:12px;padding:4px;margin:4px 0 16px}
+.ftabs button{flex:1;border:0;background:none;border-radius:9px;min-height:42px;padding:6px 4px;font-weight:600;font-size:15px;color:var(--mute);cursor:pointer}
+.ftabs button[aria-selected=true]{background:light-dark(#fff,#33455c);color:var(--ink);box-shadow:0 1px 4px #0002}
+.foir{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;border:0;border-radius:12px;background:var(--band);color:#fff;font-weight:600;font-size:16.5px;cursor:pointer;margin-bottom:20px}.foir svg{width:22px;height:22px}
+ol.esc{list-style:none;margin:0;padding:0 0 0 20px;border-left:2px solid var(--line)}
+ol.esc li{position:relative;padding:0 0 24px}
+ol.esc li::before{content:"";position:absolute;left:-27px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:3px solid var(--mute);box-sizing:border-box}
+ol.esc li.on::before{background:var(--dusk);border-color:var(--dusk);box-shadow:0 0 0 5px color-mix(in srgb,var(--dusk) 22%,transparent)}
+.ef{font-weight:600;font-size:14.5px;color:var(--mute)}li.on .ef{color:var(--dusk)}
+ol.esc h3,.film h3{font:700 25px/1.1 "Barlow Condensed",sans-serif;margin:1px 0 5px}
+ol.esc p{margin:0;font-size:17px;line-height:1.55;max-width:36em}
+.edesde{display:inline-flex;align-items:center;gap:4px;border:0;background:none;padding:6px 0;margin-top:2px;min-height:36px;color:var(--night);font-weight:600;font-size:14.5px;cursor:pointer}.edesde svg{width:17px;height:17px}
+.ecur{background:var(--soft);border-radius:12px;padding:12px 14px}.ecur p{margin:2px 0 0}
+.efu{margin-top:14px;font-size:14.5px;color:var(--mute)}.efu summary{cursor:pointer;min-height:36px;display:flex;align-items:center}.efu ul{margin:0;padding-left:18px}
+.fint{margin:0 0 12px}.bus{list-style:none;margin:0;padding:0}.bus li{border-bottom:1px solid var(--line);padding:6px 0}.bus li:last-child{border:0}
+.film{border-top:1px solid var(--line);padding:16px 0 18px}.film:first-of-type{border-top:0;padding-top:4px}
+.film .fk{font-size:14px;font-weight:700;color:var(--dusk)}.film .fo{margin:-2px 0 8px;font-size:15px}.film p{margin:0 0 8px}
+.fvid{display:block;position:relative;border-radius:12px;overflow:hidden;background:#14213f;color:#fff;text-decoration:none;margin:10px 0;max-width:460px}
+.fvid img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.fvid span{display:flex;align-items:center;gap:8px;padding:10px 12px;font-weight:600;font-size:15px}.fvid svg{width:22px;height:22px;flex:0 0 auto}
+.flk{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14.5px}.flk a{padding:6px 0;color:var(--night);font-weight:600}
+.player{position:fixed;left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;align-items:center;gap:4px;max-width:560px;margin:0 auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 4px 18px #0004;padding:5px;overflow:hidden}
+.player button{border:0;background:none;cursor:pointer;color:inherit}.player svg{width:26px;height:26px;display:block}
+.player .pb,.player .px{flex:0 0 auto;width:48px;height:48px;display:grid;place-items:center;border-radius:10px}.player .pb{color:var(--night)}.player .px{color:var(--mute)}.player .px svg{width:20px;height:20px}
+.player .pt{flex:1;text-align:left;padding:4px 2px;line-height:1.25}.player .pt b,.player .pt span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.player .pt span{font-size:14px;color:var(--mute)}
+#plbar{position:absolute;left:0;bottom:0;height:3px;background:var(--dusk);width:0}
+body.conaudio .gpsbar{bottom:calc(80px + env(safe-area-inset-bottom,0px))}body.conaudio .inner,body.conaudio .sheetin{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
+.sheet[data-kind=sos]~.player{display:none}.sheet[hidden]~.player{display:flex}.player[hidden]{display:none!important}
+@media(max-width:899px){body.nomap .main{grid-template-rows:minmax(0,1fr)}body.nomap .mapwrap{display:none}}
+.rnum{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:8px 14px;margin:14px 0 6px;padding:0}
+.rnum div{line-height:1.15}.rnum b{display:block;font:700 34px/1 "Barlow Condensed",sans-serif}.rnum span{font-size:14px;color:var(--mute)}
+.rday{margin-top:22px}.rday h3,.rcine h3{font:700 23px/1.1 "Barlow Condensed",sans-serif;margin:0}.rday h3 i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--c);margin-right:8px}
+.rday>p{margin:2px 0 6px;color:var(--mute);font-size:15px}
+.rlist{list-style:none;margin:0;padding:0}.rlist li{border-top:1px solid var(--line)}
+.rst{display:flex;align-items:baseline;gap:10px;width:100%;min-height:46px;padding:9px 0;border:0;background:none;text-align:left;cursor:pointer;line-height:1.25}
+.rst .h{flex:0 0 46px;font-size:15px;color:var(--mute);font-variant-numeric:tabular-nums}.rst .n{flex:1;font-weight:600}.rst .n small{display:block;font-weight:400;font-size:14px;color:var(--mute)}.rst .ok{color:var(--ok);font-weight:700}.rst.no .n{color:var(--mute)}
+.rcine{margin-top:26px}
+@media(max-width:380px){.rnum{grid-template-columns:repeat(2,auto)}}
+.ld{stroke:var(--ink);opacity:.55}.ldp{fill:var(--ink);opacity:.7}
 </style>
 </head>
 <body>
@@ -285,13 +335,15 @@ ol.dstops{list-style:none;margin:14px 0 0;padding:0}
   <div class="mapwrap" id="mapwrap">
     <svg id="map" aria-label="Mapa de la ruta"><g id="g-base"></g><g id="g-legs"></g><g id="g-lab"></g><g id="g-mk"></g></svg>
     <div class="layers" id="layers"></div><div class="poibox" id="poibox" hidden></div><div class="zhint" id="zhint" hidden></div><div class="mapctl"><button id="zme" aria-label="Centrar en mi posición" hidden style="font-size:15px">◎</button><button id="zin" aria-label="Acercar">+</button><button id="zout" aria-label="Alejar">−</button><button id="zfit" aria-label="Ver la ruta entera" style="font-size:15px">⤢</button><button id="zmode" aria-label="Tipo de mapa" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg></button></div><div class="mmenu" id="mmenu" hidden></div><div class="attr" id="attr" hidden></div><div class="sat-ko" id="satko" hidden>El satélite necesita cobertura. Sin conexión, usad Relieve.</div>
-    <div class="legend"><span><i style="background:var(--dawn)"></i>Amanecer</span><span><i style="background:var(--day)"></i>Con luz</span><span><i style="background:var(--dusk)"></i>Atardecer</span><span><i style="background:var(--night)"></i>De noche</span></div>
+    <div class="legend" id="legend"><span><i style="background:var(--dawn)"></i>Amanecer</span><span><i style="background:var(--day)"></i>Con luz</span><span><i style="background:var(--dusk)"></i>Atardecer</span><span><i style="background:var(--night)"></i>De noche</span></div>
   </div>
   <div class="list" id="list"><div class="inner" id="content"></div></div>
 </div>
 </div>
 <div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheetttl"><div class="sheetin"><div class="sheethd"><h2 id="sheetttl"></h2><button class="btn" data-close="1">Cerrar</button></div><div id="sheetbody"></div></div></div>
+<div class="player" id="player" role="region" aria-label="Audio de la historia" hidden></div>
 <script src="extras.js"></script>
+<script src="historias.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

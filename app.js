@@ -51,19 +51,19 @@ function renderHome(IDX){
   let id=q.get("v");if(!id&&!q.has("inicio"))id=q.get("g")&&IDX.legado||IDX.directo||null;
   const T=id&&(IDX.viajes||[]).find(t=>t.id==id);
   if(!T){renderHome(IDX);return}
-  const BASE=`viajes/${T.id}/`;let V,GEO,POIS;
-  try{[V,GEO,POIS]=await Promise.all([getJSON(BASE+"viaje.json"),getJSON(BASE+"mapa.json"),getJSON(BASE+"pois.json").catch(()=>[])])}
+  const BASE=`viajes/${T.id}/`;let V,GEO,POIS,HIS;
+  try{[V,GEO,POIS,HIS]=await Promise.all([getJSON(BASE+"viaje.json"),getJSON(BASE+"mapa.json"),getJSON(BASE+"pois.json").catch(()=>[]),getJSON(BASE+"historias.json").catch(()=>null)])}
   catch(e){fail(navigator.onLine===false?"Este viaje todavía no está guardado en el móvil: abridlo una vez con cobertura.":"No se ha podido cargar el viaje.");return}
-  V.id=T.id;
+  V.id=T.id;V.fin=T.fin;V.titulo=T.nombre;
   V.paisDatos=V.pais?await getJSON(`viajes/paises/${V.pais}.json`).catch(()=>null):null;
   document.title=V.nombre;$("ttl").textContent=V.nombre;$("zhint").textContent=V.mapa.aviso||"Acercad para ver gasolineras y baños";
   if(V.color){document.documentElement.style.setProperty("--band",V.color);document.querySelector('meta[name="theme-color"]').content=V.color}
   $("home").hidden=true;$("trip").hidden=false;
-  startTrip(V,GEO,POIS,IDX,BASE);
+  startTrip(V,GEO,POIS,IDX,BASE,HIS);
 })();
 
 /* ===== un viaje: ruta, mapa, tiempo, GPS y grupo ===== */
-function startTrip(V,GEO,POIS,IDX,BASE){
+function startTrip(V,GEO,POIS,IDX,BASE,HIS){
   const GRP=V.grupo||{};
   const RELIEF={lo:BASE+V.mapa.relieve.lo,hi:BASE+V.mapa.relieve.hi,box:V.mapa.relieve.box};
   /* nombre exacto del sitio en Google Maps, o coordenadas en paradas genéricas */
@@ -94,10 +94,20 @@ function startTrip(V,GEO,POIS,IDX,BASE){
   setLuz();
   const pct=m=>((m-T0)/(T1-T0)*100).toFixed(2)+"%";
 
+  /* viaje terminado: modo recuerdo (sin GPS, tiempo ni avisos). Con ?hora=AAAA-MM-DDTHH:MM se ve como durante el viaje */
+  const PAST=!!V.fin&&((new URLSearchParams(location.search).get("hora")||"").slice(0,10)||hoyISO())>V.fin;
+  /* si un día tenía plan B, cuál se hizo: lo elegido o, si no, el que tenga más paradas marcadas */
+  const altDe=d=>DAYS.find(x=>x.alternativo&&x.fecha==d.fecha);
+  let HECHO={};try{HECHO=JSON.parse(localStorage.getItem(KEY+"-hecho")||"{}")||{}}catch(e){}
+  const nHechas=d=>d.stops.filter(s=>done[s.k]&&done[s.k]!=="skip").length;
+  const diasHechos=()=>DAYS.filter(d=>!d.alternativo).map(d=>{const a=altDe(d);if(!a)return d;const e=HECHO[d.fecha];return e?(e==a.id?a:d):nHechas(a)>nHechas(d)?a:d});
+
   /* tabs */
-  const TABS=[...DAYS.map(d=>({id:d.id,a:d.tab,b:d.sub})),{id:"grupo",a:"Grupo",b:GRP.conductores?"Quién conduce · paradas":"Paradas compartidas"},{id:"consejos",a:"Consejos",b:TIPS.pestana||"Antes de salir"}];
+  const TABS=PAST?[{id:"recuerdo",a:"Recuerdo",b:"El viaje entero"},...DAYS.map(d=>({id:d.id,a:d.tab,b:d.sub})),{id:"grupo",a:"Grupo",b:"Paradas compartidas"}]:[...DAYS.map(d=>({id:d.id,a:d.tab,b:d.sub})),{id:"grupo",a:"Grupo",b:GRP.conductores?"Quién conduce · paradas":"Paradas compartidas"},{id:"consejos",a:"Consejos",b:TIPS.pestana||"Antes de salir"}];
   $("tabs").innerHTML=TABS.map(t=>`<button role="tab" id="tab-${t.id}" data-id="${t.id}" aria-selected="false">${esc(t.a)}<small>${esc(t.b)}</small></button>`).join("");
   $("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)go(b.dataset.id)});
+  function tabsPast(){if(!PAST)return;const H=diasHechos();DAYS.forEach(d=>$("tab-"+d.id).hidden=!H.includes(d))}
+  tabsPast();
 
   /* map */
   const svg=$("map"),NS="http://www.w3.org/2000/svg";
@@ -156,30 +166,44 @@ function startTrip(V,GEO,POIS,IDX,BASE){
     cx??=view.x+view.w/2;cy??=view.y+view.h/2;
     view={x:cx-(cx-view.x)*k,y:cy-(cy-view.y)*k,w:nw,h:view.h*k};setVB()}
   function phaseAt(m){return m<SUN[3]||m>=SUN[2]?"night":m<SUN[0]?"dawn":m>=SUN[1]?"dusk":"day"}
+  const RC=["var(--day)","var(--night)","var(--dusk)","var(--ok)"];
   function drawRoute(){
-    const day=DAYS.find(d=>d.id==cur);const g=$("g-legs");if(!day){g.innerHTML="";return}
+    const g=$("g-legs");const day=DAYS.find(d=>d.id==cur);if(!day&&cur!="recuerdo"){g.innerHTML="";return}
     let h="",c="";
-    day.stops.forEach((s,i)=>{
-      const add=(k,ph,dash)=>{const d=GEO.legs[k].d;c+=`<path class="leg casing" data-w="7" d="${d}"/>`;h+=`<path class="leg" data-w="4" ${dash?'data-dash="1"':''} style="stroke:${col[ph]}" d="${d}"/>`};
-      if(s.leg){const prev=day.stops[i-1];const mid=prev?(mins(prev.t)+mins(s.t))/2:mins(s.t);add(s.leg,i==day.stops.length-1?"night":phaseAt(mid))}
-      if(s.alt)s.alt.forEach(k=>add(k,"night",1))});
+    (day?[day]:diasHechos()).forEach((day,n)=>day.stops.forEach((s,i)=>{
+      const add=(k,color,dash)=>{const d=GEO.legs[k].d;c+=`<path class="leg casing" data-w="7" d="${d}"/>`;h+=`<path class="leg" data-w="4" ${dash?'data-dash="1"':''} style="stroke:${color}" d="${d}"/>`};
+      if(s.leg){const prev=day.stops[i-1];const mid=prev?(mins(prev.t)+mins(s.t))/2:mins(s.t);add(s.leg,cur=="recuerdo"?RC[n%4]:col[i==day.stops.length-1?"night":phaseAt(mid)])}
+      if(s.alt&&cur!="recuerdo")s.alt.forEach(k=>add(k,col.night,1))}));
     g.innerHTML=c+h}
+  /* los números que se taparían se separan un poco, con una línea hasta su sitio exacto */
+  let sepK="",sepV=[];
+  function separa(day,u){const k=[cur,u.toFixed(5),sel].join();if(k==sepK)return sepV;
+    const seen={},N=[];day.stops.forEach((s,i)=>{const p=GEO.pts[s.pt];if(seen[s.pt]!=null&&i==day.stops.length-1&&seen[s.pt]==0)return;seen[s.pt]=i;
+      N.push({s,i,ax:p[0]/u,ay:p[1]/u,x:p[0]/u,y:p[1]/u,r:sel==s.k?19:12})});
+    for(let t=0;t<60;t++){let mov=false;
+      for(let a=0;a<N.length;a++)for(let b=a+1;b<N.length;b++){const A=N[a],B=N[b];let dx=B.x-A.x,dy=B.y-A.y,d=Math.hypot(dx,dy);const min=A.r+B.r+1;if(d>=min)continue;
+        if(d<.5){const g=b*2.4;dx=Math.cos(g);dy=Math.sin(g);d=1}
+        const e=(min-d)/2+.1;dx*=e/d;dy*=e/d;A.x-=dx;A.y-=dy;B.x+=dx;B.y+=dy;mov=true}
+      if(!mov)break;if(t<40)N.forEach(o=>{o.x+=(o.ax-o.x)*.04;o.y+=(o.ay-o.y)*.04})}
+    sepK=k;return sepV=N}
   function drawOverlay(){
     const u=1/pxPerUnit();
     document.querySelectorAll("#g-legs path").forEach(p=>{p.setAttribute("stroke-width",p.dataset.w*u);if(p.dataset.dash)p.setAttribute("stroke-dasharray",`${6*u} ${6*u}`)});
     const day=DAYS.find(d=>d.id==cur);let lab="";
-    const fs=13*u;
-    Object.entries(GEO.areas).forEach(([n,p])=>lab+=`<text class="area" x="${p[0]}" y="${p[1]}" font-size="${fs}" text-anchor="middle" stroke-width="${3*u}">${esc(n)}</text>`);
-    Object.entries(GEO.towns).forEach(([n,p])=>lab+=`<circle cx="${p[0]}" cy="${p[1]}" r="${2.5*u}" fill="var(--mute)"/><text class="town" x="${p[0]+5*u}" y="${p[1]-4*u}" font-size="${fs}" stroke-width="${3*u}">${esc(n)}</text>`);
-    $("g-lab").innerHTML=lab;
-    let mk="";
-    if(day){const seen={};const r=11*u;
-      day.stops.forEach((s,i)=>{let p=GEO.pts[s.pt];const key=s.pt;
-        if(seen[key]!=null&&i>0){ if(i==day.stops.length-1&&seen[key]==0)return; }
-        seen[key]=i;
+    const fs=13*u;let mk="",ld="";const ocu=[],rot=[];
+    if(day){separa(day,u).forEach(o=>{const s=o.s,x=o.x*u,y=o.y*u;ocu.push([o.x,o.y,o.r]);
         const d=isDone(s.k),sk=isSkip(s.k),isSel=sel==s.k;
-        mk+=`<g class="mk${isSel?" sel":""}" data-k="${s.k}"><circle cx="${p[0]}" cy="${p[1]}" r="${(isSel?14:r/u)*u}" fill="${d?"var(--ok)":sk?"var(--mute)":col[s.l]}" stroke-width="${2*u}"/>${isSel?`<circle class="ring" cx="${p[0]}" cy="${p[1]}" r="${18*u}" stroke-width="${2.5*u}"/>`:""}<text x="${p[0]}" y="${p[1]}" font-size="${(isSel?14:12)*u}">${d?"✓":sk?"–":i+1}</text></g>`});
+        if(Math.hypot(o.x-o.ax,o.y-o.ay)>4)ld+=`<line class="ld" x1="${o.ax*u}" y1="${o.ay*u}" x2="${x}" y2="${y}" stroke-width="${1.5*u}"/><circle class="ldp" cx="${o.ax*u}" cy="${o.ay*u}" r="${2.5*u}"/>`;
+        mk+=`<g class="mk${isSel?" sel":""}" data-k="${s.k}"><circle cx="${x}" cy="${y}" r="${(isSel?14:11)*u}" fill="${d?"var(--ok)":sk?"var(--mute)":col[s.l]}" stroke-width="${2*u}"/>${isSel?`<circle class="ring" cx="${x}" cy="${y}" r="${18*u}" stroke-width="${2.5*u}"/>`:""}<text x="${x}" y="${y}" font-size="${(isSel?14:12)*u}">${d&&!PAST?"✓":sk?"–":o.i+1}</text></g>`});
       const ab=day.stops.find(s=>s.altPt);if(ab){const p=GEO.pts[ab.altPt];mk+=`<g class="mk" data-k="${ab.k}"><circle cx="${p[0]}" cy="${p[1]}" r="${9*u}" fill="var(--night)" stroke-width="${2*u}" opacity=".8"/><text x="${p[0]}" y="${p[1]}" font-size="${11*u}">A</text></g><text class="town" x="${p[0]+12*u}" y="${p[1]+16*u}" font-size="${fs}" stroke-width="${3*u}">opción A</text>`}}
+    else if(cur=="recuerdo")diasHechos().forEach((d,n)=>d.stops.forEach(s=>{const p=GEO.pts[s.pt];ocu.push([p[0]/u,p[1]/u,7]);mk+=`<g class="mk" data-k="${s.k}"><circle cx="${p[0]}" cy="${p[1]}" r="${7*u}" fill="${RC[n%4]}" stroke-width="${2*u}"/></g>`}));
+    Object.entries(GEO.areas).forEach(([n,p])=>lab+=`<text class="area" x="${p[0]}" y="${p[1]}" font-size="${fs}" text-anchor="middle" stroke-width="${3*u}">${esc(n)}</text>`);
+    /* nombre de cada ciudad donde no lo tape un número; si no cabe, no se pone */
+    Object.entries(GEO.towns).forEach(([n,p])=>{const X=p[0]/u,Y=p[1]/u,w=n.length*6.6;const libre=(x,y)=>!rot.some(r=>x<r[0]+r[2]&&x+w>r[0]&&y-11<r[1]+3&&y+3>r[1]-11);
+      const c=[[5,-4],[5,14],[-5-w,-4],[-5-w,14],[-w/2,-14],[-w/2,24]].find(([dx,dy])=>libre(X+dx,Y+dy)&&!ocu.some(([ox,oy,r])=>{const qx=Math.max(X+dx,Math.min(ox,X+dx+w)),qy=Math.max(Y+dy-10,Math.min(oy,Y+dy+2));return Math.hypot(ox-qx,oy-qy)<r}));
+      if(c)rot.push([X+c[0],Y+c[1],w]);
+      lab+=`<circle cx="${p[0]}" cy="${p[1]}" r="${2.5*u}" fill="var(--mute)"/>`+(c?`<text class="town" x="${p[0]+c[0]*u}" y="${p[1]+c[1]*u}" font-size="${fs}" stroke-width="${3*u}">${esc(n)}</text>`:"")});
+    $("g-lab").innerHTML=lab;mk=ld+mk;
     const pm=poiMarks(u);const cut=pm.indexOf('<path class="star"');let me="";if(GPS.on&&GPS.pos){const q=proj(...GPS.pos);me=`<circle cx="${q[0]}" cy="${q[1]}" r="${Math.max(GPS.acc/1000,0.001)}" class="acc"/><circle cx="${q[0]}" cy="${q[1]}" r="${8*u}" class="me" stroke-width="${3*u}"/>`}
     $("zme").hidden=!(GPS.on&&GPS.pos);
     $("g-mk").innerHTML=(cut<0?pm:pm.slice(0,cut))+mk+(cut<0?"":pm.slice(cut))+me}
@@ -207,8 +231,8 @@ function startTrip(V,GEO,POIS,IDX,BASE){
     if(fueraZona(GPS.pos)){GPS.follow=false;aviso(`Estás fuera del mapa del viaje, a ${kmTxt(distRuta(GPS.pos))} de la ruta. Tu posición sí se ha encontrado.`);const d=DAYS.find(d=>d.id==cur);fitTo(d?dayPts(d):Object.values(GEO.pts));return}
     GPS.follow=true;const q=proj(...GPS.pos);const w=Math.min(view.w,40);const h=w*svg.clientHeight/svg.clientWidth;view={x:q[0]-w/2,y:q[1]-h/2,w,h};setVB()};
   $("zin").onclick=()=>zoom(1/1.5);$("zout").onclick=()=>zoom(1.5);
-  $("zfit").onclick=()=>{const d=DAYS.find(d=>d.id==cur);fitTo(d?dayPts(d):Object.values(GEO.pts))};
-  const ro=new ResizeObserver(()=>{if(svg.clientWidth){const d=DAYS.find(d=>d.id==cur);fitTo(d?dayPts(d):Object.values(GEO.pts))}});ro.observe($("mapwrap"));
+  $("zfit").onclick=()=>{fitTo(ptsVista())};
+  const ro=new ResizeObserver(()=>{if(svg.clientWidth){fitTo(ptsVista())}});ro.observe($("mapwrap"));
 
   /* reloj del viaje: hora local del destino */
   const SIMQ=new URLSearchParams(location.search).get("hora"),SIM0=Date.now(),SIMT=SIMQ?Date.parse(SIMQ+"Z"):NaN;
@@ -237,7 +261,7 @@ function startTrip(V,GEO,POIS,IDX,BASE){
   const AUR=V.auroras||null;
   function wxPts(){const s=new Set();DAYS.forEach(d=>d.stops.forEach(x=>s.add(x.pt)));DAYS.forEach(d=>{PASSES(d).forEach(x=>s.add(x.pt));DARK(d).forEach(x=>s.add(x.pt))});return[...s].filter(k=>LL[k])}
   async function fetchLive(force){
-    if(loading||navigator.onLine===false)return;const age=Date.now()-(LIVE.t||0);if(!force&&age<30*60e3)return;
+    if(PAST||loading||navigator.onLine===false)return;const age=Date.now()-(LIVE.t||0);if(!force&&age<30*60e3)return;
     loading=true;liveErr="";refreshLive();
     const pts=wxPts();const url="https://api.open-meteo.com/v1/forecast?latitude="+pts.map(k=>LL[k][0]).join(",")+"&longitude="+pts.map(k=>LL[k][1]).join(",")+"&hourly=temperature_2m,precipitation,snowfall,weather_code,wind_gusts_10m,cloud_cover&timezone="+encodeURIComponent(V.zonaHoraria||"auto")+"&start_date="+WX0+"&end_date="+WX1+"&wind_speed_unit=kmh";
     const jobs=[fetch(url).then(r=>r.ok?r.json():r.json().then(j=>Promise.reject(j.reason||"sin previsión"))).then(j=>{const arr=Array.isArray(j)?j:[j];const wx={};pts.forEach((k,i)=>{const h=arr[i].hourly;wx[k]={T:h.temperature_2m,P:h.precipitation,S:h.snowfall,C:h.weather_code,G:h.wind_gusts_10m,N:h.cloud_cover}});LIVE.wx=wx;LIVE.wxT=Date.now()}),
@@ -275,7 +299,7 @@ function startTrip(V,GEO,POIS,IDX,BASE){
     return `<section class="panel"><h3>Auroras y cielo nocturno</h3><ul class="plist"><li><div class="pn"><b>Índice Kp previsto</b>${kp!=null?`<span class="kp">${f1(kp)}</span>`:""}</div><div class="pv mute">${verdict}</div></li>${awNow}<li><div class="pn"><b>Luna</b></div><div class="pv mute">${m.txt}</div></li>${spots}</ul>
     <div class="acts">${AUR.enlace?`<a class="btn" href="${esc(AUR.enlace[1])}" target="_blank" rel="noopener">${esc(AUR.enlace[0])}</a>`:""}<button class="btn" data-dark="1">${LAY.s?"Ocultar puntos oscuros del mapa":"Ver puntos oscuros en el mapa"}</button></div></section>`}
   function liveBar(){return `<div class="livebar"><span id="livest">${esc(statusLine())}</span><button class="btn" id="liverf" ${navigator.onLine===false||loading?"disabled":""}>Actualizar</button></div>${!ONWEB&&!LIVE.t?`<p class="small" style="margin-top:4px">El tiempo y las auroras en vivo funcionan en la versión web: <a href="${WEB}" target="_blank" rel="noopener">abrir la app</a>.</p>`:""}`}
-  function refreshLive(){const day=DAYS.find(d=>d.id==cur);if(!day)return;const y=$("list").scrollTop;render();$("list").scrollTop=y}
+  function refreshLive(){const day=DAYS.find(d=>d.id==cur);tabsPast();if(!day&&cur!="recuerdo")return;const y=$("list").scrollTop;render();$("list").scrollTop=y}
   /* ===== capas del mapa ===== */
   PUBS.forEach((p,i)=>{if(p.ll)POIS.push(["p",p.ll[0],p.ll[1],p.n,p.tipo,i])});
   let LAY={f:true,w:false,s:false,p:true};try{Object.assign(LAY,JSON.parse(localStorage.getItem(KEY+"-lay")||"{}"))}catch(e){}
@@ -291,7 +315,7 @@ function startTrip(V,GEO,POIS,IDX,BASE){
     if(p[0]=="p"){const pb=PUBS[p[5]];const day=DAYS.find(d=>d.id==cur);const hit=day&&pubsDia(day,plan(day)).find(o=>o.p==pb);const e=hit&&pubEstado(pb,day.fecha,hit.m);
       b.hidden=false;b.innerHTML=`<div><b>${esc(pb.n)}</b><div class="mute">${pb.tipo=="café"?"Café":"Pub"}${hit?` · hacia las ${fmtM(hit.m)} `:""}${e?`<span class="rd ${e[0]}">${esc(e[1])}</span>`:""}</div></div><div class="acts" style="margin-top:6px"><a class="btn pri" href="${gm(pb.q)}" target="_blank" rel="noopener">Ficha en Maps</a><a class="btn" href="${nav(pb.q)}" target="_blank" rel="noopener">Navegar</a><button class="btn" id="poix">Cerrar</button></div>`;return}
     b.hidden=false;b.innerHTML=`<div><b>${esc(p[3]|| (p[0]=="f"?"Gasolinera":"Baños públicos"))}</b><div class="mute">${p[0]=="f"?"Gasolinera":"Baños públicos"}${p[4]?" · "+esc(p[4]):""}</div></div><div class="acts" style="margin-top:6px"><a class="btn pri" href="https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=${p[1]},${p[2]}" target="_blank" rel="noopener">Navegar</a><button class="btn" id="poix">Cerrar</button></div>`}
-  function layersUI(){$("layers").innerHTML=[["f","Gasolineras"],["w","Baños"]].concat(PUBS.length?[["p","Pubs y cafés"]]:[]).map(([k,n])=>`<button class="lay${LAY[k]?" on":""}" data-l="${k}" aria-pressed="${LAY[k]}"><i class="li-${k}"></i>${n}</button>`).join("")}
+  function layersUI(){if(PAST){$("layers").hidden=true;LAY={};return}$("layers").innerHTML=[["f","Gasolineras"],["w","Baños"]].concat(PUBS.length?[["p","Pubs y cafés"]]:[]).map(([k,n])=>`<button class="lay${LAY[k]?" on":""}" data-l="${k}" aria-pressed="${LAY[k]}"><i class="li-${k}"></i>${n}</button>`).join("")}
 
   let syncPush=null;
   /* ===== modo en ruta (GPS) ===== */
@@ -405,12 +429,12 @@ function startTrip(V,GEO,POIS,IDX,BASE){
     const dr=GR.driver;
     const wa="https://wa.me/?text="+encodeURIComponent((GRP.mensaje||"Nuestra app del viaje: ")+shareURL());
     return `<div class="dayhead"><h2>Grupo</h2><p>Eres <b>${esc(GR.me)}</b> · <a href="#" id="notme">cambiar</a></p></div>${st}
-    ${GRP.conductores?`<section class="panel"><h3>Al volante</h3><p class="mute" style="margin:2px 0 8px">${dr?`Conduce <b style="color:var(--ink)">${esc(dr.name)}</b> desde las ${fmtM(new Date(dr.t).getUTCHours()*60+new Date(dr.t).getUTCMinutes())}`:"Nadie marcado todavía"}</p>
+    ${GRP.conductores&&!PAST?`<section class="panel"><h3>Al volante</h3><p class="mute" style="margin:2px 0 8px">${dr?`Conduce <b style="color:var(--ink)">${esc(dr.name)}</b> desde las ${fmtM(new Date(dr.t).getUTCHours()*60+new Date(dr.t).getUTCMinutes())}`:"Nadie marcado todavía"}</p>
      <div class="who">${GR.names.map(n=>`<button class="btn${dr&&dr.name==n?" pri":""}" data-drv="${esc(n)}">${esc(n)}</button>`).join("")}</div></section>`:""}
     <section class="panel"><h3>Invitar al grupo</h3><p class="mute" style="margin:2px 0 8px">Mandad este enlace por WhatsApp. Al abrirlo, cada uno elige su nombre.</p><p style="overflow-wrap:anywhere;font-size:14px">${esc(shareURL())}</p>
      <div class="acts"><a class="btn pri" href="${wa}" target="_blank" rel="noopener">Compartir por WhatsApp</a><button class="btn" id="gcopy">Copiar enlace</button></div></section>`}
   function grRender(){driverChip();if(cur=="grupo"){const y=$("list").scrollTop;$("content").innerHTML=renderGroup();$("list").scrollTop=y}}
-  function driverChip(){const el=$("drv");if(!el)return;el.textContent=GR.driver?"Conduce: "+GR.driver.name:"";el.hidden=!GR.driver}
+  function driverChip(){const el=$("drv");if(!el||PAST)return;el.textContent=GR.driver?"Conduce: "+GR.driver.name:"";el.hidden=!GR.driver}
   function groupClick(e){
     const me=e.target.closest("[data-me]");if(me){GR.me=me.dataset.me;saveGR();grRender();return true}
     if(e.target.id=="notme"){e.preventDefault();GR.me="";saveGR();grRender();return true}
@@ -424,6 +448,7 @@ function startTrip(V,GEO,POIS,IDX,BASE){
   /* render */
   function progress(){
     const day=DAYS.find(d=>d.id==cur);const off=navigator.onLine===false?'<span class="net">Sin cobertura</span>':"";
+    if(cur=="recuerdo"||PAST&&!day){$("prog").innerHTML=off;return}
     if(!day){const n=TIPS.antes.filter((_,i)=>done["tip-"+i]).length;$("prog").innerHTML=TIPS.antes.length?`<b>${n}</b> de ${TIPS.antes.length} preparativos${off}`:off;return}
     const n=day.stops.filter(s=>isDone(s.k)).length;$("prog").innerHTML=`<b>${n}</b> de ${day.stops.length} paradas${off}`}
   function sunbar(day){
@@ -432,7 +457,7 @@ function startTrip(V,GEO,POIS,IDX,BASE){
     const ticks=day.stops.map(s=>`<span class="tk${sel==s.k?" sel":""}" style="left:${pct(mins(s.t))}"></span>`).join("");
     let left="";if(live){const r=SUN[1]-now.m;left=r>0?`Quedan <b>${Math.floor(r/60)} h ${r%60} min</b> de sol`:now.m<SUN[2]?"Hora azul: últimos minutos de luz":"Ya es de noche"}
     return `<div class="sun" aria-label="Horas de luz del día"><div class="sunbar">${seg(SUN[3],SUN[0],"var(--dawn)")}${seg(SUN[0],SUN[1],"var(--day)")}${seg(SUN[1],SUN[2],"var(--dusk)")}${ticks}${live?`<span class="now" style="left:${pct(now.m)}" title="Ahora"></span>`:""}</div>
-    <div class="sunlab"><span class="edge">${LUZ.inicio}</span><span>alba <b>${LUZ.alba}</b></span><span>amanece <b>${LUZ.amanece}</b></span><span>ocaso <b>${LUZ.ocaso}</b></span><span>noche <b>${LUZ.noche}</b></span><span class="edge">${LUZ.fin}</span></div>${left?`<div class="sunlab" style="justify-content:flex-start">${left}</div>`:""}</div>`}
+    <div class="sunlab"><span class="edge">${LUZ.inicio}</span><span>alba <b>${LUZ.alba}</b></span><span>amanece <b>${LUZ.amanece}</b></span><span>ocaso <b>${LUZ.ocaso}</b></span><span>noche <b>${LUZ.noche}</b></span><span class="edge">${LUZ.fin}</span></div>${left?`<div class="sunlab" style="justify-content:flex-start"><span>${left}</span></div>`:""}</div>`}
   function nextBox(day){return `<div id="nb">${nextBox0(day)}${gpsToggleHTML()}${planHTML(day)}</div>`}
   function nextBox0(day){
     const nx=day.stops[nextIdx(day)];
@@ -510,13 +535,15 @@ function startTrip(V,GEO,POIS,IDX,BASE){
     return `<section class="alert ${red?"red":"amb"}"><h3>${red?"Aviso de carretera":"Ojo con el hielo"}</h3><ul>${ps.map(x=>`<li><b>${esc(x.p.n)}</b> hacia las ${esc(x.p.t)}: ${esc(x.r[1])}</li>`).join("")}</ul>
       ${ct?`<p>${esc(ct.texto)}</p>`:day.nieve?`<p>${esc(day.nieve.consejo||"")}</p>`:""}<div class="acts">${altBtn(red)}${(TW.enlaces||[]).map(([n,u])=>`<a class="btn" href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join("")}</div></section>`}
 
-  /* ===== saber más ===== */
+  /* ===== saber más: ficha con historia, cine y audio (historias.js); sin historias.json, el texto corto de siempre ===== */
+  const VH=HIS&&window.ViajesHistorias;
+  const nomPt=k=>{const s=(DAYS.find(d=>d.id==cur)||{stops:[]}).stops.find(s=>s.pt==k)||DAYS.flatMap(d=>d.stops).find(s=>s.pt==k);return (HIS&&HIS.lugares[k]&&HIS.lugares[k].n)||(s?s.n:PHN[k]||k)};
   const masOpen=new Set();
-  function masHTML(s){const m=SM[s.pt];if(!m)return"";const k=s.k;
+  function masHTML(s){if(VH&&VH.tiene(s.pt))return VH.enParada(s.pt);const m=SM[s.pt];if(!m)return"";const k=s.k;
     return `<details class="mas" data-mas="${k}"${masOpen.has(k)?" open":""}><summary>Saber más</summary>${m.h?`<p><b>Historia.</b> ${esc(m.h)}</p>`:""}${m.c?`<p><b>Curiosidad.</b> ${esc(m.c)}</p>`:""}${m.n?`<p><b>No os perdáis:</b> ${esc(m.n)}</p>`:""}</details>`}
 
   /* ===== modo conductor ===== */
-  let DRV=false;try{DRV=localStorage.getItem(KEY+"-conductor")=="1"}catch(e){}
+  let DRV=false;try{DRV=!PAST&&localStorage.getItem(KEY+"-conductor")=="1"}catch(e){}
   const drvSwitch=()=>`<label class="swt"><input type="checkbox" id="drvmode" ${DRV?"checked":""}><span class="sl"></span><span><b>Modo conductor</b><br><small>Botones grandes y sin mapa</small></span></label>`;
   function setDrv(on){DRV=on;try{on?localStorage.setItem(KEY+"-conductor","1"):localStorage.removeItem(KEY+"-conductor")}catch(e){}document.body.classList.toggle("drive",on);render();
     if(on){const day=DAYS.find(d=>d.id==cur);const s=day&&day.stops[nextIdx(day)];const el=s&&$("d-"+s.k);el&&el.scrollIntoView({block:"center"})}else $("list").scrollTop=0}
@@ -526,7 +553,7 @@ function startTrip(V,GEO,POIS,IDX,BASE){
     <ol class="dstops">${day.stops.map((s,i)=>{const d=isDone(s.k),sk=isSkip(s.k);const nx=day.stops[i+1];const t=nx?tramo(s.next):"";const f=nx&&faunaLeg(nx.leg);const lz=luzParada(s,day,eta(day,i,P));
       const navs=s.opciones?s.opciones.map(o=>`<a class="btn pri big" href="${nav(o.q)}" target="_blank" rel="noopener">${esc(o.n)}</a>`).join(""):`<a class="btn pri big" href="${nav(s.q)}" target="_blank" rel="noopener">Navegar</a>`;
       return `<li class="dstop${d||sk?" done":""}${i==ni?" cur":""}" id="d-${s.k}" style="--c:${col[s.l]}"><div class="dtop"><span class="dnum">${d?"✓":sk?"–":i+1}</span><div class="dn"><b>${esc(s.n)}</b><span>${esc(s.t)}${(m=>m!=mins(s.t)&&!d?` (llegada ~${fmtM(m)})`:"")(eta(day,i,P))}${lz&&lz[0]!="ok"?` · <span class="rd ${lz[0]}">${esc(lz[1])}</span>`:""}</span></div></div>
-      <div class="dacts">${navs}<a class="btn big" href="${ph(s)}" target="_blank" rel="noopener">Ficha en Maps</a><button class="btn big" data-dk="${s.k}">${d?"Desmarcar":"Hecho ✓"}</button></div></li>
+      <div class="dacts">${navs}<a class="btn big" href="${ph(s)}" target="_blank" rel="noopener">Ficha en Maps</a><button class="btn big" data-dk="${s.k}">${d?"Desmarcar":"Hecho ✓"}</button></div>${i==ni&&VH?VH.enConductor(s.pt):""}</li>
       ${nx?`<li class="dleg"><span>${t?`<b>${esc(t)}</b> hasta la siguiente`:"Siguiente parada"}</span></li>${f?`<li class="dleg dfw">${fwDet(f,day.id+"-d"+i,`${esc(f.animales)} en la carretera`)}</li>`:""}`:""}`}).join("")}</ol>`}
   /* ===== antes de la primera parada (p. ej. taxi a la recogida del coche): sin número ni marca ===== */
   function previoHTML(day,big){const L=day.previo||[];if(!L.length)return"";
@@ -542,7 +569,27 @@ function startTrip(V,GEO,POIS,IDX,BASE){
     <div class="acts">${navs}<button class="btn" data-show="${s.k}">Ver en el mapa</button><a class="btn" href="${ph(s)}" target="_blank" rel="noopener">Fotos y ficha</a></div>
     <div class="acts" style="margin-top:4px;align-items:center"><label class="chk" style="flex:1"><input type="checkbox" data-k="${s.k}" ${d?"checked":""}> Visitado</label>${sk?`<button class="btn" data-unskip="${s.k}">Recuperar</button>`:`<button class="btn ghost" data-skip="${s.k}">Saltar</button>`}</div></div>
     ${s.next&&i<day.stops.length-1?`<div class="next">Siguiente tramo: ${esc(s.next)}${faunaNext(day,i,P)}</div>`:""}</li>`}
-  function renderDay(day){if(DRV)return renderDrive(day);const P=plan(day);
+  /* ===== modo recuerdo ===== */
+  const horaReal=(k,fecha)=>{const t=done[k];if(!(t>1e6))return"";const p={};TZF.formatToParts(new Date(t)).forEach(x=>p[x.type]=x.value);return`${p.year}-${p.month}-${p.day}`==fecha?`${+p.hour%24}:${p.minute}`:""};
+  const kmDia=d=>Math.round(d.stops.reduce((a,s)=>a+(s.leg?GEO.legs[s.leg].km:0),0));
+  const diaLargo=f=>{const t=new Date(f+"T12:00:00Z");return["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"][t.getUTCDay()]+" "+t.getUTCDate()};
+  function recStop(s,i,day){const d=isDone(s.k),h=horaReal(s.k,day.fecha),e=VH&&VH.tiene(s.pt)&&!(i&&day.stops[0].pt==s.pt)&&HIS.lugares[s.pt].escenas[0].t;
+    return `<li><button class="rst${d?"":" no"}" data-rec="${s.k}"><span class="h">${h||(d?`<span class="ok">✓</span>`:"")}</span><span class="n">${esc(s.n)}${e?`<small>${esc(e)}</small>`:""}</span><span class="mute" aria-hidden="true">›</span></button></li>`}
+  function renderRecuerdo(){const H=diasHechos(),all=H.flatMap(d=>d.stops),n=all.filter(s=>isDone(s.k)).length,km=H.reduce((a,d)=>a+kmDia(d),0);
+    const C=[],vis=new Set();if(VH)H.forEach(d=>d.stops.forEach(s=>{if(!vis.has(s.pt)){vis.add(s.pt);VH.cine(s.pt).filter(r=>r.k!="Curiosidad").forEach(r=>C.push([r,s]))}}));
+    const alt=H.map(d=>{const p=DAYS.find(x=>!x.alternativo&&x.fecha==d.fecha),a=p&&altDe(p);return a?`<section class="panel"><h3>¿Qué hicisteis el ${diaLargo(d.fecha).toLowerCase()}?</h3><div class="who" style="margin-top:8px">${[p,a].map(x=>`<button class="btn${x==d?" pri":""}" data-hecho="${x.id}" aria-pressed="${x==d}">${esc(x.title)}</button>`).join("")}</div></section>`:""}).join("");
+    return `<div class="dayhead"><h2>${esc(V.titulo||V.nombre)}</h2><p>${esc(rango(H[0].fecha,H[H.length-1].fecha))} en la carretera</p></div>
+    <div class="rnum"><div><b>${String(km).replace(/(\d)(?=\d{3}$)/,"$1.")}</b><span>km de ruta</span></div><div><b>${n||all.length}</b><span>${n?`de ${all.length} paradas`:"paradas"}</span></div><div><b>${H.length}</b><span>${H.length==1?"día":"días"}</span></div>${C.length?`<div><b>${C.length}</b><span>rodajes</span></div>`:""}</div>
+    ${n<all.length?`<div class="note">${n?`Faltan ${all.length-n} paradas por marcar.`:"En este móvil no hay paradas marcadas."} ${GR.id?"":"Si las marcasteis con el grupo, abrid aquí vuestro enlace del grupo. "}También podéis marcarlas ahora.<div class="acts"><button class="btn" data-todas="1">Marcar todas como visitadas</button></div></div>`:""}
+    ${alt}${H.map((d,j)=>`<section class="rday" style="--c:${RC[j%4]}"><h3><i></i>${esc(diaLargo(d.fecha))}: ${esc(d.title)}</h3><p>${kmDia(d)} km</p><ul class="rlist">${d.stops.map((s,i)=>recStop(s,i,d)).join("")}</ul></section>`).join("")}
+    ${C.length?`<section class="rcine"><h3>De cine por el camino</h3><ul class="rlist">${C.map(([r,s])=>`<li><button class="rst" data-ficha="${s.pt}" data-tab="cine"><span class="n">${esc(r.k=="Varios"?r.o:r.t)}<small>${esc(s.n)}</small></span><span class="mute" aria-hidden="true">›</span></button></li>`).join("")}</ul></section>`:""}`}
+  function renderPasado(day){return `<div class="dayhead"><h2>${esc(day.title)}</h2><p>${esc(diaLargo(day.fecha))} · ${kmDia(day)} km</p></div>
+    <ol class="stops">${day.stops.map((s,i)=>{const d=isDone(s.k),h=horaReal(s.k,day.fecha);return `<li class="stop${sel==s.k?" sel":""}" id="s-${s.k}" style="--c:${col[s.l]}"><div class="time">${esc(h||s.t)}</div>
+      <div class="body"><div class="row1"><span class="num">${i+1}</span><h3>${esc(s.n)}</h3></div><p>${esc(s.d)}</p>${masHTML(s)}
+      <div class="acts"><button class="btn" data-show="${s.k}">Ver en el mapa</button><a class="btn" href="${ph(s)}" target="_blank" rel="noopener">Fotos y ficha</a></div>
+      <label class="chk" style="margin-top:4px"><input type="checkbox" data-k="${s.k}" ${d?"checked":""}> Visitado</label></div></li>`}).join("")}</ol>
+    <p class="small">${day.stops.some(s=>horaReal(s.k,day.fecha))?"La hora es la real en las paradas que marcasteis en el momento; en las demás, la del plan.":"Las horas son las del plan."}</p>`}
+  function renderDay(day){if(PAST)return renderPasado(day);if(DRV)return renderDrive(day);const P=plan(day);
     return `<div class="dayhead"><h2>${esc(day.title)}</h2><p>${esc(day.meta)}</p></div>${roadAlert(day)}${sunbar(day)}${luzResumen(day,P)}${drvSwitch()}${nextBox(day)}${liveBar()}${weatherPanel(day)}
     ${day.snow?`<div class="note snow">${esc(day.snow)}${day.nieve?` <a href="#${esc(day.nieve.alternativa)}">Ver plan B</a>`:""}</div>`:""}
     ${previoHTML(day)}<ol class="stops">${day.stops.map((s,i)=>stopHTML(s,i,day,P)).join("")}</ol>
@@ -562,23 +609,29 @@ function startTrip(V,GEO,POIS,IDX,BASE){
     ${TIPS.fuentes?`<p class="small">${esc(TIPS.fuentes)}</p>`:""}</div>`}
   function render(){
     const day=DAYS.find(d=>d.id==cur);
-    document.body.classList.toggle("drive",DRV&&!!day);
-    $("content").innerHTML=day?renderDay(day):cur=="grupo"?renderGroup():renderTips();
+    document.body.classList.toggle("drive",DRV&&!!day);document.body.classList.toggle("nomap",!day&&cur!="recuerdo");
+    $("content").innerHTML=day?renderDay(day):cur=="recuerdo"?renderRecuerdo():cur=="grupo"?renderGroup():renderTips();
     progress();drawOverlay()}
+  const LEY0=$("legend").innerHTML;
+  const leyenda=()=>{$("legend").innerHTML=cur=="recuerdo"?diasHechos().map((d,n)=>`<span><i style="background:${RC[n%4]}"></i>${esc(diaLargo(d.fecha))}</span>`).join(""):LEY0};
+  const ptsVista=()=>{const d=DAYS.find(d=>d.id==cur);return d?dayPts(d):cur=="recuerdo"?diasHechos().flatMap(dayPts):Object.values(GEO.pts)};
   function go(id,keepScroll){
-    if(!TABS.some(t=>t.id==id))id=DAYS[0].id;
+    if(!TABS.some(t=>t.id==id)||PAST&&DAYS.some(d=>d.id==id)&&!diasHechos().some(d=>d.id==id))id=PAST?"recuerdo":DAYS[0].id;
     const changed=cur!=id;cur=id;{const dd=DAYS.find(d=>d.id==id);setLuz(dd&&(dd.luz||luzDia(dd)))}sel=null;confirmReset=false;
     TABS.forEach(t=>$("tab-"+t.id).setAttribute("aria-selected",t.id==id));
     try{localStorage.setItem(KEY+"-tab",id)}catch(e){}
     if(location.hash.slice(1)!=id)history.replaceState(null,"","#"+id);
-    drawRoute();render();
-    if(changed){$("list").scrollTop=0;const d=DAYS.find(d=>d.id==id);fitTo(d?dayPts(d):Object.values(GEO.pts))}}
+    leyenda();drawRoute();render();
+    if(changed){$("list").scrollTop=0;fitTo(ptsVista())}}
   function pick(k,scrollList,center){
+    if(cur=="recuerdo"){abrirRec(k);return}
     sel=sel==k&&!center?null:k;render();
     const day=DAYS.find(d=>d.id==cur);const s=day&&day.stops.find(s=>s.k==k);
     if(sel&&scrollList){const el=$("s-"+k);el&&el.querySelector(".body").scrollIntoView({behavior:"smooth",block:"nearest"})}
     if(sel&&center&&s){const p=GEO.pts[s.pt];const w=Math.min(view.w,60);const h=w*svg.clientHeight/svg.clientWidth;view={x:p[0]-w/2,y:p[1]-h/2,w,h};setVB();
       const el=$("s-"+k);el&&el.scrollIntoView({behavior:"smooth",block:"start"})}}
+  /* desde el recuerdo: abre la ficha de la parada o, si no tiene, su día */
+  function abrirRec(k){const day=DAYS.find(d=>d.stops.some(s=>s.k==k)),s=day.stops.find(s=>s.k==k);if(VH&&VH.tiene(s.pt)){VH.ficha(s.pt);return}go(day.id);const el=$("s-"+k);el&&el.scrollIntoView({block:"start"})}
   $("content").addEventListener("toggle",e=>{const d=e.target;if(d.dataset&&d.dataset.mas){d.open?masOpen.add(d.dataset.mas):masOpen.delete(d.dataset.mas)}
     if(d.dataset&&d.dataset.fw){d.open?fwOpen.add(d.dataset.fw):fwOpen.delete(d.dataset.fw);const i=d.querySelector(".fwi");if(i)i.textContent=d.open?"−":"+"}},true);
   $("content").addEventListener("change",e=>{if(e.target.id=="drvmode"){setDrv(e.target.checked);return}const k=e.target.dataset.k;if(!k)return;if(e.target.checked)done[k]=Date.now();else delete done[k];save();syncPush&&syncPush(k);
@@ -586,6 +639,11 @@ function startTrip(V,GEO,POIS,IDX,BASE){
     progress();drawOverlay()});
   $("content").addEventListener("submit",e=>groupSubmit(e));
   $("content").addEventListener("click",e=>{if(groupClick(e))return;
+    const fi=e.target.closest("[data-ficha]");if(fi&&VH){VH.ficha(fi.dataset.ficha,fi.dataset.tab);return}
+    const oi=e.target.closest("[data-oir]");if(oi&&VH){VH.oir(oi);return}
+    const rc=e.target.closest("[data-rec]");if(rc){abrirRec(rc.dataset.rec);return}
+    const he=e.target.closest("[data-hecho]");if(he){const d=DAYS.find(d=>d.id==he.dataset.hecho);HECHO[d.fecha]=d.id;try{localStorage.setItem(KEY+"-hecho",JSON.stringify(HECHO))}catch(x){}tabsPast();const y=$("list").scrollTop;leyenda();drawRoute();render();$("list").scrollTop=y;fitTo(ptsVista());return}
+    if(e.target.closest("[data-todas]")){diasHechos().forEach(d=>d.stops.forEach(s=>{if(!isDone(s.k)){done[s.k]=1;syncPush&&syncPush(s.k)}}));save();render();return}
     if(e.target.closest("[data-izq]")){ViajesExtras.show("izq");return}
     if(e.target.closest("[data-pubchu]")){ViajesExtras.show("pub");return}
     const pg=e.target.closest("[data-pubgo]");if(pg){const el=$(pg.dataset.pubgo);if(el){el.scrollIntoView({behavior:"smooth",block:"center"});el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),1600)}return}
@@ -601,10 +659,12 @@ function startTrip(V,GEO,POIS,IDX,BASE){
     else if(e.target.id=="rs-yes"){const ks=Object.keys(done);done={};save();ks.forEach(k=>syncPush&&syncPush(k));confirmReset=false;render()}
     const a=e.target.closest('a[href^="#"]');if(a){e.preventDefault();go(a.getAttribute("href").slice(1))}});
   addEventListener("hashchange",()=>go(location.hash.slice(1)));
-  let start=location.hash.slice(1);if(!start){try{start=localStorage.getItem(KEY+"-tab")}catch(e){}}
+  let start=location.hash.slice(1);if(!start&&PAST)start="recuerdo";if(!start){try{start=localStorage.getItem(KEY+"-tab")}catch(e){}}
   if(!start){const n=nowInfo();start=(DAYS.find(d=>d.fecha==n.date)||DAYS[0]).id}
   if(window.ViajesExtras)ViajesExtras.init({V,pais:V.paisDatos,KEY,nav,getPos:()=>GPS.pos&&{lat:GPS.pos[0],lon:GPS.pos[1],acc:GPS.acc,t:GPS.t},refPoint:()=>{const d=DAYS.find(d=>d.id==cur)||DAYS[0];const s=d.stops[Math.max(0,nextIdx(d))];return s&&LL[s.pt]}});
-  document.body.classList.toggle("drive",DRV);layersUI();go(start);driverChip();if(GR.id)joinGroup();addEventListener("online",()=>{if(GR.id&&GR.status!="ok")joinGroup();grRender()});addEventListener("offline",grRender);try{if(localStorage.getItem(KEY+"-gps"))gpsStart()}catch(e){}
+  if(PAST)$("sosbtn").hidden=true;
+  if(VH)VH.init({datos:HIS,base:BASE,KEY,nombre:nomPt});
+  document.body.classList.toggle("drive",DRV);layersUI();go(start);driverChip();if(GR.id)joinGroup();addEventListener("online",()=>{if(GR.id&&GR.status!="ok")joinGroup();grRender()});addEventListener("offline",grRender);try{if(!PAST&&localStorage.getItem(KEY+"-gps"))gpsStart()}catch(e){}
   $("gpsbar").addEventListener("click",e=>{const b=e.target.closest("[data-gk]");if(!b)return;const k=b.dataset.gk;if(b.dataset.ga=="undo"){delete done[k];GPS.arr={k,since:Date.now()+36e5}}else done[k]=Date.now();save();syncPush&&syncPush(k);GPS.banner=null;gpsBar();refreshLive()});fetchLive();addEventListener("online",()=>fetchLive());
   setInterval(()=>{const day=DAYS.find(d=>d.id==cur);if(day){const sb=$("content").querySelector(".sun");if(sb)sb.outerHTML=sunbar(day);const st=$("livest");if(st)st.textContent=statusLine()}fetchLive()},60000);
   const net=()=>{progress();refreshLive()};
