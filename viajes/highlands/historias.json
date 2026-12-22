@@ -1,0 +1,2085 @@
+{
+ "pronunciacion": {
+  "Loch": "Loj",
+  "Lochs": "Lojs",
+  "Glencoe": "Glencóu",
+  "Glen": "Glen",
+  "Waverley": "Uéiverli",
+  "Princes Street": "Prínses Strit",
+  "Church Street": "Cherch Strit",
+  "High Street": "Jái Strit",
+  "High Bridge": "Jái Brich",
+  "High Church": "Jái Cherch",
+  "Old": "Óuld",
+  "Nor Loch": "Nor Loj",
+  "Walter Scott": "Uólter Escot",
+  "Scott": "Escot",
+  "Balquhidder": "Balkuíder",
+  "MacGregor": "Macgrégor",
+  "MacNab": "Macnáb",
+  "Neish": "Nish",
+  "Earn": "Ern",
+  "Tay": "Téi",
+  "Inchbuie": "Inchbúi",
+  "Robert the Bruce": "Róbert de Brus",
+  "Bruce": "Brus",
+  "Dalrigh": "Dalrí",
+  "MacDougall": "Macdúgal",
+  "Cononish": "Cónonish",
+  "Rannoch Moor": "Ránoj Mur",
+  "McAlpine": "Macálpin",
+  "Buachaille Etive Mòr": "Buájel Étif Mor",
+  "Buachaille Etive Beag": "Buájel Étif Bek",
+  "Stob Dearg": "Stob Yérrak",
+  "Kingshouse": "Kingsjáus",
+  "Culloden": "Calóden",
+  "Abraham": "Éibrajam",
+  "Crowberry Ridge": "Króuberi Rich",
+  "MacDonald": "Macdónald",
+  "MacIain": "Makían",
+  "Inveraray": "Inveréri",
+  "Campbell": "Cámbel",
+  "Campbells": "Cámbels",
+  "Glenlyon": "Glenláion",
+  "Highlands": "Jáilands",
+  "highlanders": "jáilanders",
+  "Clachaig": "Clájaig",
+  "Donald Smith": "Dónald Smiz",
+  "lord Strathcona": "lord Stracóuna",
+  "Isabella": "Isabela",
+  "Glencoe House": "Glencóu Jáus",
+  "Clement Wragge": "Clément Rag",
+  "Ben Nevis": "Ben Névis",
+  "Henry Alexander": "Jénri Alexánder",
+  "Ford T": "Ford te",
+  "Spean Bridge": "Spían Brich",
+  "Achnacarry": "Ajnacárri",
+  "Cumberland": "Cámberland",
+  "Thomas Telford": "Tómas Télford",
+  "Telford": "Télford",
+  "Loch Ness": "Loj Nes",
+  "Ness": "Nes",
+  "Daily Mail": "Déili Méil",
+  "Marmaduke Wetherell": "Mármadiuk Uéderel",
+  "Flora MacDonald": "Flora Macdónald",
+  "Clava": "Cláva",
+  "Tomnahurich": "Tomnajúrij",
+  "Lloyd George": "Loid Yorch",
+  "Abertarff House": "Abertárf Jáus",
+  "St Andrews": "Sent Ándrus",
+  "Thomas Bouch": "Tómas Báuch",
+  "Forth": "Forz",
+  "Jean Mercer": "Yin Mérser",
+  "Robert Murray Nairne": "Róbert Márri Nern",
+  "Robert": "Róbert",
+  "Blairgowrie": "Blergáuri",
+  "Hamish Henderson": "Jéimish Jénderson",
+  "Blair": "Bler",
+  "Belle Stewart": "Bel Stíuart",
+  "The Berryfields of Blair": "De Bérrifilds of Bler",
+  "travellers": "trávelers",
+  "Dundee": "Dandí",
+  "Diarmid": "Diármid",
+  "Gráinne": "Gróña",
+  "Fingal": "Fíngal",
+  "Ben Gulabin": "Ben Gúlabin",
+  "Spittal": "Spítal",
+  "Glenshee": "Glenshí",
+  "Devil's Elbow": "Dévils Élbou",
+  "Cairnwell": "Kérnuel",
+  "Braemar": "Breimár",
+  "Invercauld Arms": "Inverkóld Arms",
+  "Robert Louis Stevenson": "Róbert Lúis Stívenson",
+  "Lloyd": "Loid",
+  "Altnaharra": "Altnajárra",
+  "Dee": "Di",
+  "Byron": "Báiron",
+  "Cairngorms": "Kérngorms",
+  "Balmoral": "Balmóral",
+  "William McGonagall": "Uíliam Macgónagal",
+  "John Brown": "Yon Bráun",
+  "Crathie": "Crázi",
+  "Ballater": "Bálater",
+  "Pannanich": "Pánanij",
+  "Blind Harry": "Bláind Járri",
+  "William Wallace": "Uíliam Uólas",
+  "Wallace": "Uólas",
+  "Dunnottar": "Danótar",
+  "Cromwell": "Crómuel",
+  "Christian Fletcher": "Crístian Flécher",
+  "Kinneff": "Kinéf",
+  "Elizabeth Douglas": "Elísabez Dáglas",
+  "Douglas": "Dáglas",
+  "John Ellis": "Yon Élis",
+  "Black Hill": "Blak Jil",
+  "Tolbooth": "Tólbuz",
+  "Robert William Thomson": "Róbert Uíliam Tómson",
+  "Stonehaven": "Stonjéiven",
+  "Dunlop": "Dánlop",
+  "fish and chips": "fish an chips",
+  "Carron": "Cárron",
+  "Discovery": "Discóveri",
+  "Aberdeen": "Aberdín",
+  "Marischal College": "Márshal Cólech",
+  "Iona": "Aióna",
+  "Dunkeld": "Dankéld",
+  "Killiecrankie": "Kilikránki",
+  "Cleland": "Clíland",
+  "Beatrix Potter": "Bíatrix Póter",
+  "Noel": "Nóuel",
+  "Peter": "Píter",
+  "James Macpherson": "Yéims Macférson",
+  "Ossian": "Óshian",
+  "Ossian's Hall": "Óshians Jol",
+  "Atholl": "Ázol",
+  "Donald MacBane": "Dónald Macbéin",
+  "Schiehallion": "Shijálion",
+  "Nevil Maskelyne": "Névil Máskelin",
+  "Maskelyne": "Máskelin",
+  "Charles Hutton": "Charls Játon",
+  "Duncan": "Dáncan",
+  "Tom Johnston": "Tom Yónston",
+  "Pitlochry": "Pitlójri",
+  "Tunnel Tigers": "Tánel Táigers",
+  "Loch Faskally": "Loj Fáscali",
+  "Donegal": "Dónegal",
+  "whigs": "uigs",
+  "Glasgow": "Glásgou",
+  "Inverness": "Invernés",
+  "Fort William": "Fort Uíliam",
+  "V&A": "vi and éi",
+  "Holmes": "Joms",
+  "Columba": "Colúmba",
+  "Lubnaig": "Lúbneig",
+  "siglo XX": "siglo veinte",
+  "siglo XI": "siglo once",
+  "Siglo XI": "Siglo once",
+  "Siglo IX": "Siglo nueve",
+  "Siglo VI": "Siglo seis",
+  "Mars": "Mars",
+  "Sutherland": "Sáderland"
+ },
+ "lugares": {
+  "waverley": {
+   "n": "Estación de Waverley",
+   "escenas": [
+    {
+     "f": "Hasta 1820",
+     "t": "Un lago apestoso bajo el castillo",
+     "d": "Donde hoy están los jardines de Princes Street y las vías del tren había un lago, el Nor Loch. Era la defensa norte de la ciudad y también su vertedero: allí acababan las cloacas y la basura que la gente del casco antiguo tiraba ladera abajo. Se fue vaciando poco a poco y la última parte se secó hacia 1820.",
+     "s": 0.0
+    },
+    {
+     "f": "1814",
+     "t": "La novela sin autor",
+     "d": "La estación se llama Waverley por una novela histórica de Walter Scott. Scott ya era un poeta famoso y la publicó sin firmar. El secreto duró años: hasta 1827 sus novelas siguieron saliendo sin su nombre, como «obras del autor de Waverley».",
+     "s": 24.5
+    },
+    {
+     "f": "Desde 1902",
+     "t": "El reloj que miente",
+     "d": "El reloj de la torre del hotel Balmoral, encima de la estación, va tres minutos adelantado a propósito, para que nadie pierda el tren. Solo se pone en hora un día al año: el 31 de diciembre, para las campanadas.",
+     "s": 44.2
+    }
+   ],
+   "c": "Es una de las pocas estaciones del mundo con nombre de novela. Y justo al lado está el Scott Monument, la torre gótica de 61 m dedicada a su autor.",
+   "busca": [
+    "La hora del reloj del Balmoral: comparadla con la del móvil.",
+    "El castillo iluminado, desde lo alto de los Waverley Steps."
+   ],
+   "fuentes": [
+    [
+     "Wikipedia: Nor Loch",
+     "https://en.wikipedia.org/wiki/Nor_Loch"
+    ],
+    [
+     "Wikipedia: Waverley (novel)",
+     "https://en.wikipedia.org/wiki/Waverley_(novel)"
+    ],
+    [
+     "NPR: el reloj del Balmoral",
+     "https://www.npr.org/2020/12/29/951208089/3-minutes-less-of-2020-iconic-scottish-clock-that-always-runs-fast-wont-be-set-b"
+    ]
+   ],
+   "cine": [
+    {
+     "t": "Vengadores: Infinity War",
+     "o": "Avengers: Infinity War · 2018",
+     "k": "Peli",
+     "s": "Wanda y Visión, que viven escondidos en Edimburgo, son atacados por Proxima Midnight y Corvus Glaive en Cockburn Street. Wanda cae con Visión herido a través del techo de cristal de Waverley. En el vestíbulo, junto al andén 2, aparecen Capitán América, Viuda Negra y Falcon. Al final se van en el Quinjet por la entrada de Waverley Bridge.",
+     "d": "Dentro de la estación, al lado del andén 2, y la cuesta de Cockburn Street (el nº 52 es la tienda de kebab de la peli). Está justo encima de los Waverley Steps.",
+     "v": [
+      [
+       "8EHXZKRKY74",
+       "La pelea completa en Edimburgo"
+      ],
+      [
+       "EpI3x6gf2uA",
+       "Llega el Capi a la estación (clip oficial)"
+      ]
+     ],
+     "f": [
+      [
+       "Fotogramas, plano a plano",
+       "https://movie-locations.com/movies/a/Avengers-Infinity-War.php"
+      ]
+     ]
+    }
+   ],
+   "audio": "audio/waverley.m4a",
+   "seg": 61,
+   "voz": "46aadf21fc"
+  },
+  "lubnaig": {
+   "n": "Loch Lubnaig y Callander",
+   "escenas": [
+    {
+     "f": "1671–1734",
+     "t": "Rob Roy, el vecino de al lado",
+     "d": "A pocos kilómetros, en Balquhidder, vivió y murió Rob Roy MacGregor. Era tratante de ganado, se arruinó y su acreedor, el duque de Montrose, le quitó las tierras. Rob Roy respondió con una guerra privada: durante años le robó las vacas y hasta el dinero de los alquileres.",
+     "s": 0.0
+    },
+    {
+     "f": "El apellido prohibido",
+     "t": "«MacGregor, a pesar de ellos»",
+     "d": "En aquella época llevar el apellido MacGregor estaba prohibido por ley, así que Rob Roy usaba a veces el de su madre, Campbell. En la lápida de Balquhidder que se le atribuye pone hoy, en inglés, «MacGregor, a pesar de ellos».",
+     "s": 22.9
+    },
+    {
+     "f": "1810",
+     "t": "El poema que trajo a los turistas",
+     "d": "Walter Scott ambientó en estos lagos «La dama del lago». El poema fue un éxito enorme y empezó a llegar gente solo para ver los paisajes que describía. Fue uno de los primeros destinos de moda de las Highlands.",
+     "s": 40.1
+    }
+   ],
+   "c": "Lubnaig significa «torcido» en gaélico, por la curva que hace el lago entre las montañas.",
+   "busca": [
+    "El Ben Ledi (879 m), sobre la orilla oeste.",
+    "La curva que da nombre al lago."
+   ],
+   "fuentes": [
+    [
+     "Wikipedia: Rob Roy MacGregor",
+     "https://en.wikipedia.org/wiki/Rob_Roy_MacGregor"
+    ],
+    [
+     "Wikipedia: Loch Lubnaig",
+     "https://en.wikipedia.org/wiki/Loch_Lubnaig"
+    ],
+    [
+     "Gazetteer for Scotland: la tumba de Rob Roy",
+     "https://www.scottish-places.info/features/featurefirst10010.html"
+    ]
+   ],
+   "cine": [
+    {
+     "t": "Los caballeros de la mesa cuadrada",
+     "o": "Monty Python and the Holy Grail · 1975",
+     "k": "Peli",
+     "s": "Casi todos los castillos de la peli son este: Camelot, el castillo de los franceses que insultan a Arturo desde la muralla («vuestra madre era un hámster») y el castillo Ántrax de Galahad.",
+     "d": "La muralla del patio y el gran salón de Doune Castle.",
+     "v": [
+      [
+       "QSo0duY7-9s",
+       "Los franceses insultando desde la muralla"
+      ]
+     ],
+     "f": [
+      [
+       "Ficha de rodaje",
+       "https://movie-locations.com/movies/m/Monty-Python-And-The-Holy-Grail.php"
+      ]
+     ],
+     "m": [
+      "Doune Castle en el mapa",
+      "https://www.google.com/maps/search/?api=1&query=56.18506,-4.0505"
+     ]
+    },
+    {
+     "t": "Outlander y Juego de tronos",
+     "o": "Outlander · 2014 / Game of Thrones · 2011",
+     "k": "Series",
+     "s": "En Outlander es el castillo Leoch, el de los MacKenzie, adonde llevan a Claire en la temporada 1. En Juego de tronos fue Invernalia en el episodio piloto.",
+     "d": "El patio y las cocinas del castillo.",
+     "v": [
+      [
+       "LoHdnqKFT_c",
+       "Recorrido por Doune Castle como escenario"
+      ]
+     ],
+     "f": [
+      [
+       "Web oficial del castillo",
+       "https://www.historicenvironment.scot/visit-a-place/places/doune-castle/"
+      ]
+     ]
+    }
+   ],
+   "cineNota": "De camino, entre Stirling y Callander, la A84 pasa junto a Doune Castle, el castillo más rodado de Escocia.",
+   "audio": "audio/lubnaig.m4a",
+   "seg": 57,
+   "voz": "062f702020"
+  },
+  "dochart": {
+   "escenas": [
+    {
+     "f": "Navidad de 1612",
+     "t": "Los MacNab se quedan sin cena",
+     "d": "Cuenta la tradición que los MacNab, los dueños de este valle, mandaron a por provisiones para Navidad. Por el camino se las robaron sus enemigos, los Neish, que vivían en una isla del Loch Earn. Se sentían a salvo, porque la única barca del lago era suya.",
+     "s": 0.0
+    },
+    {
+     "f": "Esa misma noche",
+     "t": "Una barca a hombros por la montaña",
+     "d": "Los hijos del jefe MacNab cogieron una barca en el Loch Tay, se la echaron a hombros y cruzaron las montañas con ella en plena noche de invierno. Llegaron a la isla mientras los Neish dormían y volvieron con la cabeza de su jefe. La barca y la cabeza siguen en el escudo del clan.",
+     "s": 20.1
+    },
+    {
+     "f": "Hoy",
+     "t": "La isla de los muertos",
+     "d": "La isla con árboles que hay justo debajo del puente es Inchbuie, el cementerio de los MacNab. El río se divide a su alrededor, así que el clan descansa en medio de los rápidos.",
+     "s": 41.0
+    }
+   ],
+   "c": "En Killin se conservan las «piedras curativas» de San Fillán, un monje del siglo VIII. Se dice que cada una sirve para una parte del cuerpo.",
+   "busca": [
+    "Inchbuie, la isla con pinos, desde el puente.",
+    "Las rocas de la orilla, con cuidado: con hielo resbalan mucho."
+   ],
+   "fuentes": [
+    [
+     "Wikipedia: Battle of Glenboultachan",
+     "https://en.wikipedia.org/wiki/Battle_of_Glenboultachan"
+    ],
+    [
+     "Wikipedia: Falls of Dochart",
+     "https://en.wikipedia.org/wiki/Falls_of_Dochart"
+    ],
+    [
+     "ScotClans: el escudo de los MacNab",
+     "https://www.scotclans.com/blogs/bletherskite/story-behind-crest-clan-macnab"
+    ]
+   ],
+   "cine": [
+    {
+     "t": "Casino Royale (la parodia de 1967)",
+     "o": "Casino Royale · 1967, con David Niven",
+     "k": "Peli",
+     "s": "El Bond jubilado, Sir James Bond, sale de su castillo escocés y hay una persecución en coche por el pueblo.",
+     "d": "Por las calles de Killin y el puente de piedra sobre las cascadas.",
+     "v": [
+      [
+       "E5gPhByJ2F0",
+       "La persecución en coche"
+      ]
+     ],
+     "f": [
+      [
+       "Ficha de rodaje",
+       "https://wheredidtheyfilmthat.co.uk/films/casino-royale-1967/"
+      ]
+     ],
+     "m": [
+      "Bridge of Dochart",
+      "https://www.google.com/maps/search/?api=1&query=56.46284,-4.32001"
+     ]
+    },
+    {
+     "t": "Los caballeros de la mesa cuadrada",
+     "o": "Monty Python · 1975",
+     "k": "Peli",
+     "s": "La cueva del conejo asesino, el de «¡corred, corred!», y la escena de Tim el Encantador.",
+     "d": "La mina de Tomnadashan, en la orilla sur del Loch Tay, a unos 25 min de Killin. Queda fuera de la ruta.",
+     "v": [
+      [
+       "XcxKIJTb3Hg",
+       "El conejo asesino"
+      ]
+     ],
+     "f": [
+      [
+       "Ficha de rodaje",
+       "https://movie-locations.com/movies/m/Monty-Python-And-The-Holy-Grail.php"
+      ]
+     ],
+     "m": [
+      "Cueva de Tomnadashan",
+      "https://www.google.com/maps/search/?api=1&query=56.51397,-4.1276"
+     ]
+    }
+   ],
+   "audio": "audio/dochart.m4a",
+   "seg": 55,
+   "voz": "4b1d0b1fc9"
+  },
+  "welly": {
+   "escenas": [
+    {
+     "f": "1306",
+     "t": "El rey que perdió el broche",
+     "d": "Robert the Bruce llevaba pocos meses de rey y ya huía. Muy cerca de aquí, en Dalrigh, los MacDougall le tendieron una emboscada. Según la tradición, uno llegó a agarrarlo de la capa: Bruce escapó, pero la capa y el broche se quedaron en manos del enemigo.",
+     "s": 0.0
+    },
+    {
+     "f": "Cinco siglos después",
+     "t": "Un broche con mucho viaje",
+     "d": "Los MacDougall guardaron el broche como un trofeo. Lo perdieron cuando saquearon su castillo en 1647, y años más tarde volvió a la familia. En 1842 lo tuvo en la mano la reina Victoria. Los expertos creen que el broche que se conserva es posterior a Bruce.",
+     "s": 19.2
+    },
+    {
+     "f": "Hoy",
+     "t": "Hay oro en la montaña",
+     "d": "En el valle de al lado está Cononish, la primera mina de oro comercial de Escocia. Se intentó abrir en los años ochenta, pero el precio del oro se hundió. El primer oro no salió hasta 2020, y tres años después la empresa entró en concurso de acreedores.",
+     "s": 41.4
+    }
+   ],
+   "c": "El Green Welly empezó en 1965 como oficina de correos y tienda con un surtidor. Su nombre viene de las botas de agua verdes que vendía.",
+   "busca": [
+    "Gasolina, baños y algo caliente: es la última parada grande antes de Glencoe."
+   ],
+   "fuentes": [
+    [
+     "Wikipedia: Brooch of Lorn",
+     "https://en.wikipedia.org/wiki/Brooch_of_Lorn"
+    ],
+    [
+     "Wikipedia: Battle of Dalrigh",
+     "https://en.wikipedia.org/wiki/Battle_of_Dalrigh"
+    ],
+    [
+     "Press and Journal: la mina de Cononish",
+     "https://www.pressandjournal.co.uk/fp/business/6269841/highlands-gold-miner-scotgold-enters-administration/"
+    ]
+   ],
+   "audio": "audio/welly.m4a",
+   "seg": 60,
+   "voz": "901694030b"
+  },
+  "tulla": {
+   "escenas": [
+    {
+     "f": "Enero de 1889",
+     "t": "Siete señores en el páramo",
+     "d": "Siete hombres salen a cruzar a pie el Rannoch Moor para estudiar por dónde pasará el tren. Son ingenieros, administradores de fincas, un abogado y el constructor Robert McAlpine. No van preparados para el campo, y tienen por delante kilómetros de turbera sin camino, en pleno invierno.",
+     "s": 0.0
+    },
+    {
+     "f": "La noche del 31",
+     "t": "Perdidos a oscuras",
+     "d": "Se les hace de noche, el tiempo empeora y el grupo se separa. McAlpine sigue solo y otro se adelanta a buscar ayuda. A los demás los encuentran unos pastores y los meten en una cabaña. Al día siguiente cae una tormenta de nieve. Los siete se salvaron.",
+     "s": 22.5
+    },
+    {
+     "f": "Hacia 1893",
+     "t": "Un tren que flota",
+     "d": "El tren se construyó igualmente. Como no había suelo firme, pusieron la vía sobre un colchón de raíces, ramas y miles de toneladas de tierra y ceniza. Los trenes siguen pasando por ahí, flotando sobre la turba.",
+     "s": 41.9
+    }
+   ],
+   "c": "El Rannoch Moor ocupa unos 130 km² a más de 300 m de altura. Es de los sitios más vacíos de Gran Bretaña.",
+   "busca": [
+    "El lago con los pinos y las montañas del Black Mount detrás.",
+    "El páramo a la derecha al seguir hacia Glencoe: charcas y rocas hasta donde alcanza la vista."
+   ],
+   "fuentes": [
+    [
+     "Railscot: West Highland Railway",
+     "https://railscot.co.uk/companies/W/West_Highland_Railway"
+    ],
+    [
+     "About Mountains: Lost on Rannoch Moor",
+     "https://aboutmountains.substack.com/p/lost-on-rannoch-moor"
+    ],
+    [
+     "Wikipedia: Rannoch Moor",
+     "https://en.wikipedia.org/wiki/Rannoch_Moor"
+    ]
+   ],
+   "cine": [
+    {
+     "t": "Harry Potter y las reliquias de la Muerte: parte 1",
+     "o": "Deathly Hallows – Part 1 · 2010",
+     "k": "Peli",
+     "s": "Los mortífagos paran el Expreso de Hogwarts en medio de un páramo y suben a buscar a Harry. Neville les planta cara.",
+     "d": "En la vía del tren de la West Highland Line, la misma que se ve desde la A82 en Bridge of Orchy. El tramo exacto está más al este, entre las estaciones de Rannoch y Tulloch, así que desde la carretera no se ve.",
+     "v": [
+      [
+       "0VQqaJLrNoQ",
+       "El mortífago para el tren (lo subió el propio actor)"
+      ]
+     ],
+     "f": [
+      [
+       "Crónica del rodaje (2009)",
+       "https://www.the-leaky-cauldron.org/?p=13330"
+      ]
+     ]
+    },
+    {
+     "t": "Trainspotting",
+     "o": "Trainspotting · 1996",
+     "k": "Peli",
+     "s": "Tommy lleva a Renton y compañía «a la naturaleza», y Renton suelta el famoso «es una mierda ser escocés».",
+     "d": "La estación de Corrour, en el mismo páramo, a la que solo se llega en tren o andando.",
+     "v": [
+      [
+       "xCtPBFHKSNg",
+       "«It's shite being Scottish»"
+      ]
+     ],
+     "f": [
+      [
+       "Ficha de rodaje",
+       "https://movie-locations.com/movies/t/Trainspotting.php"
+      ]
+     ]
+    }
+   ],
+   "audio": "audio/tulla.m4a",
+   "seg": 59,
+   "voz": "ea960d735d"
+  },
+  "buachaille": {
+   "escenas": [
+    {
+     "f": "El nombre",
+     "t": "El pastor de Etive",
+     "d": "En gaélico, Buachaille Etive Mòr es «el gran pastor de Etive». Al lado está el pequeño, Buachaille Etive Beag. Los dos parecen vigilar la entrada de los valles, y la punta que se ve desde la carretera, el Stob Dearg, llega a 1.022 metros.",
+     "s": 0.0
+    },
+    {
+     "f": "Después de 1746",
+     "t": "La posada de los soldados",
+     "d": "El Kingshouse, el hotel que se ve en medio de la nada, significa «casa del rey». Tras la derrota de Culloden, el ejército del duque de Cumberland usó la posada como cuartel mientras sometía las Highlands. Presume de ser una de las más antiguas de Escocia.",
+     "s": 16.7
+    },
+    {
+     "f": "1900",
+     "t": "Escalar con traje y cámara de placas",
+     "d": "Los hermanos Abraham, fotógrafos y escaladores, abrieron en 1900 la ruta directa de Crowberry Ridge, la arista de roca de la cara que mira a la carretera. Además lo fotografiaron, cuando una cámara pesaba varios kilos. Hoy sigue siendo una escalada clásica.",
+     "s": 37.0
+    }
+   ],
+   "c": "La casita blanca al pie de la montaña es Lagangarbh, un refugio de montañeros.",
+   "busca": [
+    "La pirámide entera, desde el apartadero del cruce con Glen Etive.",
+    "Lagangarbh, la casita blanca, para ver el tamaño real de la montaña."
+   ],
+   "fuentes": [
+    [
+     "Wikipedia: Buachaille Etive Mòr",
+     "https://en.wikipedia.org/wiki/Buachaille_Etive_Mòr"
+    ],
+    [
+     "Wikipedia: Kings House Hotel",
+     "https://en.wikipedia.org/wiki/Kings_House_Hotel"
+    ]
+   ],
+   "cine": [
+    {
+     "t": "Skyfall",
+     "o": "Skyfall · 2012",
+     "k": "Peli",
+     "s": "Bond lleva a M en el Aston Martin DB5 a la casa de su infancia. Paran en la cuneta, salen del coche y miran el valle en silencio con la niebla en las montañas. Es la imagen del cartel.",
+     "d": "La A82 delante del Buachaille Etive Mòr y el Buachaille Etive Beag, al lado del cruce de Glen Etive. El equipo usaba como base el aparcamiento de la estación de esquí de Glencoe, a 2 km.",
+     "v": [
+      [
+       "ChExPAcS3-8",
+       "Bond lleva a M a Skyfall (clip oficial de HBO)"
+      ]
+     ],
+     "f": [
+      [
+       "Ficha de rodaje",
+       "https://movie-locations.com/movies/s/Skyfall.php"
+      ],
+      [
+       "VisitScotland: Skyfall",
+       "https://www.visitscotland.com/places-to-go/film-tv/skyfall"
+      ]
+     ]
+    },
+    {
+     "t": "Los inmortales",
+     "o": "Highlander · 1986",
+     "k": "Peli",
+     "s": "La batalla del principio entre los MacLeod y los Fraser, donde Connor MacLeod «muere» por primera vez. Salen 400 extras con falda escocesa.",
+     "d": "Con la pirámide del Buachaille Etive Beag detrás, la montaña vecina al oeste del Buachaille Etive Mòr, junto a la A82.",
+     "v": [
+      [
+       "rtI64ZidEjg",
+       "Comparativa: el fotograma y el sitio hoy"
+      ]
+     ],
+     "f": [
+      [
+       "Ficha de rodaje",
+       "https://movie-locations.com/movies/h/Highlander.php"
+      ]
+     ]
+    }
+   ],
+   "cineNota": "La parada más de cine del viaje: desde el apartadero del cruce con Glen Etive se ve casi el mismo encuadre que en «Skyfall».",
+   "audio": "audio/buachaille.m4a",
+   "seg": 58,
+   "voz": "02a4338e15"
+  },
+  "sisters": {
+   "escenas": [
+    {
+     "f": "1 de enero de 1692",
+     "t": "Seis días tarde",
+     "d": "El rey Guillermo exige a los clanes un juramento de lealtad antes del 1 de enero. MacIain, el jefe de los MacDonald de Glencoe, va a Fort William el 30 de diciembre, pero allí le dicen que no pueden tomárselo y lo mandan a Inveraray, a muchos kilómetros. Jura el 6 de enero. En Londres deciden que servirá de escarmiento.",
+     "s": 0.0
+    },
+    {
+     "f": "Febrero",
+     "t": "Los invitados",
+     "d": "Llegan al valle unos 120 soldados al mando de Robert Campbell de Glenlyon. Piden alojamiento y los MacDonald los meten en sus casas, porque la hospitalidad es sagrada en las Highlands. Durante casi dos semanas comen y duermen bajo el mismo techo.",
+     "s": 24.4
+    },
+    {
+     "f": "13 de febrero, de madrugada",
+     "t": "La orden",
+     "d": "La noche anterior llega la orden de matar a todos los menores de setenta años. Empiezan antes del amanecer. MacIain muere en su casa y mueren unas treinta personas, treinta y ocho según la cuenta tradicional. Muchos otros escapan hacia las montañas en plena nevada.",
+     "s": 42.6
+    },
+    {
+     "f": "Lo que vino después",
+     "t": "Matar a quien te acoge",
+     "d": "La investigación acabó sin castigo para nadie. En Escocia se consideró peor que un asesinato: matar abusando de la confianza de quien te da techo era un delito aparte. Más de tres siglos después, en el pub Clachaig del valle aún hay un cartel que dice que no se admiten Campbells.",
+     "s": 62.8
+    }
+   ],
+   "c": "Las Tres Hermanas son tres espolones de la misma montaña, Bidean nam Bian: Beinn Fhada, Gearr Aonach y Aonach Dubh.",
+   "busca": [
+    "Las tres crestas en fila, desde el aparcamiento.",
+    "El río al fondo del valle, andando unos minutos por el sendero."
+   ],
+   "fuentes": [
+    [
+     "Wikipedia: Massacre of Glencoe",
+     "https://en.wikipedia.org/wiki/Massacre_of_Glencoe"
+    ]
+   ],
+   "cine": [
+    {
+     "t": "Los caballeros de la mesa cuadrada",
+     "o": "Monty Python · 1975",
+     "k": "Peli",
+     "s": "El Puente de la Muerte: el guardián hace tres preguntas («¿cuál es tu color favorito?») y quien falla cae al Desfiladero del Peligro Eterno. John Cleese no quiso cruzar el puente de cuerda y lo hizo un montañero.",
+     "d": "La cascada del Meeting of Three Waters, al pie de las Tres Hermanas, en la A82 un poco al este del mirador.",
+     "v": [
+      [
+       "0D7hFHfLEyk",
+       "El Puente de la Muerte"
+      ]
+     ],
+     "f": [
+      [
+       "Ficha de rodaje",
+       "https://movie-locations.com/movies/m/Monty-Python-And-The-Holy-Grail.php"
+      ]
+     ]
+    },
+    {
+     "t": "Los inmortales",
+     "o": "Highlander · 1986",
+     "k": "Peli",
+     "s": "Otras escenas de las Highlands de Connor MacLeod.",
+     "d": "The Study, el tramo encajonado de la A82 entre el Meeting of Three Waters y el mirador.",
+     "v": [
+      [
+       "ncXItIggIJo",
+       "Comparativa en The Study"
+      ]
+     ]
+    },
+    {
+     "t": "Y además en el valle",
+     "o": "Braveheart · Rob Roy · 39 escalones (1935) · Outlander",
+     "k": "Varios",
+     "s": "Glencoe sale en los paisajes de Braveheart y Rob Roy, en las tomas de las Highlands de los 39 escalones de Hitchcock y en el primer episodio de Outlander.",
+     "d": "Por todo el valle, a lo largo de la A82.",
+     "f": [
+      [
+       "Braveheart",
+       "https://movie-locations.com/movies/b/Braveheart.php"
+      ],
+      [
+       "39 escalones",
+       "https://movie-locations.com/movies/t/39-Steps-1935.php"
+      ]
+     ]
+    }
+   ],
+   "audio": "audio/sisters.m4a",
+   "seg": 83,
+   "voz": "e51b010362"
+  },
+  "lochan": {
+   "escenas": [
+    {
+     "f": "1885",
+     "t": "El último clavo de Canadá",
+     "d": "Donald Smith salió de Escocia siendo un chaval para trabajar en el comercio de pieles de Canadá y acabó siendo uno de los hombres más ricos del país. En 1885 le tocó clavar el último clavo del ferrocarril que unía Canadá de costa a costa.",
+     "s": 0.0
+    },
+    {
+     "f": "1895",
+     "t": "La mujer que echaba de menos su tierra",
+     "d": "Convertido en lord Strathcona, compró esta finca y se vino con su mujer, Isabella, que había nacido en Canadá. Ella nunca se acostumbró. Se cuenta que, para consolarla, él mandó plantar este bosque con árboles traídos de la costa oeste canadiense y hacer el lago.",
+     "s": 20.3
+    },
+    {
+     "f": "Hoy",
+     "t": "Canadá en Glencoe",
+     "d": "Por eso aquí todo parece de otro sitio: abetos de Douglas, cedros y tsugas rodeando el agua, con montañas escocesas detrás. La mansión de la pareja, Glencoe House, está al lado. Fue hospital y hoy es un hotel.",
+     "s": 41.1
+    }
+   ],
+   "busca": [
+    "El Pap of Glencoe reflejado en el agua, desde la orilla norte.",
+    "Los troncos más gordos: son los que se plantaron hace más de un siglo."
+   ],
+   "fuentes": [
+    [
+     "Wikipedia: Glencoe Lochan",
+     "https://en.wikipedia.org/wiki/Glencoe_Lochan"
+    ],
+    [
+     "Wikipedia: Donald Smith, 1st Baron Strathcona and Mount Royal",
+     "https://en.wikipedia.org/wiki/Donald_Smith,_1st_Baron_Strathcona_and_Mount_Royal"
+    ],
+    [
+     "Wikipedia: Glencoe House",
+     "https://en.wikipedia.org/wiki/Glencoe_House"
+    ]
+   ],
+   "cine": [
+    {
+     "t": "Harry Potter y el prisionero de Azkaban",
+     "o": "Prisoner of Azkaban · 2004",
+     "k": "Peli",
+     "s": "La cabaña de Hagrid, con las calabazas, donde Harry y Hermione salvan a Buckbeak del verdugo. Fuera se ven las montañas de Glencoe, porque la cabaña se construyó aquí de verdad.",
+     "d": "En la ladera del Clachaig Gully, sobre el Torren Lochan, a unos 3 km del Glencoe Lochan y enfrente del Clachaig Inn (el pub del valle). La cabaña ya no está, pero el paisaje es el mismo.",
+     "v": [
+      [
+       "ZYWgSLAmOHg",
+       "El rescate de Buckbeak junto a la cabaña"
+      ],
+      [
+       "MaZUxrjy0Ow",
+       "La cabaña de Hagrid: antes y ahora"
+      ]
+     ],
+     "f": [
+      [
+       "Cómo llegar al sitio",
+       "https://thirdeyetraveller.com/harry-potter-hagrids-hut-location-clachaig/"
+      ]
+     ],
+     "m": [
+      "Clachaig Inn",
+      "https://maps.google.com/?cid=5123524088866360801"
+     ]
+    }
+   ],
+   "audio": "audio/lochan.m4a",
+   "seg": 56,
+   "voz": "83473115d8"
+  },
+  "fortwilliam": {
+   "escenas": [
+    {
+     "f": "Primavera de 1746",
+     "t": "El fuerte que aguantó",
+     "d": "Los jacobitas rodearon el fuerte el 20 de marzo de 1746 y lo atacaron durante dos semanas. No pudieron tomarlo y se marcharon el 3 de abril. Trece días después perdieron la guerra en Culloden.",
+     "s": 0.0
+    },
+    {
+     "f": "Verano de 1881",
+     "t": "El hombre que subía cada día",
+     "d": "Clement Wragge subió el Ben Nevis todos los días de aquel verano para medir el tiempo en la cima. Gracias a él se construyó arriba un observatorio con gente viviendo dentro desde 1883 hasta 1904. En invierno, la cima estaba entre nubes casi el ochenta por ciento del tiempo.",
+     "s": 18.2
+    },
+    {
+     "f": "Mayo de 1911",
+     "t": "Un coche en la cumbre",
+     "d": "Henry Alexander, hijo de un vendedor de coches de Edimburgo, quiso demostrar lo duro que era el Ford T: lo subió a la cima del Ben Nevis. Tardó unos cinco días en llegar arriba, entre rocas, barro y nieve. Bajar le llevó menos de tres horas.",
+     "s": 42.3
+    }
+   ],
+   "c": "El Ben Nevis mide 1.345 m y es el pico más alto del Reino Unido. En Fort William acaba el West Highland Way, una ruta a pie de 154 km desde Glasgow.",
+   "busca": [
+    "El coche de bronce de Henry Alexander, en el centro del pueblo.",
+    "El Ben Nevis, si las nubes dejan."
+   ],
+   "fuentes": [
+    [
+     "Wikipedia: Fort William, Highland",
+     "https://en.wikipedia.org/wiki/Fort_William,_Highland"
+    ],
+    [
+     "Wikipedia: Ben Nevis",
+     "https://en.wikipedia.org/wiki/Ben_Nevis"
+    ],
+    [
+     "Grace's Guide: Henry Alexander y el Ben Nevis",
+     "https://gracesguide.co.uk/Henry_Alexander:_Ben_Nevis"
+    ]
+   ],
+   "cine": [
+    {
+     "t": "Braveheart",
+     "o": "Braveheart · 1995",
+     "k": "Peli",
+     "s": "El pueblo de Lanark, donde crece William Wallace y se enamora de Murron, se construyó entero en el valle.",
+     "d": "Glen Nevis, a 10 min del centro de Fort William, al pie del Ben Nevis.",
+     "v": [
+      [
+       "LYtpcCqeG1c",
+       "Braveheart: localizaciones antes y ahora"
+      ]
+     ],
+     "f": [
+      [
+       "Ficha de rodaje",
+       "https://movie-locations.com/movies/b/Braveheart.php"
+      ]
+     ]
+    },
+    {
+     "t": "Rob Roy y Harry Potter",
+     "o": "Rob Roy · 1995 / El cáliz de fuego · 2005",
+     "k": "Pelis",
+     "s": "En Rob Roy, la cabalgata de Liam Neeson con el duque de Argyll. En el Cáliz de fuego, Harry huye del dragón por delante de la cascada de Steall.",
+     "d": "Glen Nevis y la cascada de Steall, al final de la carretera del valle.",
+     "v": [
+      [
+       "g0BrsrMYNYI",
+       "Rob Roy: escenas en Escocia"
+      ]
+     ],
+     "f": [
+      [
+       "Rodajes en Ben Nevis y Glen Nevis",
+       "https://www.highlifehighland.com/bennevis/tv-and-film/"
+      ]
+     ]
+    }
+   ],
+   "audio": "audio/fortwilliam.m4a",
+   "seg": 61,
+   "voz": "e2a3bc5486"
+  },
+  "commando": {
+   "escenas": [
+    {
+     "f": "Agosto de 1745",
+     "t": "Los primeros disparos",
+     "d": "A unos tres kilómetros de aquí, en el puente de High Bridge, un puñado de highlanders detuvo a una compañía de soldados del gobierno. Fueron los primeros tiros del levantamiento jacobita que acabaría ocho meses después en Culloden.",
+     "s": 0.0
+    },
+    {
+     "f": "1942",
+     "t": "Bienvenidos al infierno",
+     "d": "Los aspirantes a comando bajaban del tren en Spean Bridge después de unas catorce horas de viaje. Sus mochilas iban en camión, pero ellos no: les esperaba una marcha de once kilómetros con el equipo encima hasta el castillo de Achnacarry. El que no llegaba a tiempo se arriesgaba a volver a casa.",
+     "s": 18.8
+    },
+    {
+     "f": "1942–1945",
+     "t": "Balas de verdad",
+     "d": "El entrenamiento terminaba con un desembarco nocturno en el lago con munición real, y hubo heridos y muertos. Pasaron por aquí unos 25.000 hombres: británicos, estadounidenses, franceses, holandeses, noruegos, belgas, polacos y checos.",
+     "s": 41.0
+    }
+   ],
+   "c": "Las tres figuras de bronce son de Scott Sutherland y miran hacia el Ben Nevis. Lo inauguró la reina madre en septiembre de 1952.",
+   "busca": [
+    "Hacia dónde miran los tres soldados: a las montañas donde se entrenaban.",
+    "El jardín del recuerdo, con placas y fotos de comandos de muchas guerras."
+   ],
+   "fuentes": [
+    [
+     "Wikipedia: Commando Memorial",
+     "https://en.wikipedia.org/wiki/Commando_Memorial"
+    ],
+    [
+     "Wikipedia: Achnacarry",
+     "https://en.wikipedia.org/wiki/Achnacarry"
+    ],
+    [
+     "Commando Veterans: la llegada a Spean Bridge",
+     "https://www.commandoveterans.org/node/1177"
+    ]
+   ],
+   "audio": "audio/commando.m4a",
+   "seg": 62,
+   "voz": "c2816226c6"
+  },
+  "augustus": {
+   "escenas": [
+    {
+     "f": "Marzo de 1746",
+     "t": "El fuerte que se rindió",
+     "d": "El fuerte llevaba el nombre de Guillermo Augusto, el hijo del rey. Los jacobitas lo sitiaron a finales de febrero de 1746 y la guarnición se rindió en pocos días. Mes y medio después, ese mismo Guillermo Augusto, duque de Cumberland, los aplastó en Culloden.",
+     "s": 0.0
+    },
+    {
+     "f": "1803–1822",
+     "t": "Un canal contra la emigración",
+     "d": "Los terratenientes estaban echando a la gente para meter ovejas, y miles se iban a América. Thomas Telford propuso dar trabajo construyendo un canal de mar a mar. Tenía que durar siete años y duró casi veinte. Cuando se abrió, los barcos nuevos ya eran demasiado grandes.",
+     "s": 22.0
+    },
+    {
+     "f": "1876–1998",
+     "t": "Monjes con vistas al monstruo",
+     "d": "Los monjes benedictinos convirtieron el viejo fuerte en una abadía con colegio, a orillas del Loch Ness. El colegio cerró en 1993 y los últimos monjes se fueron en 1998. Hoy son apartamentos.",
+     "s": 44.7
+    }
+   ],
+   "c": "Las cinco esclusas seguidas salvan el desnivel entre el canal y el Loch Ness. Un barco tarda más o menos una hora en bajarlas.",
+   "busca": [
+    "La escalera de esclusas, desde el puente de la carretera.",
+    "El Loch Ness alargándose hacia el norte, desde el final del muelle."
+   ],
+   "fuentes": [
+    [
+     "Wikipedia: Fort Augustus",
+     "https://en.wikipedia.org/wiki/Fort_Augustus"
+    ],
+    [
+     "Wikipedia: Caledonian Canal",
+     "https://en.wikipedia.org/wiki/Caledonian_Canal"
+    ]
+   ],
+   "cine": [
+    {
+     "t": "The Loch (en otros países, «Loch Ness»)",
+     "o": "Serie de ITV · 2017",
+     "k": "Serie",
+     "s": "Una serie policiaca: aparece un cadáver junto al lago y un asesino en serie siembra el pánico en el pueblo ficticio de Lochnafoy.",
+     "d": "Lochnafoy es Fort Augustus: las calles junto a las esclusas y los puentes del canal de Caledonia.",
+     "v": [
+      [
+       "VHNtdRDdirg",
+       "Tráiler oficial"
+      ]
+     ],
+     "f": [
+      [
+       "Localizaciones de la serie",
+       "https://atlasofwonders.com/2017/06/the-loch-filming-locations.html"
+      ]
+     ]
+    }
+   ],
+   "audio": "audio/augustus.m4a",
+   "seg": 66,
+   "voz": "4683246057"
+  },
+  "urquhart": {
+   "escenas": [
+    {
+     "f": "Siglo VI",
+     "t": "San Columba contra la bestia",
+     "d": "La primera historia la escribió un monje unos cien años después. San Columba encuentra a unos hombres enterrando a un vecino al que ha matado una bestia en el río Ness. Manda a uno de los suyos a nadar; la bestia sale a por él, y el santo le ordena que se vaya. Y se va.",
+     "s": 0.0
+    },
+    {
+     "f": "1692",
+     "t": "La voladura",
+     "d": "Tras la guerra, los soldados que ocupaban el castillo se marchan y lo vuelan con pólvora para que no lo usen los jacobitas. Aún hay trozos enormes de muralla tirados donde cayeron.",
+     "s": 19.1
+    },
+    {
+     "f": "Diciembre de 1933",
+     "t": "Las huellas de hipopótamo",
+     "d": "Nessie está de moda y el Daily Mail contrata a un cazador, Marmaduke Wetherell. A los pocos días encuentra unas huellas gigantes. El museo de Londres las examina: son de hipopótamo, hechas con una pata disecada, de las que se usaban como paragüero o cenicero. El ridículo fue tremendo.",
+     "s": 33.9
+    },
+    {
+     "f": "1934",
+     "t": "La foto más famosa",
+     "d": "Meses después, el periódico publica la foto del cuello saliendo del agua, atribuida a un médico respetable. Era una venganza del cazador: su familia había puesto una cabeza de monstruo sobre un submarino de juguete. No se confirmó hasta los años noventa.",
+     "s": 56.5
+    }
+   ],
+   "c": "El lago mide 37 km y tiene unos 230 m de profundidad: más agua dulce que todos los lagos de Inglaterra y Gales juntos. En 1952 el piloto John Cobb se mató aquí a más de 320 km/h intentando batir el récord de velocidad sobre el agua.",
+   "busca": [
+    "La torre Grant recortada sobre el lago, desde los apartaderos de la A82.",
+    "Los bloques de muralla caídos por la voladura."
+   ],
+   "fuentes": [
+    [
+     "Wikipedia: Loch Ness Monster",
+     "https://en.wikipedia.org/wiki/Loch_Ness_Monster"
+    ],
+    [
+     "Wikipedia: M. A. Wetherell",
+     "https://en.wikipedia.org/wiki/M._A._Wetherell"
+    ],
+    [
+     "Wikipedia: Urquhart Castle",
+     "https://en.wikipedia.org/wiki/Urquhart_Castle"
+    ],
+    [
+     "Wikipedia: John Cobb (racing driver)",
+     "https://en.wikipedia.org/wiki/John_Cobb_(racing_driver)"
+    ]
+   ],
+   "cine": [
+    {
+     "t": "La vida privada de Sherlock Holmes",
+     "o": "The Private Life of Sherlock Holmes · 1970, de Billy Wilder",
+     "k": "Peli",
+     "s": "La investigación lleva a Holmes y Watson al Loch Ness y a un misterioso castillo escocés, con un «monstruo» de por medio. El Nessie de atrezo se hundió durante el rodaje.",
+     "d": "Las ruinas del castillo, a orillas del lago. También sale en «Loch Ness» (1996), con Ted Danson.",
+     "v": [
+      [
+       "KtOnVRcTdEI",
+       "Tráiler original"
+      ]
+     ],
+     "f": [
+      [
+       "Ficha de rodaje",
+       "https://movie-locations.com/movies/p/Private-Life-Of-Sherlock-Holmes.php"
+      ]
+     ]
+    }
+   ],
+   "audio": "audio/urquhart.m4a",
+   "seg": 76,
+   "voz": "8804fd479c"
+  },
+  "clava": {
+   "escenas": [
+    {
+     "f": "15 de abril de 1746",
+     "t": "La marcha que lo perdió todo",
+     "d": "El duque de Cumberland cumple 25 años y sus soldados lo celebran con brandy. Los jacobitas intentan sorprenderlos esa noche, pero caminan tan despacio en la oscuridad que casi amanece antes de llegar. Dan media vuelta y regresan agotados y sin comer.",
+     "s": 0.0
+    },
+    {
+     "f": "16 de abril",
+     "t": "Menos de una hora",
+     "d": "Pocas horas después, los mismos hombres sin dormir forman en este páramo encharcado. Aguantan los cañones hasta que cargan con las espadas contra una línea de fusiles. En menos de una hora ha terminado la última gran batalla en suelo británico.",
+     "s": 22.2
+    },
+    {
+     "f": "Después",
+     "t": "El fin de un mundo",
+     "d": "Murieron entre 1.500 y 2.000 jacobitas. A muchos heridos los remataron, y luego llegaron las leyes contra los clanes: se prohibieron las armas y la ropa de las Highlands. Carlos Estuardo huyó disfrazado de mujer con ayuda de Flora MacDonald.",
+     "s": 40.5
+    },
+    {
+     "f": "Hace 4.000 años",
+     "t": "Mientras tanto, en Clava",
+     "d": "A dos kilómetros de la batalla, estas tumbas de piedra ya eran viejísimas. Sus pasillos apuntan a la puesta de sol del solsticio de invierno: hacia el 21 de diciembre la luz entra hasta el fondo.",
+     "s": 58.8
+    }
+   ],
+   "busca": [
+    "En Culloden, las piedras con el nombre de cada clan.",
+    "En Clava, el pasillo del túmulo mirando al suroeste, y la piedra partida que muchos fotografían por «Outlander»."
+   ],
+   "fuentes": [
+    [
+     "Wikipedia: Battle of Culloden",
+     "https://en.wikipedia.org/wiki/Battle_of_Culloden"
+    ],
+    [
+     "Wikipedia: Clava cairn",
+     "https://en.wikipedia.org/wiki/Clava_cairn"
+    ],
+    [
+     "Historic Environment Scotland: Clava Cairns",
+     "https://www.historicenvironment.scot/visit-a-place/places/clava-cairns/"
+    ]
+   ],
+   "cine": [
+    {
+     "t": "Outlander",
+     "o": "Temporada 2, episodio 13 «Libélula en ámbar» · 2016",
+     "k": "Serie",
+     "s": "En 1968, Claire vuelve a Culloden y se sienta a hablarle a Jamie ante la piedra del clan Fraser. Se rodó en el campo de batalla de verdad. La batalla en sí se rodó en otro sitio, porque Culloden es un lugar protegido.",
+     "d": "La piedra del clan Fraser, en el camino entre las tumbas de los clanes del campo de batalla.",
+     "v": [
+      [
+       "m_rrmvH_xds",
+       "Claire en la tumba de Jamie, en Culloden"
+      ]
+     ],
+     "f": [
+      [
+       "Las piedras de Outlander",
+       "https://www.scotsman.com/news/outlander-stones-are-the-shows-standing-stones-real-and-can-you-visit-them-216267"
+      ]
+     ]
+    },
+    {
+     "t": "Clava Cairns no sale, pero inspiró una",
+     "o": "Outlander",
+     "k": "Curiosidad",
+     "s": "Muchos fans creen que los círculos de piedras de Clava inspiraron Craigh na Dun, las piedras por las que Claire viaja en el tiempo. En la serie las piedras eran de poliestireno y las pusieron en Kinloch Rannoch."
+    }
+   ],
+   "audio": "audio/clava.m4a",
+   "seg": 75,
+   "voz": "311a4cf4b5"
+  },
+  "nessbank": {
+   "n": "Inverness",
+   "escenas": [
+    {
+     "f": "Una noche cualquiera",
+     "t": "Los violinistas de la colina",
+     "d": "Dos violinistas pobres llegan a Inverness y un anciano les paga por tocar en una fiesta dentro de la colina de Tomnahurich. Tocan toda la noche. Al salir, la ciudad es otra: han pasado cien años, o doscientos según quién lo cuente. Los anfitriones eran las hadas.",
+     "s": 0.0
+    },
+    {
+     "f": "1562",
+     "t": "La reina a la que cerraron la puerta",
+     "d": "María Estuardo llega a Inverness y el gobernador del castillo no la deja entrar. Duró poco: el castillo se rindió y la reina lo mandó ahorcar.",
+     "s": 19.9
+    },
+    {
+     "f": "7 de septiembre de 1921",
+     "t": "El gobierno se reúne aquí",
+     "d": "El primer ministro Lloyd George estaba de vacaciones en las Highlands cuando se complicó la crisis de Irlanda. En vez de volver, hizo venir a sus ministros al ayuntamiento de Inverness. Fue la primera reunión del gobierno británico fuera de Londres.",
+     "s": 33.5
+    }
+   ],
+   "c": "El Macbeth de verdad gobernaba esta región en el siglo XI y tuvo aquí un castillo, aunque no el que se ve hoy, que es de 1836.",
+   "busca": [
+    "El castillo iluminado, desde la otra orilla del río.",
+    "Las pasarelas victorianas de las Ness Islands.",
+    "El Town House, el ayuntamiento, en High Street."
+   ],
+   "fuentes": [
+    [
+     "Discover Highlands and Islands: el cuento de Tomnahurich",
+     "https://discoverhighlandsandislands.scot/en/story/the-tomnahurich-tale"
+    ],
+    [
+     "Wikipedia: Inverness",
+     "https://en.wikipedia.org/wiki/Inverness"
+    ]
+   ],
+   "audio": "audio/nessbank.m4a",
+   "seg": 54,
+   "voz": "b23a5f90f9"
+  },
+  "hootananny": {
+   "n": "Church Street, Inverness",
+   "escenas": [
+    {
+     "f": "1593",
+     "t": "La casa más antigua",
+     "d": "En la misma calle del pub, Church Street, está Abertarff House, de 1593. Es la vivienda más antigua de Inverness. Se reconoce por la torre redonda, que esconde la escalera de caracol.",
+     "s": 0.0
+    },
+    {
+     "f": "Abril de 1746",
+     "t": "El cementerio de los prisioneros",
+     "d": "Al final de la calle está la Old High Church. Después de Culloden encerraron allí a prisioneros jacobitas y los fusilaron en el cementerio. Se dice que dos lápidas, una frente a otra, servían para apoyar al preso y para apoyar el mosquete. En la torre quedan marcas de bala.",
+     "s": 16.2
+    },
+    {
+     "f": "Hoy",
+     "t": "La sesión",
+     "d": "En las sesiones de música tradicional no hay escenario ni programa: los músicos se sientan alrededor de una mesa, uno empieza una melodía y los demás se van sumando.",
+     "s": 38.2
+    }
+   ],
+   "busca": [
+    "La torre redonda de Abertarff House, en Church Street.",
+    "Una sesión en directo, si hay suerte con el día."
+   ],
+   "fuentes": [
+    [
+     "National Trust for Scotland: Abertarff House",
+     "https://www.nts.org.uk/visit/places/abertarff-house"
+    ],
+    [
+     "Atlas Obscura: Old High Church",
+     "https://www.atlasobscura.com/places/old-high-church-kirkyard"
+    ]
+   ],
+   "audio": "audio/hootananny.m4a",
+   "seg": 51,
+   "voz": "520410245a"
+  },
+  "queensferry": {
+   "n": "Los puentes del Forth",
+   "escenas": [
+    {
+     "f": "Siglo XI",
+     "t": "El ferry de la reina",
+     "d": "El nombre viene de Margarita, reina de Escocia y después santa. Se cree que puso una barca gratis para los peregrinos que iban a la catedral de St Andrews. Hubo ferry aquí hasta 1964, cuando se abrió el puente de la carretera.",
+     "s": 0.0
+    },
+    {
+     "f": "1879",
+     "t": "El puente que dio miedo",
+     "d": "Thomas Bouch iba a construir el puente del Forth cuando se hundió otro suyo, el del Tay, con un tren encima. Le quitaron el encargo. Los nuevos ingenieros hicieron este gigante rojo, pensado para que nadie volviera a desconfiar: lleva seis millones y medio de remaches.",
+     "s": 17.8
+    },
+    {
+     "f": "1883–1890",
+     "t": "Los que lo levantaron",
+     "d": "Durante mucho tiempo se dijo que habían muerto 57 obreros. Los historiadores del pueblo revisaron los archivos y contaron al menos 73. Las barcas de rescate que esperaban debajo sacaron vivos a ocho.",
+     "s": 38.7
+    }
+   ],
+   "c": "Para explicar cómo se sostiene, en 1887 dos ingenieros hicieron de puente humano: sentados en sillas, con los brazos estirados, aguantaban en el aire a un tercero, el japonés Kaichi Watanabe.",
+   "busca": [
+    "El puente rojo del tren, a la derecha al cruzar hacia el norte.",
+    "Los tres puentes juntos, uno por siglo: 1890, 1964 y 2017."
+   ],
+   "fuentes": [
+    [
+     "Wikipedia: Forth Bridge",
+     "https://en.wikipedia.org/wiki/Forth_Bridge"
+    ],
+    [
+     "The Forth Bridges: los briggers",
+     "https://www.theforthbridges.org/visit-the-local-area-forth-bridges/see-do/north-queensferry/war-briggers-memorials/"
+    ],
+    [
+     "Wikipedia: North Queensferry",
+     "https://en.wikipedia.org/wiki/North_Queensferry"
+    ]
+   ],
+   "cine": [
+    {
+     "t": "39 escalones",
+     "o": "The 39 Steps · 1935 (Hitchcock) y 1959",
+     "k": "Pelis",
+     "s": "Richard Hannay, perseguido por la policía, se escapa del tren cuando se para encima del puente y se esconde entre las vigas.",
+     "d": "El puente rojo del ferrocarril, el Forth Bridge, que se ve a la derecha al cruzar el puente nuevo.",
+     "v": [
+      [
+       "wx2f4cELAwE",
+       "La escena del puente del Forth"
+      ]
+     ],
+     "f": [
+      [
+       "La versión de 1959",
+       "https://en.wikipedia.org/wiki/The_39_Steps_(1959_film)"
+      ]
+     ]
+    }
+   ],
+   "audio": "audio/queensferry.m4a",
+   "seg": 59,
+   "voz": "3da7689ceb"
+  },
+  "meikleour": {
+   "escenas": [
+    {
+     "f": "Otoño de 1745",
+     "t": "Un seto y una guerra",
+     "d": "Jean Mercer y su marido, Robert Murray Nairne, plantan esta hilera de hayas en su finca. Ese mismo otoño el ejército jacobita recluta por toda la zona, y Robert y algunos de los hombres que estaban plantando se van con él.",
+     "s": 0.0
+    },
+    {
+     "f": "Abril de 1746",
+     "t": "Crecer hacia el cielo",
+     "d": "Robert muere en Culloden. La leyenda dice que también murieron los hombres que plantaron el seto, y que por eso se le deja crecer hacia el cielo, en su memoria.",
+     "s": 18.5
+    },
+    {
+     "f": "Hoy",
+     "t": "El más alto del mundo",
+     "d": "Tiene unos 30 metros de alto y 530 de largo, y sale en el Guinness como el seto más alto del mundo. Recortarlo es tan complicado que se hace cada muchos años: una vez pasaron casi veinte.",
+     "s": 32.8
+    }
+   ],
+   "busca": [
+    "La altura, comparada con un coche o un camión que pase por la A93."
+   ],
+   "fuentes": [
+    [
+     "Wikipedia: Meikleour Beech Hedges",
+     "https://en.wikipedia.org/wiki/Meikleour_Beech_Hedges"
+    ],
+    [
+     "The Courier: el seto cumple 275 años",
+     "https://www.thecourier.co.uk/fp/past-times/1371581/reaching-up-to-the-heavens-worlds-highest-hedge-still-growing-strong-in-perthshire-after-275-years/"
+    ]
+   ],
+   "audio": "audio/meikleour.m4a",
+   "seg": 48,
+   "voz": "73624c37d3"
+  },
+  "blairgowrie": {
+   "escenas": [
+    {
+     "f": "Cada verano",
+     "t": "El pueblo de las frambuesas",
+     "d": "Durante buena parte del siglo XX, en julio llegaban aquí familias enteras de Glasgow y Dundee, y también los «travellers», los nómadas escoceses, a recoger frambuesas. Trabajaban de día y por la noche cantaban junto al fuego.",
+     "s": 0.0
+    },
+    {
+     "f": "Años cincuenta",
+     "t": "El hombre de la grabadora",
+     "d": "Hamish Henderson vino con un magnetófono a grabar aquellas canciones, algunas con siglos de vida y nunca escritas. Dijo que recogerlas en los campos de Blair era como poner una lata bajo las cataratas del Niágara.",
+     "s": 17.4
+    },
+    {
+     "f": "Belle Stewart",
+     "t": "La voz de los campos",
+     "d": "La canción más famosa de aquellos veranos, «The Berryfields of Blair», la escribió Belle Stewart, nacida en una tienda de campaña junto al río Tay. Ella y su familia acabaron cantando en festivales de medio mundo.",
+     "s": 34.1
+    }
+   ],
+   "busca": [
+    "Una gasolinera: no hay otra hasta Braemar."
+   ],
+   "fuentes": [
+    [
+     "Mainly Norfolk: The Berryfields of Blair",
+     "https://mainlynorfolk.info/folk/songs/theberryfieldsofblair.html"
+    ],
+    [
+     "Wikipedia: Belle Stewart",
+     "https://en.wikipedia.org/wiki/Belle_Stewart"
+    ],
+    [
+     "Wikipedia: Hamish Henderson",
+     "https://en.wikipedia.org/wiki/Hamish_Henderson"
+    ]
+   ],
+   "audio": "audio/blairgowrie.m4a",
+   "seg": 49,
+   "voz": "78846de0ad"
+  },
+  "spittal": {
+   "escenas": [
+    {
+     "f": "El nombre",
+     "t": "Un refugio antes del puerto",
+     "d": "«Spittal» viene de hospital, pero en el sentido antiguo: un albergue para viajeros. Aquí había uno antes de subir el puerto, donde pasar la noche si la nieve cerraba el camino. Hoy siguen aquí las barreras que cortan la carretera.",
+     "s": 0.0
+    },
+    {
+     "f": "La leyenda",
+     "t": "Diarmid y el jabalí",
+     "d": "El guerrero Diarmid se fugó con Gráinne, la mujer de su jefe, Fingal. Años después Fingal lo invita a cazar un jabalí terrible en el Ben Gulabin, la montaña de aquí al lado. Diarmid lo mata, pero una de sus púas lo hiere. Fingal tenía el remedio, y lo tiró al río.",
+     "s": 16.6
+    },
+    {
+     "f": "1894",
+     "t": "La tumba vacía",
+     "d": "En una loma al otro lado del río hay cuatro piedras que se señalan como la tumba de Diarmid. En 1894 excavaron para comprobarlo y no encontraron a nadie. Las piedras son mucho más antiguas que la leyenda.",
+     "s": 35.2
+    }
+   ],
+   "c": "Glenshee se suele traducir como «valle de las hadas».",
+   "busca": [
+    "El Ben Gulabin, la montaña que cierra el valle por el norte.",
+    "La iglesia blanca junto al puente."
+   ],
+   "fuentes": [
+    [
+     "Gazetteer for Scotland: Glenshee",
+     "https://www.scottish-places.info/features/featurehistory9206.html"
+    ],
+    [
+     "The Modern Antiquarian: las cuatro piedras",
+     "https://www.themodernantiquarian.com/site/3798"
+    ]
+   ],
+   "audio": "audio/spittal.m4a",
+   "seg": 53,
+   "voz": "d8e3217ee3"
+  },
+  "glenshee": {
+   "escenas": [
+    {
+     "f": "Hasta los años setenta",
+     "t": "El Codo del Diablo",
+     "d": "Poco antes del puerto la carretera hacía una doble curva famosa en todo el país, el Devil’s Elbow. Los autobuses dejaban a los pasajeros abajo para que subieran andando, y a muchos coches les hervía el radiador. A principios de los setenta se hizo la carretera actual.",
+     "s": 0.0
+    },
+    {
+     "f": "El mito",
+     "t": "La cuesta que no era para tanto",
+     "d": "Se decía que subía un metro por cada tres. Era mentira: la pendiente máxima rondaba el 17 por ciento, uno de cada seis. Con los coches de entonces, eso sí, era más que suficiente para pasarlo mal.",
+     "s": 19.9
+    },
+    {
+     "f": "Hoy",
+     "t": "La carretera más alta",
+     "d": "El Cairnwell, a 670 metros, es el puerto más alto de una carretera principal del Reino Unido. Arriba está la estación de esquí más grande de Escocia, con más de veinte remontes.",
+     "s": 36.3
+    }
+   ],
+   "busca": [
+    "El trazado viejo del Devil’s Elbow, en la ladera al sur del puerto.",
+    "Las barreras de nieve a los lados de la carretera."
+   ],
+   "fuentes": [
+    [
+     "Wikipedia: Cairnwell Pass",
+     "https://en.wikipedia.org/wiki/Cairnwell_Pass"
+    ],
+    [
+     "The Courier: la historia del Devil’s Elbow",
+     "https://thecourier.co.uk/fp/past-times/2642451/giving-the-glenshee-devil-the-elbow-the-fascinating-history-of-the-notorious-road"
+    ],
+    [
+     "Wikipedia: Glenshee Ski Centre",
+     "https://en.wikipedia.org/wiki/Glenshee_Ski_Centre"
+    ]
+   ],
+   "audio": "audio/glenshee.m4a",
+   "seg": 51,
+   "voz": "423ef4df94"
+  },
+  "braemar": {
+   "escenas": [
+    {
+     "f": "6 de septiembre de 1715",
+     "t": "El mal presagio",
+     "d": "El conde de Mar iza aquí el estandarte de los Estuardo y empieza la rebelión jacobita de 1715. En plena ceremonia, la bola dorada de la punta del mástil se cae al suelo. Los highlanders lo toman como un mal augurio, y aciertan: en pocos meses todo ha terminado. El mástil estaba donde hoy está el hotel Invercauld Arms.",
+     "s": 0.0
+    },
+    {
+     "f": "Agosto de 1881",
+     "t": "El mapa de un niño aburrido",
+     "d": "Robert Louis Stevenson pasa aquí un verano de lluvia encerrado en casa con su familia. Para entretener a su hijastro Lloyd, de doce años, juega con el mapa de una isla con un tesoro escondido. De ese mapa sale «La isla del tesoro».",
+     "s": 25.1
+    },
+    {
+     "f": "1895 y 1982",
+     "t": "El pueblo más frío",
+     "d": "Braemar tiene el récord de frío del Reino Unido: 27,2 grados bajo cero. Lo marcó en febrero de 1895 y lo repitió, clavado, en enero de 1982. Solo otro pueblo escocés, Altnaharra, lo ha igualado.",
+     "s": 44.2
+    }
+   ],
+   "c": "Cada primer sábado de septiembre se celebran los Braemar Highland Games, con la familia real en el palco.",
+   "busca": [
+    "El vestíbulo del Fife Arms, con obras de arte dignas de un museo.",
+    "La casa donde veraneó Stevenson, con una placa."
+   ],
+   "fuentes": [
+    [
+     "Wikipedia: Braemar",
+     "https://en.wikipedia.org/wiki/Braemar"
+    ],
+    [
+     "Wikipedia: Treasure Island",
+     "https://en.wikipedia.org/wiki/Treasure_Island"
+    ],
+    [
+     "Met Office: el récord de frío",
+     "https://blog.metoffice.gov.uk/2022/02/11/127-years-since-uks-joint-lowest-temperature-will-we-see-it-again"
+    ]
+   ],
+   "audio": "audio/braemar.m4a",
+   "seg": 66,
+   "voz": "d0c190fb1f"
+  },
+  "linndee": {
+   "escenas": [
+    {
+     "f": "1857",
+     "t": "El puente de Victoria",
+     "d": "El río Dee, que hasta aquí baja tranquilo, se mete de golpe en una grieta de roca de unos 300 metros de largo. A la reina Victoria le encantaba venir de excursión desde Balmoral, y en 1857 inauguró ella misma el puente de piedra.",
+     "s": 0.0
+    },
+    {
+     "f": "La leyenda",
+     "t": "El niño Byron",
+     "d": "Lord Byron pasó parte de su infancia en esta comarca. Se cuenta que de niño, cojeando de un pie, tropezó entre el brezo al borde de estas pozas y que alguien lo agarró justo antes de caer. No hay forma de comprobarlo, pero el sitio ayuda a creérselo.",
+     "s": 19.8
+    }
+   ],
+   "c": "Aquí empiezan algunas de las grandes rutas a pie de los Cairngorms, el parque nacional más grande del Reino Unido.",
+   "busca": [
+    "Las pozas negras, desde el puente. No os acerquéis al borde: la roca está pulida y resbala."
+   ],
+   "fuentes": [
+    [
+     "Wikipedia: Linn of Dee",
+     "https://en.wikipedia.org/wiki/Linn_of_Dee"
+    ]
+   ],
+   "cine": [
+    {
+     "t": "El caballero oscuro: la leyenda renace",
+     "o": "The Dark Knight Rises · 2012",
+     "k": "Peli",
+     "s": "El principio de la peli: Bane secuestra en pleno vuelo el avión de la CIA, otro avión lo engancha y dejan caer el fuselaje. Nolan lo rodó con aviones de verdad.",
+     "d": "Los planos aéreos se rodaron sobre la finca de Mar Lodge, la de Linn of Dee, en el Cairngorms.",
+     "v": [
+      [
+       "tI2kwbKnPW0",
+       "Bane secuestra el avión (clip oficial)"
+      ]
+     ],
+     "f": [
+      [
+       "Mar Lodge en el cine",
+       "https://list.co.uk/news/mar-lodge-estate-from-michaela-strachan-to-christopher-nolan-11710"
+      ]
+     ]
+    }
+   ],
+   "audio": "audio/linndee.m4a",
+   "seg": 37,
+   "voz": "dc8068fc6e"
+  },
+  "crathie": {
+   "escenas": [
+    {
+     "f": "1848",
+     "t": "Alquilado sin verlo",
+     "d": "La reina Victoria y el príncipe Alberto alquilaron Balmoral sin haberlo visto, fiándose de lo que les contaban del clima. Acertaron: el paisaje les recordaba a la tierra de Alberto, en Alemania. En 1852 lo compraron y levantaron el castillo actual.",
+     "s": 0.0
+    },
+    {
+     "f": "Julio de 1878",
+     "t": "El peor poeta del mundo",
+     "d": "William McGonagall, un tejedor de Dundee, estaba convencido de ser el poeta de la reina. Caminó casi cien kilómetros por las montañas, con tormenta incluida, para recitarle sus versos en Balmoral. En la puerta los guardias le dijeron que no era poeta de nadie, y se volvió a casa andando.",
+     "s": 20.8
+    },
+    {
+     "f": "John Brown",
+     "t": "El criado de la reina",
+     "d": "Tras morir Alberto, la persona de más confianza de Victoria fue John Brown, un criado nacido aquí mismo, en Crathie. Los rumores sobre los dos corrieron por todo el país. Está enterrado en el cementerio viejo, junto al río.",
+     "s": 43.4
+    }
+   ],
+   "c": "En Crathie Kirk se casó por segunda vez la princesa Ana, en diciembre de 1992. Y en Balmoral murió Isabel II el 8 de septiembre de 2022.",
+   "busca": [
+    "La iglesia de granito, sobre la carretera.",
+    "Las verjas de Balmoral, al otro lado del río."
+   ],
+   "fuentes": [
+    [
+     "Wikipedia: Balmoral Castle",
+     "https://en.wikipedia.org/wiki/Balmoral_Castle"
+    ],
+    [
+     "Wikipedia: William McGonagall",
+     "https://en.wikipedia.org/wiki/William_McGonagall"
+    ],
+    [
+     "Wikipedia: John Brown (servant)",
+     "https://en.wikipedia.org/wiki/John_Brown_(servant)"
+    ],
+    [
+     "Wikipedia: Crathie Kirk",
+     "https://en.wikipedia.org/wiki/Crathie_Kirk"
+    ]
+   ],
+   "cine": [
+    {
+     "t": "Balmoral, el castillo que nunca sale",
+     "o": "The Crown · The Queen · Mrs Brown",
+     "k": "Curiosidad",
+     "s": "Aunque Balmoral aparece en muchas series y pelis sobre la familia real, nunca se rueda aquí. En The Crown y Mrs Brown es Ardverikie, junto al Loch Laggan. En The Queen, con Helen Mirren, son Castle Fraser y Cluny Castle, cerca de Aberdeen.",
+     "f": [
+      [
+       "Dónde se rodó The Crown en Escocia",
+       "https://uk.finance.yahoo.com/news/heres-where-crowns-series-4-095500565.html"
+      ]
+     ]
+    }
+   ],
+   "audio": "audio/crathie.m4a",
+   "seg": 60,
+   "voz": "5de73b2337"
+  },
+  "ballater": {
+   "escenas": [
+    {
+     "f": "Hacia 1770",
+     "t": "El agua milagrosa",
+     "d": "Ballater nació por un manantial, el de Pannanich, al otro lado del río. Se corrió la voz de que curaba, empezó a llegar gente a bañarse y a beber, y hubo que construir un pueblo para alojarla.",
+     "s": 0.0
+    },
+    {
+     "f": "1866",
+     "t": "El tren que no podía seguir",
+     "d": "El ferrocarril llegó en 1866 y tenía que continuar hasta Braemar. Pero la vía habría pasado cerca de Balmoral, y la reina Victoria se opuso. Ballater se quedó como final de línea, y aquí se bajaban reyes y zares camino del castillo.",
+     "s": 15.4
+    },
+    {
+     "f": "Mayo de 2015",
+     "t": "Fuego en la estación",
+     "d": "El tren dejó de llegar en 1966, pero la estación real seguía en pie hasta que ardió una madrugada de mayo de 2015. Se perdió casi entera. La reconstruyeron y volvió a abrir.",
+     "s": 35.4
+    }
+   ],
+   "busca": [
+    "Los escudos reales sobre las puertas: son las tiendas que venden a la Casa Real.",
+    "La estación reconstruida, en el centro."
+   ],
+   "fuentes": [
+    [
+     "Wikipedia: Ballater",
+     "https://en.wikipedia.org/wiki/Ballater"
+    ],
+    [
+     "Wikipedia: Ballater railway station",
+     "https://en.wikipedia.org/wiki/Ballater_railway_station"
+    ],
+    [
+     "Wikipedia: Linn of Dee",
+     "https://en.wikipedia.org/wiki/Linn_of_Dee"
+    ]
+   ],
+   "audio": "audio/ballater.m4a",
+   "seg": 51,
+   "voz": "79ae3051ac"
+  },
+  "dunnottar": {
+   "escenas": [
+    {
+     "f": "1297",
+     "t": "Wallace y la iglesia en llamas",
+     "d": "El poeta Blind Harry cuenta que William Wallace tomó el castillo a los ingleses, que los soldados se refugiaron en la iglesia y que Wallace le prendió fuego con ellos dentro. Habla de 4.000 muertos, una cifra imposible, pero la historia ha perseguido a Dunnottar desde entonces.",
+     "s": 0.0
+    },
+    {
+     "f": "1651",
+     "t": "La corona, escondida entre lana",
+     "d": "Cromwell ha invadido Escocia y ha fundido la corona inglesa. Solo quedan las joyas escocesas, y las traen a Dunnottar en sacos de lana. El ejército inglés rodea el peñón y empieza un asedio que durará meses.",
+     "s": 20.8
+    },
+    {
+     "f": "1652",
+     "t": "La mujer del párroco",
+     "d": "Christian Fletcher, la mujer del párroco de Kinneff, y Elizabeth Douglas, la del gobernador, organizan la fuga de las joyas. Salieron por partes, y la espada, según se cuenta, en un fardo de lino. Las enterraron bajo el suelo de la iglesia de Kinneff. Cuando el castillo se rindió, los ingleses no encontraron nada. Allí siguieron hasta 1660.",
+     "s": 38.7
+    },
+    {
+     "f": "1685",
+     "t": "La bodega de los whigs",
+     "d": "Encierran en una bodega a 167 presos por su religión, 122 hombres y 45 mujeres, casi sin aire ni comida. Algunos murieron allí y otros al intentar bajar por el acantilado. La bodega todavía se visita.",
+     "s": 63.5
+    }
+   ],
+   "c": "Las joyas que salvaron esas mujeres son las que se ven hoy en el castillo de Edimburgo. Mucha gente dice que Dunnottar inspiró el castillo de «Brave».",
+   "busca": [
+    "La vista clásica del peñón, desde el sendero del acantilado.",
+    "Hacia el sur, la costa de Kinneff, adonde llevaron las joyas."
+   ],
+   "fuentes": [
+    [
+     "Wikipedia: Dunnottar Castle",
+     "https://en.wikipedia.org/wiki/Dunnottar_Castle"
+    ],
+    [
+     "Wikipedia: Honours of Scotland",
+     "https://en.wikipedia.org/wiki/Honours_of_Scotland"
+    ],
+    [
+     "Wikipedia: Christian Fletcher",
+     "https://en.wikipedia.org/wiki/Christian_Fletcher"
+    ]
+   ],
+   "cine": [
+    {
+     "t": "Hamlet",
+     "o": "Hamlet · 1990, de Zeffirelli, con Mel Gibson",
+     "k": "Peli",
+     "s": "Dunnottar es Elsinor, el castillo de Hamlet, en muchos de los exteriores. La escena de «¡Ay, pobre Yorick!» con la calavera se rodó en un cementerio montado al pie del acantilado.",
+     "d": "El castillo y la playa y las rocas de debajo, por donde baja el sendero desde el aparcamiento.",
+     "v": [
+      [
+       "UbxMhvcxJJc",
+       "«¡Ay, pobre Yorick!» (clip oficial)"
+      ],
+      [
+       "WsdiruBpW4A",
+       "Comparativa en Dunnottar"
+      ]
+     ],
+     "f": [
+      [
+       "Ficha de rodaje",
+       "https://wheredidtheyfilmthat.co.uk/films/hamlet-1990/"
+      ]
+     ]
+    },
+    {
+     "t": "Victor Frankenstein",
+     "o": "Victor Frankenstein · 2015, con James McAvoy y Daniel Radcliffe",
+     "k": "Peli",
+     "s": "El final de la peli, con el castillo como laboratorio del científico y la playa de debajo.",
+     "d": "Dos días de rodaje en el castillo en marzo de 2015.",
+     "f": [
+      [
+       "Crónica del rodaje",
+       "https://pressandjournal.co.uk/fp/news/45476/iconic-castle-takes-centre-stage-in-remake-of-classic-tale"
+      ]
+     ]
+    }
+   ],
+   "audio": "audio/dunnottar.m4a",
+   "seg": 83,
+   "voz": "be75552611"
+  },
+  "warmem": {
+   "escenas": [
+    {
+     "f": "1923",
+     "t": "Una ruina hecha a propósito",
+     "d": "Muchos visitantes creen que este templo está en mal estado. No es así: el arquitecto del pueblo, John Ellis, lo diseñó sin terminar, como las vidas de los hombres a los que recuerda. Dentro hay una piedra con 162 nombres de la Primera Guerra Mundial.",
+     "s": 0.0
+    },
+    {
+     "f": "El sitio",
+     "t": "Donde se ve desde todas partes",
+     "d": "Está en lo alto de la colina de Black Hill para que se vea desde el pueblo, desde el puerto y desde el mar. Sobre las columnas hay grabados nombres de batallas.",
+     "s": 20.1
+    }
+   ],
+   "busca": [
+    "Los nombres de las batallas, grabados en la parte de arriba.",
+    "El pueblo a un lado y Dunnottar al otro."
+   ],
+   "fuentes": [
+    [
+     "Wikipedia: Stonehaven War Memorial",
+     "https://en.wikipedia.org/wiki/Stonehaven_War_Memorial"
+    ],
+    [
+     "Universidad de Aberdeen: el memorial",
+     "https://www.abdn.ac.uk/elphinstone/resources/bbaf/category/16/444/"
+    ]
+   ],
+   "audio": "audio/warmem.m4a",
+   "seg": 33,
+   "voz": "9ebbb5d3c8"
+  },
+  "harbour": {
+   "escenas": [
+    {
+     "f": "Invierno de 1748",
+     "t": "Bautizos por la ventana de la cárcel",
+     "d": "El edificio más antiguo del puerto, el Tolbooth, era la cárcel. Aquel invierno encerraron a tres curas episcopalianos por celebrar cultos prohibidos. Las madres venían por las rocas con sus bebés escondidos en cestas de pescado, y los curas los bautizaban a través de los barrotes.",
+     "s": 0.0
+    },
+    {
+     "f": "1845",
+     "t": "El inventor del neumático",
+     "d": "Robert William Thomson, nacido en Stonehaven, patentó la rueda con aire a los 23 años, décadas antes que Dunlop. Los coches de caballos que las probaron en Londres iban como la seda, pero eran tan caras que nadie las compró y el invento se olvidó.",
+     "s": 23.4
+    },
+    {
+     "f": "1992",
+     "t": "El Mars frito",
+     "d": "Un bar de fish and chips del pueblo, hoy el Carron, empezó a rebozar y freír barritas Mars. Un periódico lo contó en 1995 y dio la vuelta al mundo. Otros bares se disputan la idea.",
+     "s": 43.3
+    }
+   ],
+   "c": "En Nochevieja, unos cuantos vecinos bajan por High Street girando bolas de fuego sobre la cabeza, y al final las tiran al puerto. Son los Fireballs.",
+   "busca": [
+    "El Tolbooth, en el muelle.",
+    "El Carron, para los valientes del Mars frito."
+   ],
+   "fuentes": [
+    [
+     "Universidad de Aberdeen: el Tolbooth",
+     "https://www.abdn.ac.uk/elphinstone/resources/bbaf/category/4/404/"
+    ],
+    [
+     "Wikipedia: Robert William Thomson",
+     "https://en.wikipedia.org/wiki/Robert_William_Thomson"
+    ],
+    [
+     "Wikipedia: Deep-fried Mars bar",
+     "https://en.wikipedia.org/wiki/Deep-fried_Mars_bar"
+    ],
+    [
+     "Wikipedia: Stonehaven",
+     "https://en.wikipedia.org/wiki/Stonehaven"
+    ]
+   ],
+   "audio": "audio/harbour.m4a",
+   "seg": 60,
+   "voz": "e960d9fd7f"
+  },
+  "dundeevna": {
+   "escenas": [
+    {
+     "f": "28 de diciembre de 1879",
+     "t": "El tren que desapareció",
+     "d": "Domingo de tormenta en Dundee. A las siete y cuarto de la tarde un tren entra en el puente del Tay, que tenía año y medio, y las vigas centrales se hunden con él. No hubo supervivientes: se conocen 59 víctimas. Los pilares viejos asoman todavía junto al puente actual.",
+     "s": 0.0
+    },
+    {
+     "f": "1901",
+     "t": "El barco del capitán Scott",
+     "d": "El Discovery se construyó en Dundee porque nadie sabía más que sus astilleros de barcos para el hielo: de allí salían los balleneros. Llevó a Scott a la Antártida y se quedó atrapado en el hielo dos años. Volvió a casa en 1986 y está amarrado junto al V&A.",
+     "s": 22.8
+    },
+    {
+     "f": "Aberdeen",
+     "t": "La ciudad de granito",
+     "d": "En Aberdeen, el Marischal College es el segundo edificio de granito más grande del mundo. El primero lo conocéis: El Escorial.",
+     "s": 43.9
+    }
+   ],
+   "c": "Dundee era la ciudad de las tres jotas en inglés: «jute, jam and journalism», yute, mermelada y periodismo. El V&A, de 2018, es del japonés Kengo Kuma.",
+   "busca": [
+    "En Dundee, los muñones del puente viejo junto al del tren.",
+    "En Aberdeen, la fachada de Marischal iluminada."
+   ],
+   "fuentes": [
+    [
+     "Wikipedia: Tay Bridge disaster",
+     "https://en.wikipedia.org/wiki/Tay_Bridge_disaster"
+    ],
+    [
+     "Wikipedia: RRS Discovery",
+     "https://en.wikipedia.org/wiki/RRS_Discovery"
+    ],
+    [
+     "Wikipedia: Marischal College",
+     "https://en.wikipedia.org/wiki/Marischal_College"
+    ],
+    [
+     "Wikipedia: Dundee",
+     "https://en.wikipedia.org/wiki/Dundee"
+    ]
+   ],
+   "audio": "audio/dundeevna.m4a",
+   "seg": 55,
+   "voz": "5b6c74227c"
+  },
+  "dunkeld": {
+   "escenas": [
+    {
+     "f": "Siglo IX",
+     "t": "Los huesos de san Columba",
+     "d": "Cuando los vikingos arrasaban la isla de Iona, parte de las reliquias de san Columba se trajeron aquí para salvarlas. Durante siglos Dunkeld fue uno de los centros religiosos de Escocia. Hay quien cree que aún queda algún hueso enterrado.",
+     "s": 0.0
+    },
+    {
+     "f": "21 de agosto de 1689",
+     "t": "La batalla dentro del pueblo",
+     "d": "Los jacobitas venían de ganar en Killiecrankie y aquí se toparon con un regimiento atrincherado en la catedral. Se luchó calle por calle y casi todo el pueblo acabó ardiendo, con gente atrapada en las casas. Los jacobitas se retiraron. El coronel enemigo, Cleland, murió con 28 años y está enterrado en la catedral.",
+     "s": 18.0
+    },
+    {
+     "f": "1893",
+     "t": "Una carta para un niño enfermo",
+     "d": "Beatrix Potter pasaba el verano aquí cuando supo que Noel, el hijo de cinco años de su antigua institutriz, estaba malo. Como no sabía qué contarle, le escribió un cuento con dibujos sobre cuatro conejitos. Uno se llamaba Peter. Varias editoriales lo rechazaron antes de convertirse en un éxito mundial.",
+     "s": 43.6
+    }
+   ],
+   "c": "Las casitas blancas del centro son de después de la batalla, porque casi todo lo anterior se quemó.",
+   "busca": [
+    "Las marcas de bala en los muros de la catedral.",
+    "El césped junto al río Tay."
+   ],
+   "fuentes": [
+    [
+     "Wikipedia: Dunkeld Cathedral",
+     "https://en.wikipedia.org/wiki/Dunkeld_Cathedral"
+    ],
+    [
+     "Wikipedia: Battle of Dunkeld",
+     "https://en.wikipedia.org/wiki/Battle_of_Dunkeld"
+    ],
+    [
+     "Wikipedia: The Tale of Peter Rabbit",
+     "https://en.wikipedia.org/wiki/The_Tale_of_Peter_Rabbit"
+    ]
+   ],
+   "audio": "audio/dunkeld.m4a",
+   "seg": 67,
+   "voz": "a3e37de5bf"
+  },
+  "hermitage": {
+   "escenas": [
+    {
+     "f": "Hacia 1760",
+     "t": "El poeta que no existió",
+     "d": "James Macpherson anunció que había encontrado los poemas de Ossian, un bardo ciego de hace más de mil años. Media Europa se volvió loca con ellos. Hoy se cree que los escribió casi enteros él. El duque de Atholl le dedicó este jardín al bardo falso.",
+     "s": 0.0
+    },
+    {
+     "f": "El truco",
+     "t": "La pared que se abría",
+     "d": "El visitante entraba en Ossian’s Hall y se encontraba un cuadro del bardo. De pronto, con unas poleas escondidas, el cuadro se deslizaba dentro de la pared y aparecía una sala llena de espejos con la cascada reflejada por todas partes.",
+     "s": 19.8
+    },
+    {
+     "f": "1869",
+     "t": "La explosión",
+     "d": "En 1869 alguien voló parte del edificio. Se ha dicho que fue una protesta por el peaje del puente de Dunkeld, pero no está claro. Se restauró, y hoy vuelve a tener espejos y una puerta que se abre sobre la cascada.",
+     "s": 37.3
+    }
+   ],
+   "c": "Entre estos abetos de Douglas estuvo uno de los más altos del país, con 63 m. Lo tumbó el viento en enero de 2017.",
+   "busca": [
+    "La pared de espejos de Ossian’s Hall y el ruido al abrir la puerta.",
+    "El tótem y los abetos gigantes del camino."
+   ],
+   "fuentes": [
+    [
+     "Wikipedia: The Hermitage, Dunkeld",
+     "https://en.wikipedia.org/wiki/The_Hermitage,_Dunkeld"
+    ],
+    [
+     "Wikipedia: Ossian's Hall of Mirrors",
+     "https://en.wikipedia.org/wiki/Ossian's_Hall_of_Mirrors"
+    ],
+    [
+     "Wikipedia: Ossian",
+     "https://en.wikipedia.org/wiki/Ossian"
+    ],
+    [
+     "Canmore: Ossian’s Hall",
+     "https://canmore.org.uk/site/164278/dunkeld-the-hermitage-ossians-hall"
+    ]
+   ],
+   "cine": [
+    {
+     "t": "Outlander",
+     "o": "Temporada 5 · 2019",
+     "k": "Serie",
+     "s": "El bosque de abetos gigantes y la cascada del Black Linn se usaron para escenas de la temporada 5, ambientada en Carolina del Norte.",
+     "d": "El sendero del Hermitage hasta el mirador de Ossian's Hall.",
+     "f": [
+      [
+       "Crónica del rodaje",
+       "https://www.scotsman.com/heritage-and-retro/heritage/outlander-film-crews-move-into-scottish-beauty-spot-1404408"
+      ]
+     ]
+    }
+   ],
+   "audio": "audio/hermitage.m4a",
+   "seg": 55,
+   "voz": "00fbce691c"
+  },
+  "killiecrankie": {
+   "escenas": [
+    {
+     "f": "27 de julio de 1689",
+     "t": "Esperar a que se ponga el sol",
+     "d": "Los jacobitas ocupan la ladera, pero el sol les da en los ojos. Su jefe, el vizconde de Dundee, hace esperar a todos hasta que se pone, hacia las ocho de la tarde. Entonces cargan cuesta abajo. Los soldados aún están intentando encajar las bayonetas cuando los tienen encima.",
+     "s": 0.0
+    },
+    {
+     "f": "Minutos después",
+     "t": "Ganar y perderlo todo",
+     "d": "La victoria es total, pero carísima: cae cerca de un tercio de los highlanders, y también Dundee, alcanzado por un disparo al final. Sin él, la rebelión se apagó en Dunkeld tres semanas después.",
+     "s": 22.6
+    },
+    {
+     "f": "La huida",
+     "t": "El salto del soldado",
+     "d": "Donald MacBane, un soldado del gobierno, corre con los highlanders detrás hasta quedarse sin tierra: delante, el río encajonado. Salta. Él mismo lo contó años más tarde en un libro sobre esgrima. El hueco mide unos cinco metros y medio.",
+     "s": 37.7
+    }
+   ],
+   "busca": [
+    "El Soldier’s Leap, desde el mirador, y decidid si saltaríais."
+   ],
+   "fuentes": [
+    [
+     "Wikipedia: Battle of Killiecrankie",
+     "https://en.wikipedia.org/wiki/Battle_of_Killiecrankie"
+    ],
+    [
+     "Wikipedia: Killiecrankie",
+     "https://en.wikipedia.org/wiki/Killiecrankie"
+    ],
+    [
+     "Gazetteer for Scotland: Soldier’s Leap",
+     "https://www.scottish-places.info/features/featurefirst7985.html"
+    ]
+   ],
+   "audio": "audio/killiecrankie.m4a",
+   "seg": 55,
+   "voz": "e6114c6714"
+  },
+  "queensview": {
+   "escenas": [
+    {
+     "f": "¿Qué reina?",
+     "t": "La vista equivocada",
+     "d": "Todo el mundo cree que se llama así por Victoria, que vino en 1866. Pero se dice que el nombre ya existía y que se refiere a Isabel, la mujer de Robert the Bruce, cinco siglos antes.",
+     "s": 0.0
+    },
+    {
+     "f": "1774",
+     "t": "El hombre que pesó la Tierra",
+     "d": "La montaña con forma de pirámide del fondo es el Schiehallion. El astrónomo real, Nevil Maskelyne, pasó meses en sus laderas midiendo algo minúsculo: cuánto desviaba la montaña una plomada. Con eso se pudo calcular la densidad de toda la Tierra. Para medir la montaña, Charles Hutton usó curvas de nivel, las de los mapas de hoy.",
+     "s": 15.6
+    },
+    {
+     "f": "El final de la fiesta",
+     "t": "El violín quemado",
+     "d": "La familia Robertson cuenta que, en la fiesta de despedida, la cabaña ardió con el violín de Duncan, el chico que ayudaba a los científicos. Maskelyne prometió otro. Llegó de Londres y Duncan le compuso una canción: «La dama rubia de Londres».",
+     "s": 40.3
+    }
+   ],
+   "busca": [
+    "El Schiehallion, al fondo del lago hacia el oeste: con nieve no tiene pérdida."
+   ],
+   "fuentes": [
+    [
+     "Wikipedia: Schiehallion experiment",
+     "https://en.wikipedia.org/wiki/Schiehallion_experiment"
+    ],
+    [
+     "Clan Donnachaidh: The Yellow London Lady",
+     "https://donnachaidh.com/items/the-yellow-london-lady"
+    ]
+   ],
+   "audio": "audio/queensview.m4a",
+   "seg": 58,
+   "voz": "ade5891eb8"
+  },
+  "pitdam": {
+   "escenas": [
+    {
+     "f": "Años cuarenta",
+     "t": "Sin luz en las Highlands",
+     "d": "En las granjas de la zona, solo una de cada seis tenía electricidad. El político Tom Johnston se propuso llevarla a las Highlands con presas. En Pitlochry hubo una campaña en contra: creían que la presa iba a arruinar el paisaje y el turismo.",
+     "s": 0.0
+    },
+    {
+     "f": "1947–1951",
+     "t": "Los Tigres del Túnel",
+     "d": "En las obras de las Highlands trabajaron unas 12.000 personas a la vez, muchas de ellas antiguos prisioneros de guerra. Los más duros eran los Tunnel Tigers, irlandeses de Donegal que perforaban la roca a contrarreloj, con el ruido y las piedras cayendo.",
+     "s": 18.3
+    },
+    {
+     "f": "Desde 1951",
+     "t": "Una escalera para salmones",
+     "d": "Para que los salmones pudieran seguir subiendo a criar, les hicieron una escalera de 34 pozas, cada una medio metro más alta que la anterior. El lago que creó la presa, el Loch Faskally, es hoy una de las postales de Pitlochry.",
+     "s": 39.9
+    }
+   ],
+   "busca": [
+    "La escalera de salmones junto a la presa. En diciembre no pasan peces, pero se ve cómo funciona."
+   ],
+   "fuentes": [
+    [
+     "The Courier: la polémica de la presa",
+     "https://www.thecourier.co.uk/fp/past-times/1878457/pitlochry-dam-controversial-scheme-threatened-to-dry-up-river-beds-and-submerge-homes/"
+    ],
+    [
+     "Wikipedia: Pitlochry fish ladder",
+     "https://en.wikipedia.org/wiki/Pitlochry_fish_ladder"
+    ]
+   ],
+   "audio": "audio/pitdam.m4a",
+   "seg": 59,
+   "voz": "313413f1e6"
+  }
+ }
+}

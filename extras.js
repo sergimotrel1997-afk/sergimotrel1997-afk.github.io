@@ -20,10 +20,10 @@ function init(cfg){C=cfg;C.E=Object.assign({},(cfg.pais&&cfg.pais.emergencia)||{
   addEventListener("popstate",()=>{if(open)hide(true)})}
 
 /* ===== hoja (panel a pantalla completa) ===== */
-function show(kind){open=kind;const sh=$("sheet");sh.hidden=false;document.body.style.overflow="hidden";
-  try{history.pushState({sheet:kind},"")}catch(e){}
-  if(kind=="sos"){render();locate()}else if(kind=="pub"){$("sheetbody").innerHTML=pubHTML()}else{$("sheetbody").innerHTML=chuletaHTML(true)}
-  $("sheetttl").textContent=kind=="sos"?"Emergencia":kind=="pub"?(pubData().titulo||"En el pub"):"Conducir por la izquierda";sh.dataset.kind=kind;sh.querySelector(".sheetin").scrollTop=0}
+function show(kind,o){open=kind;if(kind=="sos"&&window.ViajesHistorias)ViajesHistorias.pause();const sh=$("sheet");sh.hidden=false;document.body.style.overflow="hidden";
+  if(!(history.state&&history.state.sheet))try{history.pushState({sheet:kind},"")}catch(e){}
+  if(kind=="ficha"){$("sheetbody").innerHTML=o.html}else if(kind=="sos"){render();locate()}else if(kind=="pub"){$("sheetbody").innerHTML=pubHTML()}else{$("sheetbody").innerHTML=chuletaHTML(true)}
+  $("sheetttl").textContent=kind=="ficha"?o.titulo:kind=="sos"?"Emergencia":kind=="pub"?(pubData().titulo||"En el pub"):"Conducir por la izquierda";sh.dataset.kind=kind;sh.querySelector(".sheetin").scrollTop=0}
 function hide(fromPop){stopWatch();watching=false;open=null;$("sheet").hidden=true;document.body.style.overflow="";if(!fromPop&&history.state&&history.state.sheet)history.back()}
 
 /* ===== ubicación ===== */
